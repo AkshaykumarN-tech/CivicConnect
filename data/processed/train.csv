@@ -1,0 +1,433 @@
+id,title,description,department,urgency,language,submission_type,timestamp,location,media,group,user,text
+G062-0,Minor litter around bin,Residents of Lake Ward 062 report the following problem. Minor litter around bin. Please check the site.,Sanitation and Waste Management,LOW,English,voice,2025-03-23T15:00:00+00:00,Lake Ward 062,,G062,SYN093,"Minor litter around bin
+Residents of Lake Ward 062 report the following problem. Minor litter around bin. Please check the site."
+G001-2,Small leak at the drinking fountain,Small leak at the drinking fountain near Lake Ward 001. Please arrange an inspection.,Water Supply,LOW,English,text,2025-02-05T03:00:00+00:00,Lake Ward 001,,G001,SYN027,"Small leak at the drinking fountain
+Small leak at the drinking fountain near Lake Ward 001. Please arrange an inspection."
+G016-2,Water pipe burst; immediate danger from collapsing walls,Water pipe burst; immediate danger from collapsing walls near Willow Ward 016. Please arrange an inspection.,Water Supply,CRITICAL,English,voice,2025-01-25T20:00:00+00:00,Willow Ward 016,,G016,SYN085,"Water pipe burst; immediate danger from collapsing walls
+Water pipe burst; immediate danger from collapsing walls near Willow Ward 016. Please arrange an inspection."
+G098-0,Immediate danger from oxygen failure,During a visit to Lotus Ward 098 I noticed this issue. Immediate danger from oxygen failure. Can the department investigate?,Public Health,CRITICAL,English,video,2025-03-13T05:00:00+00:00,Lotus Ward 098,,G098,SYN092,"Immediate danger from oxygen failure
+During a visit to Lotus Ward 098 I noticed this issue. Immediate danger from oxygen failure. Can the department investigate?"
+G118-2,Immediate threat from armed assailants,During a visit to Pine Ward 118 I noticed this issue. Immediate threat from armed assailants. Can the department investigate?,Police and Public Safety,CRITICAL,English,image,2025-08-20T19:00:00+00:00,Pine Ward 118,,G118,SYN087,"Immediate threat from armed assailants
+During a visit to Pine Ward 118 I noticed this issue. Immediate threat from armed assailants. Can the department investigate?"
+G096-0,Immediate danger from oxygen failure,Immediate danger from oxygen failure near Lake Ward 096. Please arrange an inspection.,Public Health,CRITICAL,English,video,2025-05-16T07:00:00+00:00,Lake Ward 096,,G096,SYN093,"Immediate danger from oxygen failure
+Immediate danger from oxygen failure near Lake Ward 096. Please arrange an inspection."
+G076-1,Toxic gas from waste pit,Toxic gas from waste pit near Cedar Ward 076. Please arrange an inspection.,Sanitation and Waste Management,CRITICAL,English,voice,2025-07-28T02:00:00+00:00,Cedar Ward 076,,G076,SYN019,"Toxic gas from waste pit
+Toxic gas from waste pit near Cedar Ward 076. Please arrange an inspection."
+G027-1,Pothole beside bus stop,Pothole beside bus stop near Coral Ward 027. Please inspect the area.,Roads and Infrastructure,MEDIUM,English,image,2025-08-07T17:00:00+00:00,Coral Ward 027,,G027,SYN096,"Pothole beside bus stop
+Pothole beside bus stop near Coral Ward 027. Please inspect the area."
+G078-1,Toxic gas from waste pit,During a visit to Cedar Ward 078 I noticed this issue. Toxic gas from waste pit. Can the department investigate?,Sanitation and Waste Management,CRITICAL,English,video,2025-01-09T07:00:00+00:00,Cedar Ward 078,,G078,SYN082,"Toxic gas from waste pit
+During a visit to Cedar Ward 078 I noticed this issue. Toxic gas from waste pit. Can the department investigate?"
+G117-2,Immediate threat from armed assailants,Residents of Coral Ward 117 report the following problem. Immediate threat from armed assailants. Please check the site.,Police and Public Safety,CRITICAL,English,image,2025-03-09T21:00:00+00:00,Coral Ward 117,,G117,SYN038,"Immediate threat from armed assailants
+Residents of Coral Ward 117 report the following problem. Immediate threat from armed assailants. Please check the site."
+G102-0,Faded police help sign,Residents of Cedar Ward 102 report the following problem. Faded police help sign. Please check the site.,Police and Public Safety,LOW,English,video,2025-08-28T06:00:00+00:00,Cedar Ward 102,,G102,SYN059,"Faded police help sign
+Residents of Cedar Ward 102 report the following problem. Faded police help sign. Please check the site."
+G001-0,Minor drip from a public tap,Minor drip from a public tap near Lake Ward 001. Please arrange an inspection.,Water Supply,LOW,English,scan,2025-09-05T09:00:00+00:00,Lake Ward 001,,G001,SYN002,"Minor drip from a public tap
+Minor drip from a public tap near Lake Ward 001. Please arrange an inspection."
+G038-2,Immediate threat from collapsing bridge,During a visit to Lake Ward 038 I noticed this issue. Immediate threat from collapsing bridge. Can the department investigate?,Roads and Infrastructure,CRITICAL,English,scan,2025-02-15T21:00:00+00:00,Lake Ward 038,,G038,SYN023,"Immediate threat from collapsing bridge
+During a visit to Lake Ward 038 I noticed this issue. Immediate threat from collapsing bridge. Can the department investigate?"
+G028-2,பேருந்து நிறுத்தம் அருகே சாலையில் பள்ளம் உள்ளது.,பேருந்து நிறுத்தம் அருகே சாலையில் பள்ளம் உள்ளது.,Roads and Infrastructure,MEDIUM,Tamil,voice,2025-01-17T05:00:00+00:00,Lake Ward 028,,G028,SYN028,"பேருந்து நிறுத்தம் அருகே சாலையில் பள்ளம் உள்ளது.
+பேருந்து நிறுத்தம் அருகே சாலையில் பள்ளம் உள்ளது."
+G088-2,Repeated damage to clinic seats,During a visit to Lake Ward 088 I noticed this issue. Repeated damage to clinic seats. Can the department investigate?,Public Health,MEDIUM,English,voice,2025-07-27T17:00:00+00:00,Lake Ward 088,,G088,SYN053,"Repeated damage to clinic seats
+During a visit to Lake Ward 088 I noticed this issue. Repeated damage to clinic seats. Can the department investigate?"
+G103-0,Faded police help sign,During a visit to Willow Ward 103 I noticed this issue. Faded police help sign. Can the department investigate?,Police and Public Safety,LOW,English,text,2025-08-13T17:00:00+00:00,Willow Ward 103,,G103,SYN083,"Faded police help sign
+During a visit to Willow Ward 103 I noticed this issue. Faded police help sign. Can the department investigate?"
+G062-1,Minor litter around bin,Residents of Lake Ward 062 report the following problem. Minor litter around bin. Please check the site.,Sanitation and Waste Management,LOW,English,image,2025-02-12T11:00:00+00:00,Lake Ward 062,,G062,SYN058,"Minor litter around bin
+Residents of Lake Ward 062 report the following problem. Minor litter around bin. Please check the site."
+G061-0,Minor litter around bin,Minor litter around bin near Lotus Ward 061. Please arrange an inspection.,Sanitation and Waste Management,LOW,English,scan,2025-02-19T11:00:00+00:00,Lotus Ward 061,,G061,SYN026,"Minor litter around bin
+Minor litter around bin near Lotus Ward 061. Please arrange an inspection."
+G087-0,Broken clinic benches,Residents of Lotus Ward 087 report the following problem. Broken clinic benches. Please check the site.,Public Health,MEDIUM,English,scan,2025-01-12T18:00:00+00:00,Lotus Ward 087,,G087,SYN052,"Broken clinic benches
+Residents of Lotus Ward 087 report the following problem. Broken clinic benches. Please check the site."
+G107-0,Repeated obstruction of crossing,Residents of Cedar Ward 107 report the following problem. Repeated obstruction of crossing. Please check the site.,Police and Public Safety,MEDIUM,English,video,2025-05-07T22:00:00+00:00,Cedar Ward 107,,G107,SYN068,"Repeated obstruction of crossing
+Residents of Cedar Ward 107 report the following problem. Repeated obstruction of crossing. Please check the site."
+G062-2,Small amount of waste beside bin,Residents of Lake Ward 062 report the following problem. Small amount of waste beside bin. Please check the site.,Sanitation and Waste Management,LOW,English,text,2025-03-19T01:00:00+00:00,Lake Ward 062,,G062,SYN045,"Small amount of waste beside bin
+Residents of Lake Ward 062 report the following problem. Small amount of waste beside bin. Please check the site."
+G037-0,Bridge deck failure with immediate danger,Residents of Cedar Ward 037 report the following problem. Bridge deck failure with immediate danger. Please check the site.,Roads and Infrastructure,CRITICAL,English,text,2025-08-15T20:00:00+00:00,Cedar Ward 037,,G037,SYN088,"Bridge deck failure with immediate danger
+Residents of Cedar Ward 037 report the following problem. Bridge deck failure with immediate danger. Please check the site."
+G103-1,Faded police help sign,Faded police help sign near Willow Ward 103. Please inspect the area.,Police and Public Safety,LOW,English,text,2025-02-12T22:00:00+00:00,Willow Ward 103,,G103,SYN098,"Faded police help sign
+Faded police help sign near Willow Ward 103. Please inspect the area."
+G117-0,Armed attack in progress,Residents of Coral Ward 117 report the following problem. Armed attack in progress. Please check the site.,Police and Public Safety,CRITICAL,English,video,2025-02-02T14:00:00+00:00,Coral Ward 117,,G117,SYN095,"Armed attack in progress
+Residents of Coral Ward 117 report the following problem. Armed attack in progress. Please check the site."
+G058-0,Exposed live wires,During a visit to Lotus Ward 058 I noticed this issue. Exposed live wires. Can the department investigate?,Electricity,CRITICAL,English,voice,2025-09-07T16:00:00+00:00,Lotus Ward 058,,G058,SYN015,"Exposed live wires
+During a visit to Lotus Ward 058 I noticed this issue. Exposed live wires. Can the department investigate?"
+G118-1,Armed attack in progress,During a visit to Pine Ward 118 I noticed this issue. Armed attack in progress. Can the department investigate?,Police and Public Safety,CRITICAL,English,voice,2025-02-11T08:00:00+00:00,Pine Ward 118,,G118,SYN081,"Armed attack in progress
+During a visit to Pine Ward 118 I noticed this issue. Armed attack in progress. Can the department investigate?"
+G057-1,Exposed live wires,Exposed live wires near Coral Ward 057. Please inspect the area.,Electricity,CRITICAL,English,scan,2025-06-20T00:00:00+00:00,Coral Ward 057,,G057,SYN013,"Exposed live wires
+Exposed live wires near Coral Ward 057. Please inspect the area."
+G008-1,Repeated water supply disruption,During a visit to Lake Ward 008 I noticed this issue. Repeated water supply disruption. Can the department investigate?,Water Supply,MEDIUM,English,image,2025-06-14T03:00:00+00:00,Lake Ward 008,,G008,SYN018,"Repeated water supply disruption
+During a visit to Lake Ward 008 I noticed this issue. Repeated water supply disruption. Can the department investigate?"
+G011-2,Water outage has lasted 4 days,Water outage has lasted 4 days near Lake Ward 011. Please arrange an inspection.,Water Supply,HIGH,English,image,2025-06-01T08:00:00+00:00,Lake Ward 011,,G011,SYN077,"Water outage has lasted 4 days
+Water outage has lasted 4 days near Lake Ward 011. Please arrange an inspection."
+G117-1,Armed attack in progress,Armed attack in progress near Coral Ward 117. Please inspect the area.,Police and Public Safety,CRITICAL,English,text,2025-02-16T17:00:00+00:00,Coral Ward 117,,G117,SYN054,"Armed attack in progress
+Armed attack in progress near Coral Ward 117. Please inspect the area."
+G056-0,Exposed live wires,Exposed live wires near Coral Ward 056. Please arrange an inspection.,Electricity,CRITICAL,English,voice,2025-06-24T16:00:00+00:00,Coral Ward 056,,G056,SYN041,"Exposed live wires
+Exposed live wires near Coral Ward 056. Please arrange an inspection."
+G086-0,Broken clinic benches,Broken clinic benches near Coral Ward 086. Please arrange an inspection.,Public Health,MEDIUM,English,scan,2025-05-29T07:00:00+00:00,Coral Ward 086,,G086,SYN019,"Broken clinic benches
+Broken clinic benches near Coral Ward 086. Please arrange an inspection."
+G036-0,Bridge deck failure with immediate danger,Bridge deck failure with immediate danger near Pine Ward 036. Please arrange an inspection.,Roads and Infrastructure,CRITICAL,English,text,2025-05-18T08:00:00+00:00,Pine Ward 036,,G036,SYN084,"Bridge deck failure with immediate danger
+Bridge deck failure with immediate danger near Pine Ward 036. Please arrange an inspection."
+G052-1,Sparking transformer,Residents of Lotus Ward 052 report the following problem. Sparking transformer. Please check the site.,Electricity,HIGH,English,voice,2025-03-17T19:00:00+00:00,Lotus Ward 052,,G052,SYN053,"Sparking transformer
+Residents of Lotus Ward 052 report the following problem. Sparking transformer. Please check the site."
+G061-1,Minor litter around bin,Minor litter around bin near Lotus Ward 061. Please inspect the area.,Sanitation and Waste Management,LOW,English,text,2025-01-08T04:00:00+00:00,Lotus Ward 061,,G061,SYN099,"Minor litter around bin
+Minor litter around bin near Lotus Ward 061. Please inspect the area."
+G043-1,Routine maintenance for lamp paint,Routine maintenance for lamp paint near Coral Ward 043. Please inspect the area.,Electricity,LOW,English,scan,2025-01-12T21:00:00+00:00,Coral Ward 043,,G043,SYN007,"Routine maintenance for lamp paint
+Routine maintenance for lamp paint near Coral Ward 043. Please inspect the area."
+G012-2,Water outage has lasted 4 days,Residents of Willow Ward 012 report the following problem. Water outage has lasted 4 days. Please check the site.,Water Supply,HIGH,English,image,2025-08-03T02:00:00+00:00,Willow Ward 012,,G012,SYN015,"Water outage has lasted 4 days
+Residents of Willow Ward 012 report the following problem. Water outage has lasted 4 days. Please check the site."
+G091-2,Disease outbreak reported,Disease outbreak reported near Lake Ward 091. Please arrange an inspection.,Public Health,HIGH,English,video,2025-08-03T08:00:00+00:00,Lake Ward 091,,G091,SYN006,"Disease outbreak reported
+Disease outbreak reported near Lake Ward 091. Please arrange an inspection."
+G077-1,Toxic gas from waste pit,Toxic gas from waste pit near Pine Ward 077. Please inspect the area.,Sanitation and Waste Management,CRITICAL,English,voice,2025-05-01T17:00:00+00:00,Pine Ward 077,,G077,SYN034,"Toxic gas from waste pit
+Toxic gas from waste pit near Pine Ward 077. Please inspect the area."
+G053-0,Sparking transformer,During a visit to Cedar Ward 053 I noticed this issue. Sparking transformer. Can the department investigate?,Electricity,HIGH,English,voice,2025-01-27T23:00:00+00:00,Cedar Ward 053,,G053,SYN051,"Sparking transformer
+During a visit to Cedar Ward 053 I noticed this issue. Sparking transformer. Can the department investigate?"
+G031-0,Deep pothole across traffic lane,Deep pothole across traffic lane near Coral Ward 031. Please arrange an inspection.,Roads and Infrastructure,HIGH,English,voice,2025-06-27T22:00:00+00:00,Coral Ward 031,,G031,SYN047,"Deep pothole across traffic lane
+Deep pothole across traffic lane near Coral Ward 031. Please arrange an inspection."
+G012-0,No water for 4 days,Residents of Willow Ward 012 report the following problem. No water for 4 days. Please check the site.,Water Supply,HIGH,English,voice,2025-02-12T00:00:00+00:00,Willow Ward 012,,G012,SYN032,"No water for 4 days
+Residents of Willow Ward 012 report the following problem. No water for 4 days. Please check the site."
+G107-2,Crossing blocked by vehicles,Residents of Cedar Ward 107 report the following problem. Crossing blocked by vehicles. Please check the site.,Police and Public Safety,MEDIUM,English,scan,2025-09-03T05:00:00+00:00,Cedar Ward 107,,G107,SYN045,"Crossing blocked by vehicles
+Residents of Cedar Ward 107 report the following problem. Crossing blocked by vehicles. Please check the site."
+G023-0,Faded cycle lane marking,During a visit to Cedar Ward 023 I noticed this issue. Faded cycle lane marking. Can the department investigate?,Roads and Infrastructure,LOW,English,text,2025-01-14T08:00:00+00:00,Cedar Ward 023,,G023,SYN076,"Faded cycle lane marking
+During a visit to Cedar Ward 023 I noticed this issue. Faded cycle lane marking. Can the department investigate?"
+G003-2,Small leak at the drinking fountain,During a visit to Cedar Ward 003 I noticed this issue. Small leak at the drinking fountain. Can the department investigate?,Water Supply,LOW,English,voice,2025-04-13T21:00:00+00:00,Cedar Ward 003,,G003,SYN043,"Small leak at the drinking fountain
+During a visit to Cedar Ward 003 I noticed this issue. Small leak at the drinking fountain. Can the department investigate?"
+G093-2,Disease outbreak reported,During a visit to Cedar Ward 093 I noticed this issue. Disease outbreak reported. Can the department investigate?,Public Health,HIGH,English,image,2025-06-06T15:00:00+00:00,Cedar Ward 093,,G093,SYN008,"Disease outbreak reported
+During a visit to Cedar Ward 093 I noticed this issue. Disease outbreak reported. Can the department investigate?"
+G106-1,Repeated obstruction of crossing,Repeated obstruction of crossing near Cedar Ward 106. Please arrange an inspection.,Police and Public Safety,MEDIUM,English,scan,2025-04-06T02:00:00+00:00,Cedar Ward 106,,G106,SYN074,"Repeated obstruction of crossing
+Repeated obstruction of crossing near Cedar Ward 106. Please arrange an inspection."
+G017-0,Building collapse after water main burst,Residents of Willow Ward 017 report the following problem. Building collapse after water main burst. Please check the site.,Water Supply,CRITICAL,English,scan,2025-01-29T21:00:00+00:00,Willow Ward 017,,G017,SYN064,"Building collapse after water main burst
+Residents of Willow Ward 017 report the following problem. Building collapse after water main burst. Please check the site."
+G016-1,Building collapse after water main burst,Building collapse after water main burst near Willow Ward 016. Please arrange an inspection.,Water Supply,CRITICAL,English,image,2025-08-30T04:00:00+00:00,Willow Ward 016,,G016,SYN040,"Building collapse after water main burst
+Building collapse after water main burst near Willow Ward 016. Please arrange an inspection."
+G053-2,Sparking electrical cabinet,During a visit to Cedar Ward 053 I noticed this issue. Sparking electrical cabinet. Can the department investigate?,Electricity,HIGH,English,voice,2025-08-18T03:00:00+00:00,Cedar Ward 053,,G053,SYN037,"Sparking electrical cabinet
+During a visit to Cedar Ward 053 I noticed this issue. Sparking electrical cabinet. Can the department investigate?"
+G078-2,Waste dump releasing toxic gas,During a visit to Cedar Ward 078 I noticed this issue. Waste dump releasing toxic gas. Can the department investigate?,Sanitation and Waste Management,CRITICAL,English,scan,2025-08-29T13:00:00+00:00,Cedar Ward 078,,G078,SYN042,"Waste dump releasing toxic gas
+During a visit to Cedar Ward 078 I noticed this issue. Waste dump releasing toxic gas. Can the department investigate?"
+G083-0,Routine clinic sign repaint,During a visit to Lotus Ward 083 I noticed this issue. Routine clinic sign repaint. Can the department investigate?,Public Health,LOW,English,voice,2025-04-20T21:00:00+00:00,Lotus Ward 083,,G083,SYN036,"Routine clinic sign repaint
+During a visit to Lotus Ward 083 I noticed this issue. Routine clinic sign repaint. Can the department investigate?"
+G051-0,Sparking transformer,Sparking transformer near Cedar Ward 051. Please arrange an inspection.,Electricity,HIGH,English,voice,2025-01-24T21:00:00+00:00,Cedar Ward 051,,G051,SYN000,"Sparking transformer
+Sparking transformer near Cedar Ward 051. Please arrange an inspection."
+G113-2,Blocked ambulance at crossing,During a visit to Lotus Ward 113 I noticed this issue. Blocked ambulance at crossing. Can the department investigate?,Police and Public Safety,HIGH,English,video,2025-02-13T04:00:00+00:00,Lotus Ward 113,,G113,SYN085,"Blocked ambulance at crossing
+During a visit to Lotus Ward 113 I noticed this issue. Blocked ambulance at crossing. Can the department investigate?"
+G076-0,Toxic gas from waste pit,Toxic gas from waste pit near Cedar Ward 076. Please arrange an inspection.,Sanitation and Waste Management,CRITICAL,English,video,2025-05-02T06:00:00+00:00,Cedar Ward 076,,G076,SYN042,"Toxic gas from waste pit
+Toxic gas from waste pit near Cedar Ward 076. Please arrange an inspection."
+G082-0,Routine clinic sign repaint,Residents of Pine Ward 082 report the following problem. Routine clinic sign repaint. Please check the site.,Public Health,LOW,English,voice,2025-02-04T12:00:00+00:00,Pine Ward 082,,G082,SYN084,"Routine clinic sign repaint
+Residents of Pine Ward 082 report the following problem. Routine clinic sign repaint. Please check the site."
+G068-1,Garbage accumulation,During a visit to Coral Ward 068 I noticed this issue. Garbage accumulation. Can the department investigate?,Sanitation and Waste Management,MEDIUM,English,text,2025-04-23T20:00:00+00:00,Coral Ward 068,,G068,SYN031,"Garbage accumulation
+During a visit to Coral Ward 068 I noticed this issue. Garbage accumulation. Can the department investigate?"
+G086-2,Repeated damage to clinic seats,Repeated damage to clinic seats near Coral Ward 086. Please arrange an inspection.,Public Health,MEDIUM,English,video,2025-05-24T09:00:00+00:00,Coral Ward 086,,G086,SYN084,"Repeated damage to clinic seats
+Repeated damage to clinic seats near Coral Ward 086. Please arrange an inspection."
+G021-1,Faded cycle lane marking,Faded cycle lane marking near Willow Ward 021. Please inspect the area.,Roads and Infrastructure,LOW,English,voice,2025-05-31T22:00:00+00:00,Willow Ward 021,,G021,SYN006,"Faded cycle lane marking
+Faded cycle lane marking near Willow Ward 021. Please inspect the area."
+G073-1,Sewage overflow,Sewage overflow near Cedar Ward 073. Please inspect the area.,Sanitation and Waste Management,HIGH,English,voice,2025-07-11T18:00:00+00:00,Cedar Ward 073,,G073,SYN079,"Sewage overflow
+Sewage overflow near Cedar Ward 073. Please inspect the area."
+G106-0,Repeated obstruction of crossing,Repeated obstruction of crossing near Cedar Ward 106. Please arrange an inspection.,Police and Public Safety,MEDIUM,English,image,2025-05-05T12:00:00+00:00,Cedar Ward 106,,G106,SYN014,"Repeated obstruction of crossing
+Repeated obstruction of crossing near Cedar Ward 106. Please arrange an inspection."
+G093-1,Fever outbreak,Fever outbreak near Cedar Ward 093. Please inspect the area.,Public Health,HIGH,English,voice,2025-07-27T09:00:00+00:00,Cedar Ward 093,,G093,SYN060,"Fever outbreak
+Fever outbreak near Cedar Ward 093. Please inspect the area."
+G068-2,Repeated missed waste collection,During a visit to Coral Ward 068 I noticed this issue. Repeated missed waste collection. Can the department investigate?,Sanitation and Waste Management,MEDIUM,English,image,2025-01-26T20:00:00+00:00,Coral Ward 068,,G068,SYN009,"Repeated missed waste collection
+During a visit to Coral Ward 068 I noticed this issue. Repeated missed waste collection. Can the department investigate?"
+G098-2,Clinic oxygen supply failure poses immediate threat,During a visit to Lotus Ward 098 I noticed this issue. Clinic oxygen supply failure poses immediate threat. Can the department investigate?,Public Health,CRITICAL,English,image,2025-03-11T14:00:00+00:00,Lotus Ward 098,,G098,SYN037,"Clinic oxygen supply failure poses immediate threat
+During a visit to Lotus Ward 098 I noticed this issue. Clinic oxygen supply failure poses immediate threat. Can the department investigate?"
+G071-0,Sewage overflow,Sewage overflow near Willow Ward 071. Please arrange an inspection.,Sanitation and Waste Management,HIGH,English,scan,2025-08-28T19:00:00+00:00,Willow Ward 071,,G071,SYN004,"Sewage overflow
+Sewage overflow near Willow Ward 071. Please arrange an inspection."
+G092-1,Fever outbreak,Residents of Cedar Ward 092 report the following problem. Fever outbreak. Please check the site.,Public Health,HIGH,English,voice,2025-07-14T01:00:00+00:00,Cedar Ward 092,,G092,SYN019,"Fever outbreak
+Residents of Cedar Ward 092 report the following problem. Fever outbreak. Please check the site."
+G066-0,Garbage accumulation,Garbage accumulation near Cedar Ward 066. Please arrange an inspection.,Sanitation and Waste Management,MEDIUM,English,text,2025-02-18T16:00:00+00:00,Cedar Ward 066,,G066,SYN007,"Garbage accumulation
+Garbage accumulation near Cedar Ward 066. Please arrange an inspection."
+G078-0,Toxic gas from waste pit,During a visit to Cedar Ward 078 I noticed this issue. Toxic gas from waste pit. Can the department investigate?,Sanitation and Waste Management,CRITICAL,English,image,2025-06-27T11:00:00+00:00,Cedar Ward 078,,G078,SYN022,"Toxic gas from waste pit
+During a visit to Cedar Ward 078 I noticed this issue. Toxic gas from waste pit. Can the department investigate?"
+G063-0,Minor litter around bin,During a visit to Pine Ward 063 I noticed this issue. Minor litter around bin. Can the department investigate?,Sanitation and Waste Management,LOW,English,video,2025-05-17T10:00:00+00:00,Pine Ward 063,,G063,SYN046,"Minor litter around bin
+During a visit to Pine Ward 063 I noticed this issue. Minor litter around bin. Can the department investigate?"
+G113-0,Crowd blocked ambulance,During a visit to Lotus Ward 113 I noticed this issue. Crowd blocked ambulance. Can the department investigate?,Police and Public Safety,HIGH,English,image,2025-06-24T15:00:00+00:00,Lotus Ward 113,,G113,SYN087,"Crowd blocked ambulance
+During a visit to Lotus Ward 113 I noticed this issue. Crowd blocked ambulance. Can the department investigate?"
+G057-2,Live wire hanging over footpath,Residents of Coral Ward 057 report the following problem. Live wire hanging over footpath. Please check the site.,Electricity,CRITICAL,English,scan,2025-02-07T20:00:00+00:00,Coral Ward 057,,G057,SYN036,"Live wire hanging over footpath
+Residents of Coral Ward 057 report the following problem. Live wire hanging over footpath. Please check the site."
+G112-2,Blocked ambulance at crossing,Residents of Cedar Ward 112 report the following problem. Blocked ambulance at crossing. Please check the site.,Police and Public Safety,HIGH,English,scan,2025-09-03T16:00:00+00:00,Cedar Ward 112,,G112,SYN050,"Blocked ambulance at crossing
+Residents of Cedar Ward 112 report the following problem. Blocked ambulance at crossing. Please check the site."
+G112-0,Crowd blocked ambulance,Residents of Cedar Ward 112 report the following problem. Crowd blocked ambulance. Please check the site.,Police and Public Safety,HIGH,English,text,2025-03-24T00:00:00+00:00,Cedar Ward 112,,G112,SYN053,"Crowd blocked ambulance
+Residents of Cedar Ward 112 report the following problem. Crowd blocked ambulance. Please check the site."
+G118-0,Armed attack in progress,During a visit to Pine Ward 118 I noticed this issue. Armed attack in progress. Can the department investigate?,Police and Public Safety,CRITICAL,English,text,2025-02-12T22:00:00+00:00,Pine Ward 118,,G118,SYN004,"Armed attack in progress
+During a visit to Pine Ward 118 I noticed this issue. Armed attack in progress. Can the department investigate?"
+G047-0,Repeated power outage,Residents of Lotus Ward 047 report the following problem. Repeated power outage. Please check the site.,Electricity,MEDIUM,English,image,2025-01-26T06:00:00+00:00,Lotus Ward 047,,G047,SYN092,"Repeated power outage
+Residents of Lotus Ward 047 report the following problem. Repeated power outage. Please check the site."
+G101-1,Faded police help sign,Faded police help sign near Coral Ward 101. Please inspect the area.,Police and Public Safety,LOW,English,voice,2025-01-27T03:00:00+00:00,Coral Ward 101,,G101,SYN084,"Faded police help sign
+Faded police help sign near Coral Ward 101. Please inspect the area."
+G043-2,Minor paint damage on light pole,During a visit to Coral Ward 043 I noticed this issue. Minor paint damage on light pole. Can the department investigate?,Electricity,LOW,English,scan,2025-01-26T21:00:00+00:00,Coral Ward 043,,G043,SYN014,"Minor paint damage on light pole
+During a visit to Coral Ward 043 I noticed this issue. Minor paint damage on light pole. Can the department investigate?"
+G051-1,Sparking transformer,Sparking transformer near Cedar Ward 051. Please inspect the area.,Electricity,HIGH,English,video,2025-03-18T04:00:00+00:00,Cedar Ward 051,,G051,SYN033,"Sparking transformer
+Sparking transformer near Cedar Ward 051. Please inspect the area."
+G011-0,No water for 4 days,No water for 4 days near Lake Ward 011. Please arrange an inspection.,Water Supply,HIGH,English,image,2025-04-26T09:00:00+00:00,Lake Ward 011,,G011,SYN092,"No water for 4 days
+No water for 4 days near Lake Ward 011. Please arrange an inspection."
+G013-2,Water outage has lasted 4 days,During a visit to Pine Ward 013 I noticed this issue. Water outage has lasted 4 days. Can the department investigate?,Water Supply,HIGH,English,image,2025-07-31T16:00:00+00:00,Pine Ward 013,,G013,SYN036,"Water outage has lasted 4 days
+During a visit to Pine Ward 013 I noticed this issue. Water outage has lasted 4 days. Can the department investigate?"
+G006-1,Repeated water supply disruption,Repeated water supply disruption near Cedar Ward 006. Please arrange an inspection.,Water Supply,MEDIUM,English,text,2025-01-06T05:00:00+00:00,Cedar Ward 006,,G006,SYN002,"Repeated water supply disruption
+Repeated water supply disruption near Cedar Ward 006. Please arrange an inspection."
+G046-0,Repeated power outage,Repeated power outage near Willow Ward 046. Please arrange an inspection.,Electricity,MEDIUM,English,image,2025-04-06T08:00:00+00:00,Willow Ward 046,,G046,SYN081,"Repeated power outage
+Repeated power outage near Willow Ward 046. Please arrange an inspection."
+G006-0,Repeated water supply disruption,Repeated water supply disruption near Cedar Ward 006. Please arrange an inspection.,Water Supply,MEDIUM,English,video,2025-06-07T20:00:00+00:00,Cedar Ward 006,,G006,SYN075,"Repeated water supply disruption
+Repeated water supply disruption near Cedar Ward 006. Please arrange an inspection."
+G107-1,Repeated obstruction of crossing,Repeated obstruction of crossing near Cedar Ward 107. Please inspect the area.,Police and Public Safety,MEDIUM,English,video,2025-02-18T12:00:00+00:00,Cedar Ward 107,,G107,SYN079,"Repeated obstruction of crossing
+Repeated obstruction of crossing near Cedar Ward 107. Please inspect the area."
+G052-0,Sparking transformer,Residents of Lotus Ward 052 report the following problem. Sparking transformer. Please check the site.,Electricity,HIGH,English,image,2025-08-25T17:00:00+00:00,Lotus Ward 052,,G052,SYN039,"Sparking transformer
+Residents of Lotus Ward 052 report the following problem. Sparking transformer. Please check the site."
+G072-0,Sewage overflow,Residents of Willow Ward 072 report the following problem. Sewage overflow. Please check the site.,Sanitation and Waste Management,HIGH,English,video,2025-08-31T20:00:00+00:00,Willow Ward 072,,G072,SYN036,"Sewage overflow
+Residents of Willow Ward 072 report the following problem. Sewage overflow. Please check the site."
+G077-0,Toxic gas from waste pit,Residents of Pine Ward 077 report the following problem. Toxic gas from waste pit. Please check the site.,Sanitation and Waste Management,CRITICAL,English,text,2025-05-19T08:00:00+00:00,Pine Ward 077,,G077,SYN065,"Toxic gas from waste pit
+Residents of Pine Ward 077 report the following problem. Toxic gas from waste pit. Please check the site."
+G076-2,Waste dump releasing toxic gas,Waste dump releasing toxic gas near Cedar Ward 076. Please arrange an inspection.,Sanitation and Waste Management,CRITICAL,English,image,2025-05-19T08:00:00+00:00,Cedar Ward 076,,G076,SYN067,"Waste dump releasing toxic gas
+Waste dump releasing toxic gas near Cedar Ward 076. Please arrange an inspection."
+G008-0,Repeated water supply disruption,During a visit to Lake Ward 008 I noticed this issue. Repeated water supply disruption. Can the department investigate?,Water Supply,MEDIUM,English,scan,2025-06-25T15:00:00+00:00,Lake Ward 008,,G008,SYN093,"Repeated water supply disruption
+During a visit to Lake Ward 008 I noticed this issue. Repeated water supply disruption. Can the department investigate?"
+G038-0,Bridge deck failure with immediate danger,During a visit to Lake Ward 038 I noticed this issue. Bridge deck failure with immediate danger. Can the department investigate?,Roads and Infrastructure,CRITICAL,English,image,2025-06-28T09:00:00+00:00,Lake Ward 038,,G038,SYN098,"Bridge deck failure with immediate danger
+During a visit to Lake Ward 038 I noticed this issue. Bridge deck failure with immediate danger. Can the department investigate?"
+G043-0,Routine maintenance for lamp paint,During a visit to Coral Ward 043 I noticed this issue. Routine maintenance for lamp paint. Can the department investigate?,Electricity,LOW,English,scan,2025-08-20T10:00:00+00:00,Coral Ward 043,,G043,SYN077,"Routine maintenance for lamp paint
+During a visit to Coral Ward 043 I noticed this issue. Routine maintenance for lamp paint. Can the department investigate?"
+G052-2,Sparking electrical cabinet,Residents of Lotus Ward 052 report the following problem. Sparking electrical cabinet. Please check the site.,Electricity,HIGH,English,video,2025-03-21T09:00:00+00:00,Lotus Ward 052,,G052,SYN011,"Sparking electrical cabinet
+Residents of Lotus Ward 052 report the following problem. Sparking electrical cabinet. Please check the site."
+G066-2,Repeated missed waste collection,Repeated missed waste collection near Cedar Ward 066. Please arrange an inspection.,Sanitation and Waste Management,MEDIUM,English,image,2025-04-09T15:00:00+00:00,Cedar Ward 066,,G066,SYN004,"Repeated missed waste collection
+Repeated missed waste collection near Cedar Ward 066. Please arrange an inspection."
+G013-1,No water for 4 days,No water for 4 days near Pine Ward 013. Please inspect the area.,Water Supply,HIGH,English,video,2025-04-14T10:00:00+00:00,Pine Ward 013,,G013,SYN040,"No water for 4 days
+No water for 4 days near Pine Ward 013. Please inspect the area."
+G038-1,Bridge deck failure with immediate danger,During a visit to Lake Ward 038 I noticed this issue. Bridge deck failure with immediate danger. Can the department investigate?,Roads and Infrastructure,CRITICAL,English,video,2025-03-25T21:00:00+00:00,Lake Ward 038,,G038,SYN027,"Bridge deck failure with immediate danger
+During a visit to Lake Ward 038 I noticed this issue. Bridge deck failure with immediate danger. Can the department investigate?"
+G073-0,Sewage overflow,During a visit to Cedar Ward 073 I noticed this issue. Sewage overflow. Can the department investigate?,Sanitation and Waste Management,HIGH,English,text,2025-06-11T17:00:00+00:00,Cedar Ward 073,,G073,SYN063,"Sewage overflow
+During a visit to Cedar Ward 073 I noticed this issue. Sewage overflow. Can the department investigate?"
+G023-2,Routine repaint needed for cycle path,During a visit to Cedar Ward 023 I noticed this issue. Routine repaint needed for cycle path. Can the department investigate?,Roads and Infrastructure,LOW,English,text,2025-01-27T16:00:00+00:00,Cedar Ward 023,,G023,SYN057,"Routine repaint needed for cycle path
+During a visit to Cedar Ward 023 I noticed this issue. Routine repaint needed for cycle path. Can the department investigate?"
+G116-2,Immediate threat from armed assailants,Immediate threat from armed assailants near Willow Ward 116. Please arrange an inspection.,Police and Public Safety,CRITICAL,English,scan,2025-01-06T16:00:00+00:00,Willow Ward 116,,G116,SYN041,"Immediate threat from armed assailants
+Immediate threat from armed assailants near Willow Ward 116. Please arrange an inspection."
+G083-2,Faded clinic directions,During a visit to Lotus Ward 083 I noticed this issue. Faded clinic directions. Can the department investigate?,Public Health,LOW,English,image,2025-08-27T01:00:00+00:00,Lotus Ward 083,,G083,SYN029,"Faded clinic directions
+During a visit to Lotus Ward 083 I noticed this issue. Faded clinic directions. Can the department investigate?"
+G088-0,Broken clinic benches,During a visit to Lake Ward 088 I noticed this issue. Broken clinic benches. Can the department investigate?,Public Health,MEDIUM,English,image,2025-01-28T20:00:00+00:00,Lake Ward 088,,G088,SYN080,"Broken clinic benches
+During a visit to Lake Ward 088 I noticed this issue. Broken clinic benches. Can the department investigate?"
+G097-1,Immediate danger from oxygen failure,Immediate danger from oxygen failure near Lake Ward 097. Please inspect the area.,Public Health,CRITICAL,English,image,2025-03-20T00:00:00+00:00,Lake Ward 097,,G097,SYN037,"Immediate danger from oxygen failure
+Immediate danger from oxygen failure near Lake Ward 097. Please inspect the area."
+G111-0,Crowd blocked ambulance,Crowd blocked ambulance near Coral Ward 111. Please arrange an inspection.,Police and Public Safety,HIGH,English,video,2025-07-05T06:00:00+00:00,Coral Ward 111,,G111,SYN030,"Crowd blocked ambulance
+Crowd blocked ambulance near Coral Ward 111. Please arrange an inspection."
+G061-2,Small amount of waste beside bin,Small amount of waste beside bin near Lotus Ward 061. Please arrange an inspection.,Sanitation and Waste Management,LOW,English,video,2025-04-23T12:00:00+00:00,Lotus Ward 061,,G061,SYN085,"Small amount of waste beside bin
+Small amount of waste beside bin near Lotus Ward 061. Please arrange an inspection."
+G002-0,Minor drip from a public tap,Residents of Coral Ward 002 report the following problem. Minor drip from a public tap. Please check the site.,Water Supply,LOW,English,video,2025-04-22T08:00:00+00:00,Coral Ward 002,,G002,SYN083,"Minor drip from a public tap
+Residents of Coral Ward 002 report the following problem. Minor drip from a public tap. Please check the site."
+G067-2,Repeated missed waste collection,Residents of Coral Ward 067 report the following problem. Repeated missed waste collection. Please check the site.,Sanitation and Waste Management,MEDIUM,English,voice,2025-01-26T14:00:00+00:00,Coral Ward 067,,G067,SYN030,"Repeated missed waste collection
+Residents of Coral Ward 067 report the following problem. Repeated missed waste collection. Please check the site."
+G111-1,Crowd blocked ambulance,Crowd blocked ambulance near Coral Ward 111. Please inspect the area.,Police and Public Safety,HIGH,English,image,2025-04-06T09:00:00+00:00,Coral Ward 111,,G111,SYN030,"Crowd blocked ambulance
+Crowd blocked ambulance near Coral Ward 111. Please inspect the area."
+G048-2,Power cuts every day,During a visit to Lake Ward 048 I noticed this issue. Power cuts every day. Can the department investigate?,Electricity,MEDIUM,English,voice,2025-05-24T00:00:00+00:00,Lake Ward 048,,G048,SYN062,"Power cuts every day
+During a visit to Lake Ward 048 I noticed this issue. Power cuts every day. Can the department investigate?"
+G058-2,Live wire hanging over footpath,During a visit to Lotus Ward 058 I noticed this issue. Live wire hanging over footpath. Can the department investigate?,Electricity,CRITICAL,English,text,2025-01-26T22:00:00+00:00,Lotus Ward 058,,G058,SYN015,"Live wire hanging over footpath
+During a visit to Lotus Ward 058 I noticed this issue. Live wire hanging over footpath. Can the department investigate?"
+G002-1,Minor drip from a public tap,Residents of Coral Ward 002 report the following problem. Minor drip from a public tap. Please check the site.,Water Supply,LOW,English,text,2025-06-10T03:00:00+00:00,Coral Ward 002,,G002,SYN025,"Minor drip from a public tap
+Residents of Coral Ward 002 report the following problem. Minor drip from a public tap. Please check the site."
+G042-0,Routine maintenance for lamp paint,Residents of Lake Ward 042 report the following problem. Routine maintenance for lamp paint. Please check the site.,Electricity,LOW,English,video,2025-09-01T14:00:00+00:00,Lake Ward 042,,G042,SYN036,"Routine maintenance for lamp paint
+Residents of Lake Ward 042 report the following problem. Routine maintenance for lamp paint. Please check the site."
+G081-0,Routine clinic sign repaint,Routine clinic sign repaint near Pine Ward 081. Please arrange an inspection.,Public Health,LOW,English,voice,2025-01-07T15:00:00+00:00,Pine Ward 081,,G081,SYN005,"Routine clinic sign repaint
+Routine clinic sign repaint near Pine Ward 081. Please arrange an inspection."
+G116-1,Armed attack in progress,Armed attack in progress near Willow Ward 116. Please arrange an inspection.,Police and Public Safety,CRITICAL,English,video,2025-05-06T10:00:00+00:00,Willow Ward 116,,G116,SYN051,"Armed attack in progress
+Armed attack in progress near Willow Ward 116. Please arrange an inspection."
+G071-1,Sewage overflow,Sewage overflow near Willow Ward 071. Please inspect the area.,Sanitation and Waste Management,HIGH,English,scan,2025-02-13T00:00:00+00:00,Willow Ward 071,,G071,SYN002,"Sewage overflow
+Sewage overflow near Willow Ward 071. Please inspect the area."
+G108-1,Repeated obstruction of crossing,During a visit to Lake Ward 108 I noticed this issue. Repeated obstruction of crossing. Can the department investigate?,Police and Public Safety,MEDIUM,English,image,2025-01-22T09:00:00+00:00,Lake Ward 108,,G108,SYN030,"Repeated obstruction of crossing
+During a visit to Lake Ward 108 I noticed this issue. Repeated obstruction of crossing. Can the department investigate?"
+G096-1,Immediate danger from oxygen failure,Immediate danger from oxygen failure near Lake Ward 096. Please arrange an inspection.,Public Health,CRITICAL,English,image,2025-04-21T00:00:00+00:00,Lake Ward 096,,G096,SYN066,"Immediate danger from oxygen failure
+Immediate danger from oxygen failure near Lake Ward 096. Please arrange an inspection."
+G023-1,Faded cycle lane marking,Faded cycle lane marking near Cedar Ward 023. Please inspect the area.,Roads and Infrastructure,LOW,English,voice,2025-07-12T15:00:00+00:00,Cedar Ward 023,,G023,SYN087,"Faded cycle lane marking
+Faded cycle lane marking near Cedar Ward 023. Please inspect the area."
+G003-0,Minor drip from a public tap,During a visit to Cedar Ward 003 I noticed this issue. Minor drip from a public tap. Can the department investigate?,Water Supply,LOW,English,video,2025-06-07T07:00:00+00:00,Cedar Ward 003,,G003,SYN078,"Minor drip from a public tap
+During a visit to Cedar Ward 003 I noticed this issue. Minor drip from a public tap. Can the department investigate?"
+G056-2,Live wire hanging over footpath,Live wire hanging over footpath near Coral Ward 056. Please arrange an inspection.,Electricity,CRITICAL,English,scan,2025-01-25T15:00:00+00:00,Coral Ward 056,,G056,SYN095,"Live wire hanging over footpath
+Live wire hanging over footpath near Coral Ward 056. Please arrange an inspection."
+G073-2,Sewage overflow onto pavement,During a visit to Cedar Ward 073 I noticed this issue. Sewage overflow onto pavement. Can the department investigate?,Sanitation and Waste Management,HIGH,English,text,2025-05-11T09:00:00+00:00,Cedar Ward 073,,G073,SYN009,"Sewage overflow onto pavement
+During a visit to Cedar Ward 073 I noticed this issue. Sewage overflow onto pavement. Can the department investigate?"
+G033-2,Major damage to carriageway,During a visit to Cedar Ward 033 I noticed this issue. Major damage to carriageway. Can the department investigate?,Roads and Infrastructure,HIGH,English,voice,2025-03-04T18:00:00+00:00,Cedar Ward 033,,G033,SYN077,"Major damage to carriageway
+During a visit to Cedar Ward 033 I noticed this issue. Major damage to carriageway. Can the department investigate?"
+G033-0,Deep pothole across traffic lane,During a visit to Cedar Ward 033 I noticed this issue. Deep pothole across traffic lane. Can the department investigate?,Roads and Infrastructure,HIGH,English,text,2025-07-22T20:00:00+00:00,Cedar Ward 033,,G033,SYN041,"Deep pothole across traffic lane
+During a visit to Cedar Ward 033 I noticed this issue. Deep pothole across traffic lane. Can the department investigate?"
+G101-0,Faded police help sign,Faded police help sign near Coral Ward 101. Please arrange an inspection.,Police and Public Safety,LOW,English,voice,2025-08-05T09:00:00+00:00,Coral Ward 101,,G101,SYN052,"Faded police help sign
+Faded police help sign near Coral Ward 101. Please arrange an inspection."
+G112-1,Crowd blocked ambulance,Residents of Cedar Ward 112 report the following problem. Crowd blocked ambulance. Please check the site.,Police and Public Safety,HIGH,English,text,2025-04-20T00:00:00+00:00,Cedar Ward 112,,G112,SYN025,"Crowd blocked ambulance
+Residents of Cedar Ward 112 report the following problem. Crowd blocked ambulance. Please check the site."
+G113-1,Crowd blocked ambulance,Crowd blocked ambulance near Lotus Ward 113. Please inspect the area.,Police and Public Safety,HIGH,English,video,2025-01-18T04:00:00+00:00,Lotus Ward 113,,G113,SYN074,"Crowd blocked ambulance
+Crowd blocked ambulance near Lotus Ward 113. Please inspect the area."
+G012-1,No water for 4 days,Residents of Willow Ward 012 report the following problem. No water for 4 days. Please check the site.,Water Supply,HIGH,English,image,2025-01-24T00:00:00+00:00,Willow Ward 012,,G012,SYN092,"No water for 4 days
+Residents of Willow Ward 012 report the following problem. No water for 4 days. Please check the site."
+G093-0,Fever outbreak,During a visit to Cedar Ward 093 I noticed this issue. Fever outbreak. Can the department investigate?,Public Health,HIGH,English,video,2025-04-13T05:00:00+00:00,Cedar Ward 093,,G093,SYN054,"Fever outbreak
+During a visit to Cedar Ward 093 I noticed this issue. Fever outbreak. Can the department investigate?"
+G042-2,Minor paint damage on light pole,Residents of Lake Ward 042 report the following problem. Minor paint damage on light pole. Please check the site.,Electricity,LOW,English,video,2025-05-31T20:00:00+00:00,Lake Ward 042,,G042,SYN012,"Minor paint damage on light pole
+Residents of Lake Ward 042 report the following problem. Minor paint damage on light pole. Please check the site."
+G001-1,Minor drip from a public tap,Minor drip from a public tap near Lake Ward 001. Please inspect the area.,Water Supply,LOW,English,image,2025-06-06T19:00:00+00:00,Lake Ward 001,,G001,SYN044,"Minor drip from a public tap
+Minor drip from a public tap near Lake Ward 001. Please inspect the area."
+G051-2,Sparking electrical cabinet,Sparking electrical cabinet near Cedar Ward 051. Please arrange an inspection.,Electricity,HIGH,English,video,2025-07-07T12:00:00+00:00,Cedar Ward 051,,G051,SYN075,"Sparking electrical cabinet
+Sparking electrical cabinet near Cedar Ward 051. Please arrange an inspection."
+G032-0,Deep pothole across traffic lane,Residents of Lake Ward 032 report the following problem. Deep pothole across traffic lane. Please check the site.,Roads and Infrastructure,HIGH,English,image,2025-05-09T22:00:00+00:00,Lake Ward 032,,G032,SYN037,"Deep pothole across traffic lane
+Residents of Lake Ward 032 report the following problem. Deep pothole across traffic lane. Please check the site."
+G047-1,Repeated power outage,Repeated power outage near Lotus Ward 047. Please inspect the area.,Electricity,MEDIUM,English,voice,2025-02-28T13:00:00+00:00,Lotus Ward 047,,G047,SYN069,"Repeated power outage
+Repeated power outage near Lotus Ward 047. Please inspect the area."
+G082-1,Routine clinic sign repaint,Residents of Pine Ward 082 report the following problem. Routine clinic sign repaint. Please check the site.,Public Health,LOW,English,voice,2025-05-20T20:00:00+00:00,Pine Ward 082,,G082,SYN012,"Routine clinic sign repaint
+Residents of Pine Ward 082 report the following problem. Routine clinic sign repaint. Please check the site."
+G096-2,Clinic oxygen supply failure poses immediate threat,Clinic oxygen supply failure poses immediate threat near Lake Ward 096. Please arrange an inspection.,Public Health,CRITICAL,English,voice,2025-08-10T18:00:00+00:00,Lake Ward 096,,G096,SYN039,"Clinic oxygen supply failure poses immediate threat
+Clinic oxygen supply failure poses immediate threat near Lake Ward 096. Please arrange an inspection."
+G026-0,Pothole beside bus stop,Pothole beside bus stop near Coral Ward 026. Please arrange an inspection.,Roads and Infrastructure,MEDIUM,English,text,2025-08-17T09:00:00+00:00,Coral Ward 026,,G026,SYN090,"Pothole beside bus stop
+Pothole beside bus stop near Coral Ward 026. Please arrange an inspection."
+G021-2,Routine repaint needed for cycle path,Routine repaint needed for cycle path near Willow Ward 021. Please arrange an inspection.,Roads and Infrastructure,LOW,English,scan,2025-09-07T21:00:00+00:00,Willow Ward 021,,G021,SYN036,"Routine repaint needed for cycle path
+Routine repaint needed for cycle path near Willow Ward 021. Please arrange an inspection."
+G091-1,Fever outbreak,Fever outbreak near Lake Ward 091. Please inspect the area.,Public Health,HIGH,English,image,2025-08-25T00:00:00+00:00,Lake Ward 091,,G091,SYN044,"Fever outbreak
+Fever outbreak near Lake Ward 091. Please inspect the area."
+G011-1,No water for 4 days,No water for 4 days near Lake Ward 011. Please inspect the area.,Water Supply,HIGH,English,text,2025-09-02T22:00:00+00:00,Lake Ward 011,,G011,SYN090,"No water for 4 days
+No water for 4 days near Lake Ward 011. Please inspect the area."
+G036-1,Bridge deck failure with immediate danger,Bridge deck failure with immediate danger near Pine Ward 036. Please arrange an inspection.,Roads and Infrastructure,CRITICAL,English,video,2025-02-27T17:00:00+00:00,Pine Ward 036,,G036,SYN069,"Bridge deck failure with immediate danger
+Bridge deck failure with immediate danger near Pine Ward 036. Please arrange an inspection."
+G018-1,Building collapse after water main burst,During a visit to Cedar Ward 018 I noticed this issue. Building collapse after water main burst. Can the department investigate?,Water Supply,CRITICAL,English,scan,2025-07-13T04:00:00+00:00,Cedar Ward 018,,G018,SYN094,"Building collapse after water main burst
+During a visit to Cedar Ward 018 I noticed this issue. Building collapse after water main burst. Can the department investigate?"
+G026-1,Pothole beside bus stop,Pothole beside bus stop near Coral Ward 026. Please arrange an inspection.,Roads and Infrastructure,MEDIUM,English,video,2025-01-06T15:00:00+00:00,Coral Ward 026,,G026,SYN034,"Pothole beside bus stop
+Pothole beside bus stop near Coral Ward 026. Please arrange an inspection."
+G092-2,Disease outbreak reported,Residents of Cedar Ward 092 report the following problem. Disease outbreak reported. Please check the site.,Public Health,HIGH,English,scan,2025-08-19T23:00:00+00:00,Cedar Ward 092,,G092,SYN079,"Disease outbreak reported
+Residents of Cedar Ward 092 report the following problem. Disease outbreak reported. Please check the site."
+G077-2,Waste dump releasing toxic gas,Residents of Pine Ward 077 report the following problem. Waste dump releasing toxic gas. Please check the site.,Sanitation and Waste Management,CRITICAL,English,scan,2025-03-27T01:00:00+00:00,Pine Ward 077,,G077,SYN062,"Waste dump releasing toxic gas
+Residents of Pine Ward 077 report the following problem. Waste dump releasing toxic gas. Please check the site."
+G097-2,Clinic oxygen supply failure poses immediate threat,Residents of Lake Ward 097 report the following problem. Clinic oxygen supply failure poses immediate threat. Please check the site.,Public Health,CRITICAL,English,image,2025-08-09T11:00:00+00:00,Lake Ward 097,,G097,SYN037,"Clinic oxygen supply failure poses immediate threat
+Residents of Lake Ward 097 report the following problem. Clinic oxygen supply failure poses immediate threat. Please check the site."
+G002-2,Small leak at the drinking fountain,Residents of Coral Ward 002 report the following problem. Small leak at the drinking fountain. Please check the site.,Water Supply,LOW,English,voice,2025-06-04T08:00:00+00:00,Coral Ward 002,,G002,SYN055,"Small leak at the drinking fountain
+Residents of Coral Ward 002 report the following problem. Small leak at the drinking fountain. Please check the site."
+G057-0,Exposed live wires,Residents of Coral Ward 057 report the following problem. Exposed live wires. Please check the site.,Electricity,CRITICAL,English,text,2025-08-14T14:00:00+00:00,Coral Ward 057,,G057,SYN026,"Exposed live wires
+Residents of Coral Ward 057 report the following problem. Exposed live wires. Please check the site."
+G086-1,Broken clinic benches,Broken clinic benches near Coral Ward 086. Please arrange an inspection.,Public Health,MEDIUM,English,scan,2025-05-13T18:00:00+00:00,Coral Ward 086,,G086,SYN070,"Broken clinic benches
+Broken clinic benches near Coral Ward 086. Please arrange an inspection."
+G067-1,Garbage accumulation,Garbage accumulation near Coral Ward 067. Please inspect the area.,Sanitation and Waste Management,MEDIUM,English,text,2025-03-20T20:00:00+00:00,Coral Ward 067,,G067,SYN050,"Garbage accumulation
+Garbage accumulation near Coral Ward 067. Please inspect the area."
+G072-2,Sewage overflow onto pavement,Residents of Willow Ward 072 report the following problem. Sewage overflow onto pavement. Please check the site.,Sanitation and Waste Management,HIGH,English,video,2025-01-21T23:00:00+00:00,Willow Ward 072,,G072,SYN010,"Sewage overflow onto pavement
+Residents of Willow Ward 072 report the following problem. Sewage overflow onto pavement. Please check the site."
+G041-1,Routine maintenance for lamp paint,Routine maintenance for lamp paint near Lotus Ward 041. Please inspect the area.,Electricity,LOW,English,scan,2025-05-09T06:00:00+00:00,Lotus Ward 041,,G041,SYN048,"Routine maintenance for lamp paint
+Routine maintenance for lamp paint near Lotus Ward 041. Please inspect the area."
+G027-2,బస్ స్టాప్ దగ్గర రోడ్డుపై గుంత ఉంది.,బస్ స్టాప్ దగ్గర రోడ్డుపై గుంత ఉంది.,Roads and Infrastructure,MEDIUM,Telugu,text,2025-03-22T20:00:00+00:00,Coral Ward 027,,G027,SYN082,"బస్ స్టాప్ దగ్గర రోడ్డుపై గుంత ఉంది.
+బస్ స్టాప్ దగ్గర రోడ్డుపై గుంత ఉంది."
+G047-2,Power cuts every day,Residents of Lotus Ward 047 report the following problem. Power cuts every day. Please check the site.,Electricity,MEDIUM,English,video,2025-06-04T04:00:00+00:00,Lotus Ward 047,,G047,SYN059,"Power cuts every day
+Residents of Lotus Ward 047 report the following problem. Power cuts every day. Please check the site."
+G046-2,Power cuts every day,Power cuts every day near Willow Ward 046. Please arrange an inspection.,Electricity,MEDIUM,English,text,2025-05-10T14:00:00+00:00,Willow Ward 046,,G046,SYN039,"Power cuts every day
+Power cuts every day near Willow Ward 046. Please arrange an inspection."
+G042-1,Routine maintenance for lamp paint,Residents of Lake Ward 042 report the following problem. Routine maintenance for lamp paint. Please check the site.,Electricity,LOW,English,text,2025-05-25T11:00:00+00:00,Lake Ward 042,,G042,SYN029,"Routine maintenance for lamp paint
+Residents of Lake Ward 042 report the following problem. Routine maintenance for lamp paint. Please check the site."
+G041-0,Routine maintenance for lamp paint,Routine maintenance for lamp paint near Lotus Ward 041. Please arrange an inspection.,Electricity,LOW,English,voice,2025-03-04T22:00:00+00:00,Lotus Ward 041,,G041,SYN019,"Routine maintenance for lamp paint
+Routine maintenance for lamp paint near Lotus Ward 041. Please arrange an inspection."
+G022-0,Faded cycle lane marking,Residents of Willow Ward 022 report the following problem. Faded cycle lane marking. Please check the site.,Roads and Infrastructure,LOW,English,video,2025-07-17T05:00:00+00:00,Willow Ward 022,,G022,SYN017,"Faded cycle lane marking
+Residents of Willow Ward 022 report the following problem. Faded cycle lane marking. Please check the site."
+G017-1,Building collapse after water main burst,Building collapse after water main burst near Willow Ward 017. Please inspect the area.,Water Supply,CRITICAL,English,text,2025-07-26T09:00:00+00:00,Willow Ward 017,,G017,SYN065,"Building collapse after water main burst
+Building collapse after water main burst near Willow Ward 017. Please inspect the area."
+G072-1,Sewage overflow,Residents of Willow Ward 072 report the following problem. Sewage overflow. Please check the site.,Sanitation and Waste Management,HIGH,English,image,2025-03-26T23:00:00+00:00,Willow Ward 072,,G072,SYN049,"Sewage overflow
+Residents of Willow Ward 072 report the following problem. Sewage overflow. Please check the site."
+G037-2,Immediate threat from collapsing bridge,Residents of Cedar Ward 037 report the following problem. Immediate threat from collapsing bridge. Please check the site.,Roads and Infrastructure,CRITICAL,English,image,2025-03-05T15:00:00+00:00,Cedar Ward 037,,G037,SYN007,"Immediate threat from collapsing bridge
+Residents of Cedar Ward 037 report the following problem. Immediate threat from collapsing bridge. Please check the site."
+G066-1,Garbage accumulation,Garbage accumulation near Cedar Ward 066. Please arrange an inspection.,Sanitation and Waste Management,MEDIUM,English,video,2025-05-25T00:00:00+00:00,Cedar Ward 066,,G066,SYN027,"Garbage accumulation
+Garbage accumulation near Cedar Ward 066. Please arrange an inspection."
+G028-0,Pothole beside bus stop,During a visit to Lake Ward 028 I noticed this issue. Pothole beside bus stop. Can the department investigate?,Roads and Infrastructure,MEDIUM,English,image,2025-05-05T09:00:00+00:00,Lake Ward 028,,G028,SYN011,"Pothole beside bus stop
+During a visit to Lake Ward 028 I noticed this issue. Pothole beside bus stop. Can the department investigate?"
+G006-2,Water stops every day,Water stops every day near Cedar Ward 006. Please arrange an inspection.,Water Supply,MEDIUM,English,scan,2025-05-04T03:00:00+00:00,Cedar Ward 006,,G006,SYN031,"Water stops every day
+Water stops every day near Cedar Ward 006. Please arrange an inspection."
+G087-1,Broken clinic benches,Broken clinic benches near Lotus Ward 087. Please inspect the area.,Public Health,MEDIUM,English,video,2025-02-09T19:00:00+00:00,Lotus Ward 087,,G087,SYN099,"Broken clinic benches
+Broken clinic benches near Lotus Ward 087. Please inspect the area."
+G063-1,Minor litter around bin,Minor litter around bin near Pine Ward 063. Please inspect the area.,Sanitation and Waste Management,LOW,English,text,2025-01-02T17:00:00+00:00,Pine Ward 063,,G063,SYN083,"Minor litter around bin
+Minor litter around bin near Pine Ward 063. Please inspect the area."
+G003-1,Minor drip from a public tap,Minor drip from a public tap near Cedar Ward 003. Please inspect the area.,Water Supply,LOW,English,image,2025-01-07T22:00:00+00:00,Cedar Ward 003,,G003,SYN066,"Minor drip from a public tap
+Minor drip from a public tap near Cedar Ward 003. Please inspect the area."
+G106-2,Crossing blocked by vehicles,Crossing blocked by vehicles near Cedar Ward 106. Please arrange an inspection.,Police and Public Safety,MEDIUM,English,voice,2025-02-25T08:00:00+00:00,Cedar Ward 106,,G106,SYN055,"Crossing blocked by vehicles
+Crossing blocked by vehicles near Cedar Ward 106. Please arrange an inspection."
+G111-2,Blocked ambulance at crossing,Blocked ambulance at crossing near Coral Ward 111. Please arrange an inspection.,Police and Public Safety,HIGH,English,text,2025-04-20T04:00:00+00:00,Coral Ward 111,,G111,SYN088,"Blocked ambulance at crossing
+Blocked ambulance at crossing near Coral Ward 111. Please arrange an inspection."
+G021-0,Faded cycle lane marking,Faded cycle lane marking near Willow Ward 021. Please arrange an inspection.,Roads and Infrastructure,LOW,English,image,2025-05-19T23:00:00+00:00,Willow Ward 021,,G021,SYN071,"Faded cycle lane marking
+Faded cycle lane marking near Willow Ward 021. Please arrange an inspection."
+G091-0,Fever outbreak,Fever outbreak near Lake Ward 091. Please arrange an inspection.,Public Health,HIGH,English,video,2025-02-02T06:00:00+00:00,Lake Ward 091,,G091,SYN006,"Fever outbreak
+Fever outbreak near Lake Ward 091. Please arrange an inspection."
+G102-1,Faded police help sign,Residents of Cedar Ward 102 report the following problem. Faded police help sign. Please check the site.,Police and Public Safety,LOW,English,scan,2025-06-23T15:00:00+00:00,Cedar Ward 102,,G102,SYN014,"Faded police help sign
+Residents of Cedar Ward 102 report the following problem. Faded police help sign. Please check the site."
+G068-0,Garbage accumulation,During a visit to Coral Ward 068 I noticed this issue. Garbage accumulation. Can the department investigate?,Sanitation and Waste Management,MEDIUM,English,video,2025-08-24T17:00:00+00:00,Coral Ward 068,,G068,SYN069,"Garbage accumulation
+During a visit to Coral Ward 068 I noticed this issue. Garbage accumulation. Can the department investigate?"
+G108-2,Crossing blocked by vehicles,During a visit to Lake Ward 108 I noticed this issue. Crossing blocked by vehicles. Can the department investigate?,Police and Public Safety,MEDIUM,English,text,2025-05-25T00:00:00+00:00,Lake Ward 108,,G108,SYN073,"Crossing blocked by vehicles
+During a visit to Lake Ward 108 I noticed this issue. Crossing blocked by vehicles. Can the department investigate?"
+G108-0,Repeated obstruction of crossing,During a visit to Lake Ward 108 I noticed this issue. Repeated obstruction of crossing. Can the department investigate?,Police and Public Safety,MEDIUM,English,video,2025-01-08T15:00:00+00:00,Lake Ward 108,,G108,SYN040,"Repeated obstruction of crossing
+During a visit to Lake Ward 108 I noticed this issue. Repeated obstruction of crossing. Can the department investigate?"
+G071-2,Sewage overflow onto pavement,Sewage overflow onto pavement near Willow Ward 071. Please arrange an inspection.,Sanitation and Waste Management,HIGH,English,text,2025-07-13T19:00:00+00:00,Willow Ward 071,,G071,SYN039,"Sewage overflow onto pavement
+Sewage overflow onto pavement near Willow Ward 071. Please arrange an inspection."
+G101-2,Routine repaint of police booth,Routine repaint of police booth near Coral Ward 101. Please arrange an inspection.,Police and Public Safety,LOW,English,text,2025-07-24T09:00:00+00:00,Coral Ward 101,,G101,SYN093,"Routine repaint of police booth
+Routine repaint of police booth near Coral Ward 101. Please arrange an inspection."
+G007-0,Repeated water supply disruption,Residents of Coral Ward 007 report the following problem. Repeated water supply disruption. Please check the site.,Water Supply,MEDIUM,English,scan,2025-05-18T03:00:00+00:00,Coral Ward 007,,G007,SYN041,"Repeated water supply disruption
+Residents of Coral Ward 007 report the following problem. Repeated water supply disruption. Please check the site."
+G087-2,Repeated damage to clinic seats,Residents of Lotus Ward 087 report the following problem. Repeated damage to clinic seats. Please check the site.,Public Health,MEDIUM,English,video,2025-01-06T17:00:00+00:00,Lotus Ward 087,,G087,SYN037,"Repeated damage to clinic seats
+Residents of Lotus Ward 087 report the following problem. Repeated damage to clinic seats. Please check the site."
+G016-0,Building collapse after water main burst,Building collapse after water main burst near Willow Ward 016. Please arrange an inspection.,Water Supply,CRITICAL,English,scan,2025-02-18T01:00:00+00:00,Willow Ward 016,,G016,SYN014,"Building collapse after water main burst
+Building collapse after water main burst near Willow Ward 016. Please arrange an inspection."
+G037-1,Bridge deck failure with immediate danger,Bridge deck failure with immediate danger near Cedar Ward 037. Please inspect the area.,Roads and Infrastructure,CRITICAL,English,voice,2025-05-12T08:00:00+00:00,Cedar Ward 037,,G037,SYN032,"Bridge deck failure with immediate danger
+Bridge deck failure with immediate danger near Cedar Ward 037. Please inspect the area."
+G097-0,Immediate danger from oxygen failure,Residents of Lake Ward 097 report the following problem. Immediate danger from oxygen failure. Please check the site.,Public Health,CRITICAL,English,scan,2025-06-02T08:00:00+00:00,Lake Ward 097,,G097,SYN079,"Immediate danger from oxygen failure
+Residents of Lake Ward 097 report the following problem. Immediate danger from oxygen failure. Please check the site."
+G092-0,Fever outbreak,Residents of Cedar Ward 092 report the following problem. Fever outbreak. Please check the site.,Public Health,HIGH,English,text,2025-07-31T23:00:00+00:00,Cedar Ward 092,,G092,SYN031,"Fever outbreak
+Residents of Cedar Ward 092 report the following problem. Fever outbreak. Please check the site."
+G081-1,Routine clinic sign repaint,Routine clinic sign repaint near Pine Ward 081. Please inspect the area.,Public Health,LOW,English,voice,2025-02-26T04:00:00+00:00,Pine Ward 081,,G081,SYN004,"Routine clinic sign repaint
+Routine clinic sign repaint near Pine Ward 081. Please inspect the area."
+G032-1,Deep pothole across traffic lane,Residents of Lake Ward 032 report the following problem. Deep pothole across traffic lane. Please check the site.,Roads and Infrastructure,HIGH,English,voice,2025-06-30T08:00:00+00:00,Lake Ward 032,,G032,SYN006,"Deep pothole across traffic lane
+Residents of Lake Ward 032 report the following problem. Deep pothole across traffic lane. Please check the site."
+G022-2,Routine repaint needed for cycle path,Residents of Willow Ward 022 report the following problem. Routine repaint needed for cycle path. Please check the site.,Roads and Infrastructure,LOW,English,scan,2025-02-07T18:00:00+00:00,Willow Ward 022,,G022,SYN000,"Routine repaint needed for cycle path
+Residents of Willow Ward 022 report the following problem. Routine repaint needed for cycle path. Please check the site."
+G007-1,Repeated water supply disruption,Repeated water supply disruption near Coral Ward 007. Please inspect the area.,Water Supply,MEDIUM,English,video,2025-04-15T04:00:00+00:00,Coral Ward 007,,G007,SYN031,"Repeated water supply disruption
+Repeated water supply disruption near Coral Ward 007. Please inspect the area."
+G082-2,Faded clinic directions,Residents of Pine Ward 082 report the following problem. Faded clinic directions. Please check the site.,Public Health,LOW,English,video,2025-09-04T03:00:00+00:00,Pine Ward 082,,G082,SYN064,"Faded clinic directions
+Residents of Pine Ward 082 report the following problem. Faded clinic directions. Please check the site."
+G046-1,Repeated power outage,Repeated power outage near Willow Ward 046. Please arrange an inspection.,Electricity,MEDIUM,English,scan,2025-07-23T23:00:00+00:00,Willow Ward 046,,G046,SYN087,"Repeated power outage
+Repeated power outage near Willow Ward 046. Please arrange an inspection."
+G033-1,Deep pothole across traffic lane,Deep pothole across traffic lane near Cedar Ward 033. Please inspect the area.,Roads and Infrastructure,HIGH,English,scan,2025-06-03T21:00:00+00:00,Cedar Ward 033,,G033,SYN033,"Deep pothole across traffic lane
+Deep pothole across traffic lane near Cedar Ward 033. Please inspect the area."
+G102-2,Routine repaint of police booth,Residents of Cedar Ward 102 report the following problem. Routine repaint of police booth. Please check the site.,Police and Public Safety,LOW,English,voice,2025-01-23T04:00:00+00:00,Cedar Ward 102,,G102,SYN015,"Routine repaint of police booth
+Residents of Cedar Ward 102 report the following problem. Routine repaint of police booth. Please check the site."
+G048-0,Repeated power outage,During a visit to Lake Ward 048 I noticed this issue. Repeated power outage. Can the department investigate?,Electricity,MEDIUM,English,scan,2025-07-26T13:00:00+00:00,Lake Ward 048,,G048,SYN078,"Repeated power outage
+During a visit to Lake Ward 048 I noticed this issue. Repeated power outage. Can the department investigate?"
+G081-2,Faded clinic directions,Faded clinic directions near Pine Ward 081. Please arrange an inspection.,Public Health,LOW,English,voice,2025-06-14T13:00:00+00:00,Pine Ward 081,,G081,SYN037,"Faded clinic directions
+Faded clinic directions near Pine Ward 081. Please arrange an inspection."
+G007-2,Water stops every day,Residents of Coral Ward 007 report the following problem. Water stops every day. Please check the site.,Water Supply,MEDIUM,English,text,2025-08-12T05:00:00+00:00,Coral Ward 007,,G007,SYN016,"Water stops every day
+Residents of Coral Ward 007 report the following problem. Water stops every day. Please check the site."
+G058-1,Exposed live wires,During a visit to Lotus Ward 058 I noticed this issue. Exposed live wires. Can the department investigate?,Electricity,CRITICAL,English,voice,2025-05-25T02:00:00+00:00,Lotus Ward 058,,G058,SYN036,"Exposed live wires
+During a visit to Lotus Ward 058 I noticed this issue. Exposed live wires. Can the department investigate?"
+G028-1,Pothole beside bus stop,During a visit to Lake Ward 028 I noticed this issue. Pothole beside bus stop. Can the department investigate?,Roads and Infrastructure,MEDIUM,English,text,2025-04-14T04:00:00+00:00,Lake Ward 028,,G028,SYN083,"Pothole beside bus stop
+During a visit to Lake Ward 028 I noticed this issue. Pothole beside bus stop. Can the department investigate?"
+G032-2,Major damage to carriageway,Residents of Lake Ward 032 report the following problem. Major damage to carriageway. Please check the site.,Roads and Infrastructure,HIGH,English,image,2025-05-17T09:00:00+00:00,Lake Ward 032,,G032,SYN047,"Major damage to carriageway
+Residents of Lake Ward 032 report the following problem. Major damage to carriageway. Please check the site."
+G027-0,Pothole beside bus stop,Residents of Coral Ward 027 report the following problem. Pothole beside bus stop. Please check the site.,Roads and Infrastructure,MEDIUM,English,text,2025-08-24T02:00:00+00:00,Coral Ward 027,,G027,SYN062,"Pothole beside bus stop
+Residents of Coral Ward 027 report the following problem. Pothole beside bus stop. Please check the site."
+G022-1,Faded cycle lane marking,Residents of Willow Ward 022 report the following problem. Faded cycle lane marking. Please check the site.,Roads and Infrastructure,LOW,English,text,2025-05-30T20:00:00+00:00,Willow Ward 022,,G022,SYN035,"Faded cycle lane marking
+Residents of Willow Ward 022 report the following problem. Faded cycle lane marking. Please check the site."
+G067-0,Garbage accumulation,Residents of Coral Ward 067 report the following problem. Garbage accumulation. Please check the site.,Sanitation and Waste Management,MEDIUM,English,scan,2025-02-06T19:00:00+00:00,Coral Ward 067,,G067,SYN036,"Garbage accumulation
+Residents of Coral Ward 067 report the following problem. Garbage accumulation. Please check the site."
+G008-2,Water stops every day,During a visit to Lake Ward 008 I noticed this issue. Water stops every day. Can the department investigate?,Water Supply,MEDIUM,English,voice,2025-07-19T11:00:00+00:00,Lake Ward 008,,G008,SYN042,"Water stops every day
+During a visit to Lake Ward 008 I noticed this issue. Water stops every day. Can the department investigate?"
+G053-1,Sparking transformer,Sparking transformer near Cedar Ward 053. Please inspect the area.,Electricity,HIGH,English,text,2025-08-11T07:00:00+00:00,Cedar Ward 053,,G053,SYN021,"Sparking transformer
+Sparking transformer near Cedar Ward 053. Please inspect the area."
+G083-1,Routine clinic sign repaint,Routine clinic sign repaint near Lotus Ward 083. Please inspect the area.,Public Health,LOW,English,video,2025-04-27T17:00:00+00:00,Lotus Ward 083,,G083,SYN021,"Routine clinic sign repaint
+Routine clinic sign repaint near Lotus Ward 083. Please inspect the area."
+G036-2,Immediate threat from collapsing bridge,Immediate threat from collapsing bridge near Pine Ward 036. Please arrange an inspection.,Roads and Infrastructure,CRITICAL,English,text,2025-09-04T12:00:00+00:00,Pine Ward 036,,G036,SYN034,"Immediate threat from collapsing bridge
+Immediate threat from collapsing bridge near Pine Ward 036. Please arrange an inspection."
+G088-1,Broken clinic benches,During a visit to Lake Ward 088 I noticed this issue. Broken clinic benches. Can the department investigate?,Public Health,MEDIUM,English,voice,2025-03-30T04:00:00+00:00,Lake Ward 088,,G088,SYN037,"Broken clinic benches
+During a visit to Lake Ward 088 I noticed this issue. Broken clinic benches. Can the department investigate?"
+G048-1,Repeated power outage,During a visit to Lake Ward 048 I noticed this issue. Repeated power outage. Can the department investigate?,Electricity,MEDIUM,English,text,2025-06-07T05:00:00+00:00,Lake Ward 048,,G048,SYN049,"Repeated power outage
+During a visit to Lake Ward 048 I noticed this issue. Repeated power outage. Can the department investigate?"
+G063-2,Small amount of waste beside bin,During a visit to Pine Ward 063 I noticed this issue. Small amount of waste beside bin. Can the department investigate?,Sanitation and Waste Management,LOW,English,text,2025-02-07T12:00:00+00:00,Pine Ward 063,,G063,SYN097,"Small amount of waste beside bin
+During a visit to Pine Ward 063 I noticed this issue. Small amount of waste beside bin. Can the department investigate?"
+G017-2,Water pipe burst; immediate danger from collapsing walls,Residents of Willow Ward 017 report the following problem. Water pipe burst; immediate danger from collapsing walls. Please check the site.,Water Supply,CRITICAL,English,text,2025-08-16T04:00:00+00:00,Willow Ward 017,,G017,SYN094,"Water pipe burst; immediate danger from collapsing walls
+Residents of Willow Ward 017 report the following problem. Water pipe burst; immediate danger from collapsing walls. Please check the site."
+G056-1,Exposed live wires,Exposed live wires near Coral Ward 056. Please arrange an inspection.,Electricity,CRITICAL,English,voice,2025-08-17T05:00:00+00:00,Coral Ward 056,,G056,SYN075,"Exposed live wires
+Exposed live wires near Coral Ward 056. Please arrange an inspection."
+G116-0,Armed attack in progress,Armed attack in progress near Willow Ward 116. Please arrange an inspection.,Police and Public Safety,CRITICAL,English,voice,2025-06-28T08:00:00+00:00,Willow Ward 116,,G116,SYN066,"Armed attack in progress
+Armed attack in progress near Willow Ward 116. Please arrange an inspection."
+G026-2,बस स्टॉप के पास सड़क में गड्ढा है।,बस स्टॉप के पास सड़क में गड्ढा है।,Roads and Infrastructure,MEDIUM,Hindi,video,2025-08-14T11:00:00+00:00,Coral Ward 026,,G026,SYN084,"बस स्टॉप के पास सड़क में गड्ढा है।
+बस स्टॉप के पास सड़क में गड्ढा है।"
+G098-1,Immediate danger from oxygen failure,During a visit to Lotus Ward 098 I noticed this issue. Immediate danger from oxygen failure. Can the department investigate?,Public Health,CRITICAL,English,video,2025-03-22T23:00:00+00:00,Lotus Ward 098,,G098,SYN060,"Immediate danger from oxygen failure
+During a visit to Lotus Ward 098 I noticed this issue. Immediate danger from oxygen failure. Can the department investigate?"
+G013-0,No water for 4 days,During a visit to Pine Ward 013 I noticed this issue. No water for 4 days. Can the department investigate?,Water Supply,HIGH,English,voice,2025-01-30T13:00:00+00:00,Pine Ward 013,,G013,SYN029,"No water for 4 days
+During a visit to Pine Ward 013 I noticed this issue. No water for 4 days. Can the department investigate?"
+G103-2,Routine repaint of police booth,During a visit to Willow Ward 103 I noticed this issue. Routine repaint of police booth. Can the department investigate?,Police and Public Safety,LOW,English,text,2025-05-29T23:00:00+00:00,Willow Ward 103,,G103,SYN045,"Routine repaint of police booth
+During a visit to Willow Ward 103 I noticed this issue. Routine repaint of police booth. Can the department investigate?"
+G041-2,Minor paint damage on light pole,Minor paint damage on light pole near Lotus Ward 041. Please arrange an inspection.,Electricity,LOW,English,scan,2025-06-15T07:00:00+00:00,Lotus Ward 041,,G041,SYN002,"Minor paint damage on light pole
+Minor paint damage on light pole near Lotus Ward 041. Please arrange an inspection."
+G018-0,Building collapse after water main burst,During a visit to Cedar Ward 018 I noticed this issue. Building collapse after water main burst. Can the department investigate?,Water Supply,CRITICAL,English,voice,2025-01-21T13:00:00+00:00,Cedar Ward 018,,G018,SYN070,"Building collapse after water main burst
+During a visit to Cedar Ward 018 I noticed this issue. Building collapse after water main burst. Can the department investigate?"
+G031-2,Major damage to carriageway,Major damage to carriageway near Coral Ward 031. Please arrange an inspection.,Roads and Infrastructure,HIGH,English,video,2025-05-31T09:00:00+00:00,Coral Ward 031,,G031,SYN043,"Major damage to carriageway
+Major damage to carriageway near Coral Ward 031. Please arrange an inspection."
+G031-1,Deep pothole across traffic lane,Deep pothole across traffic lane near Coral Ward 031. Please inspect the area.,Roads and Infrastructure,HIGH,English,video,2025-07-02T11:00:00+00:00,Coral Ward 031,,G031,SYN056,"Deep pothole across traffic lane
+Deep pothole across traffic lane near Coral Ward 031. Please inspect the area."
+G018-2,Water pipe burst; immediate danger from collapsing walls,During a visit to Cedar Ward 018 I noticed this issue. Water pipe burst; immediate danger from collapsing walls. Can the department investigate?,Water Supply,CRITICAL,English,text,2025-07-16T18:00:00+00:00,Cedar Ward 018,,G018,SYN040,"Water pipe burst; immediate danger from collapsing walls
+During a visit to Cedar Ward 018 I noticed this issue. Water pipe burst; immediate danger from collapsing walls. Can the department investigate?"

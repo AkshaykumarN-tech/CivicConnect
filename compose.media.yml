@@ -1,0 +1,14 @@
+x-media: &media
+  image: civicconnect-media:${CIVIC_MEDIA_BUILD:-voice}
+  build:
+    args:
+      ML: ${CIVIC_MEDIA_BUILD:-voice}
+  environment:
+    WHISPER_MODEL: /app/ml/models/voice/base.pt
+    OCR_LANG: eng+tam+hin+tel
+    INDICTRANS_PATH: ${CIVIC_TRANSLATION_DIR:-}
+services:
+  api:
+    <<: *media
+  worker:
+    <<: *media

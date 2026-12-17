@@ -1,0 +1,68 @@
+{
+  "total": 72,
+  "correct": 53,
+  "unknown": 19,
+  "accuracy": 0.7361111111111112,
+  "mean_ms": 0.23401388893439112,
+  "macro": {
+    "precision": 1.0,
+    "recall": 0.7361111111111112,
+    "f1": 0.8466275659824047
+  },
+  "classes": {
+    "LOW": {
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "f1": 0.9090909090909091,
+      "support": 18
+    },
+    "MEDIUM": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1": 0.8,
+      "support": 18
+    },
+    "HIGH": {
+      "precision": 1.0,
+      "recall": 0.7222222222222222,
+      "f1": 0.8387096774193549,
+      "support": 18
+    },
+    "CRITICAL": {
+      "precision": 1.0,
+      "recall": 0.7222222222222222,
+      "f1": 0.8387096774193549,
+      "support": 18
+    }
+  },
+  "confusion": {
+    "LOW": {
+      "LOW": 15,
+      "MEDIUM": 0,
+      "HIGH": 0,
+      "CRITICAL": 0,
+      "UNKNOWN": 3
+    },
+    "MEDIUM": {
+      "LOW": 0,
+      "MEDIUM": 12,
+      "HIGH": 0,
+      "CRITICAL": 0,
+      "UNKNOWN": 6
+    },
+    "HIGH": {
+      "LOW": 0,
+      "MEDIUM": 0,
+      "HIGH": 13,
+      "CRITICAL": 0,
+      "UNKNOWN": 5
+    },
+    "CRITICAL": {
+      "LOW": 0,
+      "MEDIUM": 0,
+      "HIGH": 0,
+      "CRITICAL": 13,
+      "UNKNOWN": 5
+    }
+  }
+}

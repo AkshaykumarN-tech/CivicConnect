@@ -1,0 +1,48 @@
+x-backend: &backend
+  build:
+    context: .
+    args:
+      ML: ${ML:-0}
+  env_file: .env
+  environment:
+    POSTGRES_HOST: db
+    SQLITE: "0"
+  volumes:
+    - evidence:/app/private
+    - ./ml/models:/app/ml/models:ro
+
+services:
+  db:
+    # Only native development needs the host port from docker-compose.yml.
+    ports: !reset []
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U civic -d civic"]
+      interval: 3s
+      timeout: 3s
+      retries: 25
+  migrate:
+    <<: *backend
+    command: ["migrate","--noinput"]
+    depends_on:
+      db:
+        condition: service_healthy
+  api:
+    <<: *backend
+    command: ["runserver","0.0.0.0:8000","--noreload","--insecure"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+  worker:
+    <<: *backend
+    command: ["worker"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+  web:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:5173:80"
+    depends_on:
+      - api
+volumes:
+  evidence:

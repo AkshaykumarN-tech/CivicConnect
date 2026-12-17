@@ -1,0 +1,145 @@
+id,title,description,department,urgency,language,submission_type,timestamp,location,media,group,user,text
+G065-1,A few wrappers remain on the plaza,A few wrappers remain on the plaza near Willow Ward 065. Please inspect the area.,Sanitation and Waste Management,LOW,English,text,2025-03-23T03:00:00+00:00,Willow Ward 065,,G065,SYN013,"A few wrappers remain on the plaza
+A few wrappers remain on the plaza near Willow Ward 065. Please inspect the area."
+G100-1,Several patients cannot breathe because respirators stopped,Several patients cannot breathe because respirators stopped near Coral Ward 100. Please inspect the area.,Public Health,CRITICAL,English,voice,2025-01-16T13:00:00+00:00,Coral Ward 100,,G100,SYN092,"Several patients cannot breathe because respirators stopped
+Several patients cannot breathe because respirators stopped near Coral Ward 100. Please inspect the area."
+G120-1,A person with a knife is attacking commuters,A person with a knife is attacking commuters near Coral Ward 120. Please inspect the area.,Police and Public Safety,CRITICAL,English,text,2025-09-07T09:00:00+00:00,Coral Ward 120,,G120,SYN032,"A person with a knife is attacking commuters
+A person with a knife is attacking commuters near Coral Ward 120. Please inspect the area."
+G080-0,Toxic gas escaping a drain,Toxic gas escaping a drain near Pine Ward 080. Please arrange an inspection.,Sanitation and Waste Management,CRITICAL,English,text,2025-08-27T01:00:00+00:00,Pine Ward 080,,G080,SYN098,"Toxic gas escaping a drain
+Toxic gas escaping a drain near Pine Ward 080. Please arrange an inspection."
+G100-2,Immediate threat to patients after ventilator failure,"At Coral Ward 100, residents report the following. Several patients cannot breathe because respirators stopped. Please send the appropriate team.",Public Health,CRITICAL,English,video,2025-05-05T06:00:00+00:00,Coral Ward 100,,G100,SYN008,"Immediate threat to patients after ventilator failure
+At Coral Ward 100, residents report the following. Several patients cannot breathe because respirators stopped. Please send the appropriate team."
+G085-2,Routine replacement of a clinic poster,"At Lotus Ward 085, residents report the following. A faded vaccination poster needs replacing. Please send the appropriate team.",Public Health,LOW,English,video,2025-03-06T10:00:00+00:00,Lotus Ward 085,,G085,SYN041,"Routine replacement of a clinic poster
+At Lotus Ward 085, residents report the following. A faded vaccination poster needs replacing. Please send the appropriate team."
+G095-0,Outbreak of diarrhoea near school,Outbreak of diarrhoea near school near Pine Ward 095. Please arrange an inspection.,Public Health,HIGH,English,image,2025-03-29T05:00:00+00:00,Pine Ward 095,,G095,SYN042,"Outbreak of diarrhoea near school
+Outbreak of diarrhoea near school near Pine Ward 095. Please arrange an inspection."
+G020-2,Water tower presents immediate danger,"At Willow Ward 020, residents report the following. A leaning tank is about to fall on occupied homes. Please send the appropriate team.",Water Supply,CRITICAL,English,image,2025-04-15T04:00:00+00:00,Willow Ward 020,,G020,SYN013,"Water tower presents immediate danger
+At Willow Ward 020, residents report the following. A leaning tank is about to fall on occupied homes. Please send the appropriate team."
+G045-1,Dust has collected on a lamp cover,Dust has collected on a lamp cover near Lotus Ward 045. Please inspect the area.,Electricity,LOW,English,image,2025-03-31T05:00:00+00:00,Lotus Ward 045,,G045,SYN042,"Dust has collected on a lamp cover
+Dust has collected on a lamp cover near Lotus Ward 045. Please inspect the area."
+G070-1,Rubbish has accumulated since the collection truck stopped coming,Rubbish has accumulated since the collection truck stopped coming near Pine Ward 070. Please inspect the area.,Sanitation and Waste Management,MEDIUM,English,text,2025-02-23T11:00:00+00:00,Pine Ward 070,,G070,SYN068,"Rubbish has accumulated since the collection truck stopped coming
+Rubbish has accumulated since the collection truck stopped coming near Pine Ward 070. Please inspect the area."
+G010-2,தினமும் மதியம் குடிநீர் விநியோகம் நின்றுவிடுகிறது.,தினமும் மதியம் குடிநீர் விநியோகம் நின்றுவிடுகிறது.,Water Supply,MEDIUM,Tamil,video,2025-09-03T23:00:00+00:00,Lake Ward 010,,G010,SYN011,"தினமும் மதியம் குடிநீர் விநியோகம் நின்றுவிடுகிறது.
+தினமும் மதியம் குடிநீர் விநியோகம் நின்றுவிடுகிறது."
+G075-2,Sewage overflow near the market,"At Cedar Ward 075, residents report the following. Wastewater is flooding the produce stalls. Please send the appropriate team.",Sanitation and Waste Management,HIGH,English,text,2025-04-16T23:00:00+00:00,Cedar Ward 075,,G075,SYN022,"Sewage overflow near the market
+At Cedar Ward 075, residents report the following. Wastewater is flooding the produce stalls. Please send the appropriate team."
+G085-1,A faded vaccination poster needs replacing,A faded vaccination poster needs replacing near Lotus Ward 085. Please inspect the area.,Public Health,LOW,English,video,2025-08-27T02:00:00+00:00,Lotus Ward 085,,G085,SYN032,"A faded vaccination poster needs replacing
+A faded vaccination poster needs replacing near Lotus Ward 085. Please inspect the area."
+G050-1,The lights cut out each night,The lights cut out each night near Cedar Ward 050. Please inspect the area.,Electricity,MEDIUM,English,image,2025-02-21T19:00:00+00:00,Cedar Ward 050,,G050,SYN051,"The lights cut out each night
+The lights cut out each night near Cedar Ward 050. Please inspect the area."
+G040-0,Immediate danger as flyover buckles,Immediate danger as flyover buckles near Cedar Ward 040. Please arrange an inspection.,Roads and Infrastructure,CRITICAL,English,scan,2025-03-30T05:00:00+00:00,Cedar Ward 040,,G040,SYN037,"Immediate danger as flyover buckles
+Immediate danger as flyover buckles near Cedar Ward 040. Please arrange an inspection."
+G030-0,Broken pavement at the bus shelter,Broken pavement at the bus shelter near Coral Ward 030. Please arrange an inspection.,Roads and Infrastructure,MEDIUM,English,text,2025-02-24T02:00:00+00:00,Coral Ward 030,,G030,SYN032,"Broken pavement at the bus shelter
+Broken pavement at the bus shelter near Coral Ward 030. Please arrange an inspection."
+G025-2,Faded arrows on the footpath,"At Pine Ward 025, residents report the following. Path arrows need a cosmetic touch-up. Please send the appropriate team.",Roads and Infrastructure,LOW,English,voice,2025-06-19T12:00:00+00:00,Pine Ward 025,,G025,SYN009,"Faded arrows on the footpath
+At Pine Ward 025, residents report the following. Path arrows need a cosmetic touch-up. Please send the appropriate team."
+G090-1,Hospital visitors repeatedly find damaged seating,Hospital visitors repeatedly find damaged seating near Lotus Ward 090. Please inspect the area.,Public Health,MEDIUM,English,video,2025-05-30T09:00:00+00:00,Lotus Ward 090,,G090,SYN002,"Hospital visitors repeatedly find damaged seating
+Hospital visitors repeatedly find damaged seating near Lotus Ward 090. Please inspect the area."
+G080-1,People are collapsing near fumes from a manhole,People are collapsing near fumes from a manhole near Pine Ward 080. Please inspect the area.,Sanitation and Waste Management,CRITICAL,English,voice,2025-03-02T21:00:00+00:00,Pine Ward 080,,G080,SYN097,"People are collapsing near fumes from a manhole
+People are collapsing near fumes from a manhole near Pine Ward 080. Please inspect the area."
+G115-0,Traffic has blocked ambulance access,Traffic has blocked ambulance access near Willow Ward 115. Please arrange an inspection.,Police and Public Safety,HIGH,English,text,2025-06-04T18:00:00+00:00,Willow Ward 115,,G115,SYN066,"Traffic has blocked ambulance access
+Traffic has blocked ambulance access near Willow Ward 115. Please arrange an inspection."
+G120-0,Armed attack at the station,Armed attack at the station near Coral Ward 120. Please arrange an inspection.,Police and Public Safety,CRITICAL,English,voice,2025-03-01T16:00:00+00:00,Coral Ward 120,,G120,SYN013,"Armed attack at the station
+Armed attack at the station near Coral Ward 120. Please arrange an inspection."
+G055-1,Sparks fly from the playground power panel,Sparks fly from the playground power panel near Willow Ward 055. Please inspect the area.,Electricity,HIGH,English,scan,2025-07-17T07:00:00+00:00,Willow Ward 055,,G055,SYN011,"Sparks fly from the playground power panel
+Sparks fly from the playground power panel near Willow Ward 055. Please inspect the area."
+G055-2,Sparking switch box by the playground,"At Willow Ward 055, residents report the following. Sparks fly from the playground power panel. Please send the appropriate team.",Electricity,HIGH,English,voice,2025-03-05T12:00:00+00:00,Willow Ward 055,,G055,SYN039,"Sparking switch box by the playground
+At Willow Ward 055, residents report the following. Sparks fly from the playground power panel. Please send the appropriate team."
+G055-0,Sparking switch box by the playground,Sparking switch box by the playground near Willow Ward 055. Please arrange an inspection.,Electricity,HIGH,English,voice,2025-04-13T23:00:00+00:00,Willow Ward 055,,G055,SYN033,"Sparking switch box by the playground
+Sparking switch box by the playground near Willow Ward 055. Please arrange an inspection."
+G095-2,Outbreak of diarrhoea near school,"At Pine Ward 095, residents report the following. Hundreds of pupils report stomach illness. Please send the appropriate team.",Public Health,HIGH,English,scan,2025-05-12T09:00:00+00:00,Pine Ward 095,,G095,SYN093,"Outbreak of diarrhoea near school
+At Pine Ward 095, residents report the following. Hundreds of pupils report stomach illness. Please send the appropriate team."
+G110-2,పాఠశాల ముందు every day cars block the crossing.,పాఠశాల ముందు every day cars block the crossing.,Police and Public Safety,MEDIUM,Telugu-English,text,2025-09-02T20:00:00+00:00,Cedar Ward 110,,G110,SYN054,"పాఠశాల ముందు every day cars block the crossing.
+పాఠశాల ముందు every day cars block the crossing."
+G015-2,No piped water for 6 days,"At Coral Ward 015, residents report the following. The neighbourhood has gone nearly a week without water. Please send the appropriate team.",Water Supply,HIGH,English,image,2025-03-23T17:00:00+00:00,Coral Ward 015,,G015,SYN020,"No piped water for 6 days
+At Coral Ward 015, residents report the following. The neighbourhood has gone nearly a week without water. Please send the appropriate team."
+G110-1,Repeated illegal parking blocks the school crossing,Repeated illegal parking blocks the school crossing near Cedar Ward 110. Please inspect the area.,Police and Public Safety,MEDIUM,English,text,2025-07-15T09:00:00+00:00,Cedar Ward 110,,G110,SYN064,"Repeated illegal parking blocks the school crossing
+Repeated illegal parking blocks the school crossing near Cedar Ward 110. Please inspect the area."
+G105-0,Minor scuff on a police kiosk,Minor scuff on a police kiosk near Cedar Ward 105. Please arrange an inspection.,Police and Public Safety,LOW,English,scan,2025-05-01T16:00:00+00:00,Cedar Ward 105,,G105,SYN098,"Minor scuff on a police kiosk
+Minor scuff on a police kiosk near Cedar Ward 105. Please arrange an inspection."
+G020-1,A leaning tank is about to fall on occupied homes,A leaning tank is about to fall on occupied homes near Willow Ward 020. Please inspect the area.,Water Supply,CRITICAL,English,voice,2025-06-14T13:00:00+00:00,Willow Ward 020,,G020,SYN058,"A leaning tank is about to fall on occupied homes
+A leaning tank is about to fall on occupied homes near Willow Ward 020. Please inspect the area."
+G065-2,Minor litter in the square,"At Willow Ward 065, residents report the following. A few wrappers remain on the plaza. Please send the appropriate team.",Sanitation and Waste Management,LOW,English,scan,2025-03-12T16:00:00+00:00,Willow Ward 065,,G065,SYN066,"Minor litter in the square
+At Willow Ward 065, residents report the following. A few wrappers remain on the plaza. Please send the appropriate team."
+G060-1,Exposed electrical wires are touching the school gate,Exposed electrical wires are touching the school gate near Willow Ward 060. Please inspect the area.,Electricity,CRITICAL,English,video,2025-07-11T23:00:00+00:00,Willow Ward 060,,G060,SYN006,"Exposed electrical wires are touching the school gate
+Exposed electrical wires are touching the school gate near Willow Ward 060. Please inspect the area."
+G065-0,Minor litter in the square,Minor litter in the square near Willow Ward 065. Please arrange an inspection.,Sanitation and Waste Management,LOW,English,text,2025-07-12T18:00:00+00:00,Willow Ward 065,,G065,SYN071,"Minor litter in the square
+Minor litter in the square near Willow Ward 065. Please arrange an inspection."
+G060-0,Live wire across the school entrance,Live wire across the school entrance near Willow Ward 060. Please arrange an inspection.,Electricity,CRITICAL,English,voice,2025-01-08T09:00:00+00:00,Willow Ward 060,,G060,SYN034,"Live wire across the school entrance
+Live wire across the school entrance near Willow Ward 060. Please arrange an inspection."
+G015-0,No piped water for 6 days,No piped water for 6 days near Coral Ward 015. Please arrange an inspection.,Water Supply,HIGH,English,image,2025-06-09T04:00:00+00:00,Coral Ward 015,,G015,SYN040,"No piped water for 6 days
+No piped water for 6 days near Coral Ward 015. Please arrange an inspection."
+G030-2,बस स्टैंड पर सड़क में गड्ढा हो गया है।,बस स्टैंड पर सड़क में गड्ढा हो गया है।,Roads and Infrastructure,MEDIUM,Hindi,image,2025-02-18T01:00:00+00:00,Coral Ward 030,,G030,SYN038,"बस स्टैंड पर सड़क में गड्ढा हो गया है।
+बस स्टैंड पर सड़क में गड्ढा हो गया है।"
+G015-1,The neighbourhood has gone nearly a week without water,The neighbourhood has gone nearly a week without water near Coral Ward 015. Please inspect the area.,Water Supply,HIGH,English,text,2025-04-30T12:00:00+00:00,Coral Ward 015,,G015,SYN038,"The neighbourhood has gone nearly a week without water
+The neighbourhood has gone nearly a week without water near Coral Ward 015. Please inspect the area."
+G105-2,Minor scuff on a police kiosk,"At Cedar Ward 105, residents report the following. Police kiosk needs cosmetic paintwork. Please send the appropriate team.",Police and Public Safety,LOW,English,scan,2025-09-07T23:00:00+00:00,Cedar Ward 105,,G105,SYN052,"Minor scuff on a police kiosk
+At Cedar Ward 105, residents report the following. Police kiosk needs cosmetic paintwork. Please send the appropriate team."
+G035-2,Major road damage at the junction,"At Pine Ward 035, residents report the following. Half the carriageway has washed away. Please send the appropriate team.",Roads and Infrastructure,HIGH,English,image,2025-08-22T18:00:00+00:00,Pine Ward 035,,G035,SYN070,"Major road damage at the junction
+At Pine Ward 035, residents report the following. Half the carriageway has washed away. Please send the appropriate team."
+G040-2,Immediate danger as flyover buckles,"At Cedar Ward 040, residents report the following. Concrete is falling from the overpass onto moving cars. Please send the appropriate team.",Roads and Infrastructure,CRITICAL,English,voice,2025-06-22T02:00:00+00:00,Cedar Ward 040,,G040,SYN084,"Immediate danger as flyover buckles
+At Cedar Ward 040, residents report the following. Concrete is falling from the overpass onto moving cars. Please send the appropriate team."
+G020-0,Water tower presents immediate danger,Water tower presents immediate danger near Willow Ward 020. Please arrange an inspection.,Water Supply,CRITICAL,English,text,2025-08-26T07:00:00+00:00,Willow Ward 020,,G020,SYN051,"Water tower presents immediate danger
+Water tower presents immediate danger near Willow Ward 020. Please arrange an inspection."
+G105-1,Police kiosk needs cosmetic paintwork,Police kiosk needs cosmetic paintwork near Cedar Ward 105. Please inspect the area.,Police and Public Safety,LOW,English,video,2025-05-10T22:00:00+00:00,Cedar Ward 105,,G105,SYN094,"Police kiosk needs cosmetic paintwork
+Police kiosk needs cosmetic paintwork near Cedar Ward 105. Please inspect the area."
+G075-1,Wastewater is flooding the produce stalls,Wastewater is flooding the produce stalls near Cedar Ward 075. Please inspect the area.,Sanitation and Waste Management,HIGH,English,voice,2025-05-24T18:00:00+00:00,Cedar Ward 075,,G075,SYN020,"Wastewater is flooding the produce stalls
+Wastewater is flooding the produce stalls near Cedar Ward 075. Please inspect the area."
+G075-0,Sewage overflow near the market,Sewage overflow near the market near Cedar Ward 075. Please arrange an inspection.,Sanitation and Waste Management,HIGH,English,image,2025-03-18T09:00:00+00:00,Cedar Ward 075,,G075,SYN005,"Sewage overflow near the market
+Sewage overflow near the market near Cedar Ward 075. Please arrange an inspection."
+G030-1,A pothole has formed where people board buses,A pothole has formed where people board buses near Coral Ward 030. Please inspect the area.,Roads and Infrastructure,MEDIUM,English,scan,2025-04-18T22:00:00+00:00,Coral Ward 030,,G030,SYN081,"A pothole has formed where people board buses
+A pothole has formed where people board buses near Coral Ward 030. Please inspect the area."
+G080-2,Toxic gas escaping a drain,"At Pine Ward 080, residents report the following. People are collapsing near fumes from a manhole. Please send the appropriate team.",Sanitation and Waste Management,CRITICAL,English,text,2025-04-15T20:00:00+00:00,Pine Ward 080,,G080,SYN093,"Toxic gas escaping a drain
+At Pine Ward 080, residents report the following. People are collapsing near fumes from a manhole. Please send the appropriate team."
+G060-2,Live wire across the school entrance,"At Willow Ward 060, residents report the following. Exposed electrical wires are touching the school gate. Please send the appropriate team.",Electricity,CRITICAL,English,voice,2025-01-23T15:00:00+00:00,Willow Ward 060,,G060,SYN063,"Live wire across the school entrance
+At Willow Ward 060, residents report the following. Exposed electrical wires are touching the school gate. Please send the appropriate team."
+G070-2,குப்பை வண்டி வரவில்லை. Repeated missed collections.,குப்பை வண்டி வரவில்லை. Repeated missed collections.,Sanitation and Waste Management,MEDIUM,Tamil-English,text,2025-01-03T12:00:00+00:00,Pine Ward 070,,G070,SYN012,"குப்பை வண்டி வரவில்லை. Repeated missed collections.
+குப்பை வண்டி வரவில்லை. Repeated missed collections."
+G050-2,ప్రతి సాయంత్రం విద్యుత్ సరఫరా ఆగిపోతోంది.,ప్రతి సాయంత్రం విద్యుత్ సరఫరా ఆగిపోతోంది.,Electricity,MEDIUM,Telugu,text,2025-01-19T13:00:00+00:00,Cedar Ward 050,,G050,SYN078,"ప్రతి సాయంత్రం విద్యుత్ సరఫరా ఆగిపోతోంది.
+ప్రతి సాయంత్రం విద్యుత్ సరఫరా ఆగిపోతోంది."
+G010-0,Supply stops every day at noon,Supply stops every day at noon near Lake Ward 010. Please arrange an inspection.,Water Supply,MEDIUM,English,text,2025-05-11T02:00:00+00:00,Lake Ward 010,,G010,SYN056,"Supply stops every day at noon
+Supply stops every day at noon near Lake Ward 010. Please arrange an inspection."
+G070-0,Repeated missed bin pickups,Repeated missed bin pickups near Pine Ward 070. Please arrange an inspection.,Sanitation and Waste Management,MEDIUM,English,image,2025-04-04T17:00:00+00:00,Pine Ward 070,,G070,SYN008,"Repeated missed bin pickups
+Repeated missed bin pickups near Pine Ward 070. Please arrange an inspection."
+G025-0,Faded arrows on the footpath,Faded arrows on the footpath near Pine Ward 025. Please arrange an inspection.,Roads and Infrastructure,LOW,English,video,2025-06-22T20:00:00+00:00,Pine Ward 025,,G025,SYN049,"Faded arrows on the footpath
+Faded arrows on the footpath near Pine Ward 025. Please arrange an inspection."
+G090-0,Broken seats in the hospital lobby,Broken seats in the hospital lobby near Lotus Ward 090. Please arrange an inspection.,Public Health,MEDIUM,English,video,2025-07-13T11:00:00+00:00,Lotus Ward 090,,G090,SYN077,"Broken seats in the hospital lobby
+Broken seats in the hospital lobby near Lotus Ward 090. Please arrange an inspection."
+G040-1,Concrete is falling from the overpass onto moving cars,Concrete is falling from the overpass onto moving cars near Cedar Ward 040. Please inspect the area.,Roads and Infrastructure,CRITICAL,English,image,2025-04-13T07:00:00+00:00,Cedar Ward 040,,G040,SYN064,"Concrete is falling from the overpass onto moving cars
+Concrete is falling from the overpass onto moving cars near Cedar Ward 040. Please inspect the area."
+G025-1,Path arrows need a cosmetic touch-up,Path arrows need a cosmetic touch-up near Pine Ward 025. Please inspect the area.,Roads and Infrastructure,LOW,English,video,2025-06-23T06:00:00+00:00,Pine Ward 025,,G025,SYN076,"Path arrows need a cosmetic touch-up
+Path arrows need a cosmetic touch-up near Pine Ward 025. Please inspect the area."
+G010-1,Our taps run dry each afternoon,Our taps run dry each afternoon near Lake Ward 010. Please inspect the area.,Water Supply,MEDIUM,English,image,2025-02-04T09:00:00+00:00,Lake Ward 010,,G010,SYN010,"Our taps run dry each afternoon
+Our taps run dry each afternoon near Lake Ward 010. Please inspect the area."
+G115-2,Traffic has blocked ambulance access,"At Willow Ward 115, residents report the following. An ambulance cannot reach a patient through the crowd. Please send the appropriate team.",Police and Public Safety,HIGH,English,image,2025-01-07T04:00:00+00:00,Willow Ward 115,,G115,SYN055,"Traffic has blocked ambulance access
+At Willow Ward 115, residents report the following. An ambulance cannot reach a patient through the crowd. Please send the appropriate team."
+G045-2,Routine cleaning of a streetlamp,"At Lotus Ward 045, residents report the following. Dust has collected on a lamp cover. Please send the appropriate team.",Electricity,LOW,English,video,2025-06-09T06:00:00+00:00,Lotus Ward 045,,G045,SYN046,"Routine cleaning of a streetlamp
+At Lotus Ward 045, residents report the following. Dust has collected on a lamp cover. Please send the appropriate team."
+G090-2,अस्पताल की कुर्सियाँ टूट गई हैं। Broken visitor seating.,अस्पताल की कुर्सियाँ टूट गई हैं। Broken visitor seating.,Public Health,MEDIUM,Hindi-English,image,2025-01-10T09:00:00+00:00,Lotus Ward 090,,G090,SYN051,"अस्पताल की कुर्सियाँ टूट गई हैं। Broken visitor seating.
+अस्पताल की कुर्सियाँ टूट गई हैं। Broken visitor seating."
+G035-0,Major road damage at the junction,Major road damage at the junction near Pine Ward 035. Please arrange an inspection.,Roads and Infrastructure,HIGH,English,image,2025-01-28T03:00:00+00:00,Pine Ward 035,,G035,SYN086,"Major road damage at the junction
+Major road damage at the junction near Pine Ward 035. Please arrange an inspection."
+G115-1,An ambulance cannot reach a patient through the crowd,An ambulance cannot reach a patient through the crowd near Willow Ward 115. Please inspect the area.,Police and Public Safety,HIGH,English,image,2025-07-03T06:00:00+00:00,Willow Ward 115,,G115,SYN072,"An ambulance cannot reach a patient through the crowd
+An ambulance cannot reach a patient through the crowd near Willow Ward 115. Please inspect the area."
+G045-0,Routine cleaning of a streetlamp,Routine cleaning of a streetlamp near Lotus Ward 045. Please arrange an inspection.,Electricity,LOW,English,text,2025-05-12T20:00:00+00:00,Lotus Ward 045,,G045,SYN081,"Routine cleaning of a streetlamp
+Routine cleaning of a streetlamp near Lotus Ward 045. Please arrange an inspection."
+G120-2,Armed attack at the station,"At Coral Ward 120, residents report the following. A person with a knife is attacking commuters. Please send the appropriate team.",Police and Public Safety,CRITICAL,English,scan,2025-08-11T02:00:00+00:00,Coral Ward 120,,G120,SYN033,"Armed attack at the station
+At Coral Ward 120, residents report the following. A person with a knife is attacking commuters. Please send the appropriate team."
+G005-2,Small drip at the pump,"At Lotus Ward 005, residents report the following. A few drops escape the pump seal. Please send the appropriate team.",Water Supply,LOW,English,text,2025-04-16T19:00:00+00:00,Lotus Ward 005,,G005,SYN035,"Small drip at the pump
+At Lotus Ward 005, residents report the following. A few drops escape the pump seal. Please send the appropriate team."
+G035-1,Half the carriageway has washed away,Half the carriageway has washed away near Pine Ward 035. Please inspect the area.,Roads and Infrastructure,HIGH,English,image,2025-06-10T19:00:00+00:00,Pine Ward 035,,G035,SYN097,"Half the carriageway has washed away
+Half the carriageway has washed away near Pine Ward 035. Please inspect the area."
+G100-0,Immediate threat to patients after ventilator failure,Immediate threat to patients after ventilator failure near Coral Ward 100. Please arrange an inspection.,Public Health,CRITICAL,English,image,2025-02-24T18:00:00+00:00,Coral Ward 100,,G100,SYN036,"Immediate threat to patients after ventilator failure
+Immediate threat to patients after ventilator failure near Coral Ward 100. Please arrange an inspection."
+G005-1,A few drops escape the pump seal,A few drops escape the pump seal near Lotus Ward 005. Please inspect the area.,Water Supply,LOW,English,voice,2025-03-29T08:00:00+00:00,Lotus Ward 005,,G005,SYN007,"A few drops escape the pump seal
+A few drops escape the pump seal near Lotus Ward 005. Please inspect the area."
+G095-1,Hundreds of pupils report stomach illness,Hundreds of pupils report stomach illness near Pine Ward 095. Please inspect the area.,Public Health,HIGH,English,video,2025-03-06T05:00:00+00:00,Pine Ward 095,,G095,SYN024,"Hundreds of pupils report stomach illness
+Hundreds of pupils report stomach illness near Pine Ward 095. Please inspect the area."
+G085-0,Routine replacement of a clinic poster,Routine replacement of a clinic poster near Lotus Ward 085. Please arrange an inspection.,Public Health,LOW,English,text,2025-01-29T15:00:00+00:00,Lotus Ward 085,,G085,SYN033,"Routine replacement of a clinic poster
+Routine replacement of a clinic poster near Lotus Ward 085. Please arrange an inspection."
+G005-0,Small drip at the pump,Small drip at the pump near Lotus Ward 005. Please arrange an inspection.,Water Supply,LOW,English,video,2025-05-29T16:00:00+00:00,Lotus Ward 005,,G005,SYN016,"Small drip at the pump
+Small drip at the pump near Lotus Ward 005. Please arrange an inspection."
+G050-0,Power outage every evening,Power outage every evening near Cedar Ward 050. Please arrange an inspection.,Electricity,MEDIUM,English,video,2025-02-09T02:00:00+00:00,Cedar Ward 050,,G050,SYN097,"Power outage every evening
+Power outage every evening near Cedar Ward 050. Please arrange an inspection."
+G110-0,Cars obstruct the school crossing every day,Cars obstruct the school crossing every day near Cedar Ward 110. Please arrange an inspection.,Police and Public Safety,MEDIUM,English,video,2025-06-10T23:00:00+00:00,Cedar Ward 110,,G110,SYN028,"Cars obstruct the school crossing every day
+Cars obstruct the school crossing every day near Cedar Ward 110. Please arrange an inspection."

@@ -1,0 +1,7 @@
+# Synthetic data design
+
+Sources reviewed were HackNorth_Problem_Statements_Slides.pdf, pages 1–2 (slides 8–9, problem 1.3), and MASTER PROJECT DEVELOPMENT PROMPT.docx. The supplied problem slides explicitly call for seeded synthetic data. No separate CivicConnect presentation was present. Only authored scenarios and fictional identifiers are used. No citizen data, media or third-party dataset is bundled.
+
+Running `python ml/generate.py` uses seed 741 to write the raw CSV, processed CSV, three splits and duplicate_pairs.csv here. All six files reproduced identical SHA-256 hashes on a second run. There are 360 records across 120 issue groups, 60 per department and 90 per urgency class. There are 351 English records, two each in Tamil, Hindi and Telugu and three mixed English reports, one for each additional language. Training, validation and testing have 216, 72 and 72 rows, respectively. Each issue has three reports. Pairs have equal counts of positive and negative labels (360 each). Media types describe hypothetical input channels.
+
+The split isolates issue IDs and normalized full texts. Training and validation reuse scenario phrases across areas. The test set uses a separate set of 24 scenarios with different wording. Some training and validation texts repeat intentionally. The negative sampling strategy uses nearby groups in sorted order and does not represent real complaint prevalence. The multilingual examples only exercise ingestion. They cannot establish multilingual accuracy. Run `python ml/validate.py` to check split and pair integrity.

@@ -1,0 +1,73 @@
+id,language,script,expected,actual,title,evidence
+G065-1,English,eng_Latn,LOW,UNKNOWN,A few wrappers remain on the plaza,
+G100-1,English,eng_Latn,CRITICAL,UNKNOWN,Several patients cannot breathe because respirators stopped,
+G120-1,English,eng_Latn,CRITICAL,UNKNOWN,A person with a knife is attacking commuters,
+G080-0,English,eng_Latn,CRITICAL,CRITICAL,Toxic gas escaping a drain,Toxic gas | Toxic gas
+G100-2,English,eng_Latn,CRITICAL,CRITICAL,Immediate threat to patients after ventilator failure,Immediate threat
+G085-2,English,eng_Latn,LOW,LOW,Routine replacement of a clinic poster,Routine | faded
+G095-0,English,eng_Latn,HIGH,HIGH,Outbreak of diarrhoea near school,Outbreak | Outbreak
+G020-2,English,eng_Latn,CRITICAL,CRITICAL,Water tower presents immediate danger,immediate danger
+G045-1,English,eng_Latn,LOW,UNKNOWN,Dust has collected on a lamp cover,
+G070-1,English,eng_Latn,MEDIUM,UNKNOWN,Rubbish has accumulated since the collection truck stopped coming,
+G010-2,Tamil,tam_Taml,MEDIUM,UNKNOWN,தினமும் மதியம் குடிநீர் விநியோகம் நின்றுவிடுகிறது.,
+G075-2,English,eng_Latn,HIGH,HIGH,Sewage overflow near the market,Sewage overflow
+G085-1,English,eng_Latn,LOW,LOW,A faded vaccination poster needs replacing,faded | faded
+G050-1,English,eng_Latn,MEDIUM,UNKNOWN,The lights cut out each night,
+G040-0,English,eng_Latn,CRITICAL,CRITICAL,Immediate danger as flyover buckles,Immediate danger | Immediate danger
+G030-0,English,eng_Latn,MEDIUM,MEDIUM,Broken pavement at the bus shelter,Broken | Broken
+G025-2,English,eng_Latn,LOW,LOW,Faded arrows on the footpath,Faded | cosmetic
+G090-1,English,eng_Latn,MEDIUM,MEDIUM,Hospital visitors repeatedly find damaged seating,repeatedly | repeatedly
+G080-1,English,eng_Latn,CRITICAL,UNKNOWN,People are collapsing near fumes from a manhole,
+G115-0,English,eng_Latn,HIGH,HIGH,Traffic has blocked ambulance access,blocked ambulance | blocked ambulance | blocked | blocked
+G120-0,English,eng_Latn,CRITICAL,CRITICAL,Armed attack at the station,Armed attack | Armed attack
+G055-1,English,eng_Latn,HIGH,UNKNOWN,Sparks fly from the playground power panel,
+G055-2,English,eng_Latn,HIGH,HIGH,Sparking switch box by the playground,Sparking
+G055-0,English,eng_Latn,HIGH,HIGH,Sparking switch box by the playground,Sparking | Sparking
+G095-2,English,eng_Latn,HIGH,HIGH,Outbreak of diarrhoea near school,Outbreak | Hundreds
+G110-2,Telugu-English,mixed or unsupported,MEDIUM,MEDIUM,పాఠశాల ముందు every day cars block the crossing.,every day | every day
+G015-2,English,eng_Latn,HIGH,HIGH,No piped water for 6 days,6 days
+G110-1,English,eng_Latn,MEDIUM,MEDIUM,Repeated illegal parking blocks the school crossing,Repeated | Repeated
+G105-0,English,eng_Latn,LOW,LOW,Minor scuff on a police kiosk,Minor | Minor
+G020-1,English,eng_Latn,CRITICAL,UNKNOWN,A leaning tank is about to fall on occupied homes,
+G065-2,English,eng_Latn,LOW,LOW,Minor litter in the square,Minor
+G060-1,English,eng_Latn,CRITICAL,CRITICAL,Exposed electrical wires are touching the school gate,Exposed electrical wires | Exposed electrical wires
+G065-0,English,eng_Latn,LOW,LOW,Minor litter in the square,Minor | Minor
+G060-0,English,eng_Latn,CRITICAL,CRITICAL,Live wire across the school entrance,Live wire | Live wire
+G015-0,English,eng_Latn,HIGH,HIGH,No piped water for 6 days,6 days | 6 days
+G030-2,Hindi,hin_Deva,MEDIUM,UNKNOWN,बस स्टैंड पर सड़क में गड्ढा हो गया है।,
+G015-1,English,eng_Latn,HIGH,UNKNOWN,The neighbourhood has gone nearly a week without water,
+G105-2,English,eng_Latn,LOW,LOW,Minor scuff on a police kiosk,Minor | cosmetic
+G035-2,English,eng_Latn,HIGH,HIGH,Major road damage at the junction,Major road damage
+G040-2,English,eng_Latn,CRITICAL,CRITICAL,Immediate danger as flyover buckles,Immediate danger
+G020-0,English,eng_Latn,CRITICAL,CRITICAL,Water tower presents immediate danger,immediate danger | immediate danger
+G105-1,English,eng_Latn,LOW,LOW,Police kiosk needs cosmetic paintwork,cosmetic | cosmetic
+G075-1,English,eng_Latn,HIGH,UNKNOWN,Wastewater is flooding the produce stalls,
+G075-0,English,eng_Latn,HIGH,HIGH,Sewage overflow near the market,Sewage overflow | Sewage overflow
+G030-1,English,eng_Latn,MEDIUM,MEDIUM,A pothole has formed where people board buses,pothole | pothole
+G080-2,English,eng_Latn,CRITICAL,CRITICAL,Toxic gas escaping a drain,Toxic gas
+G060-2,English,eng_Latn,CRITICAL,CRITICAL,Live wire across the school entrance,Live wire | Exposed electrical wires
+G070-2,Tamil-English,mixed or unsupported,MEDIUM,MEDIUM,குப்பை வண்டி வரவில்லை. Repeated missed collections.,Repeated | Repeated
+G050-2,Telugu,tel_Telu,MEDIUM,UNKNOWN,ప్రతి సాయంత్రం విద్యుత్ సరఫరా ఆగిపోతోంది.,
+G010-0,English,eng_Latn,MEDIUM,MEDIUM,Supply stops every day at noon,every day | every day
+G070-0,English,eng_Latn,MEDIUM,MEDIUM,Repeated missed bin pickups,Repeated | Repeated
+G025-0,English,eng_Latn,LOW,LOW,Faded arrows on the footpath,Faded | Faded
+G090-0,English,eng_Latn,MEDIUM,MEDIUM,Broken seats in the hospital lobby,Broken | Broken
+G040-1,English,eng_Latn,CRITICAL,UNKNOWN,Concrete is falling from the overpass onto moving cars,
+G025-1,English,eng_Latn,LOW,LOW,Path arrows need a cosmetic touch-up,cosmetic | cosmetic
+G010-1,English,eng_Latn,MEDIUM,UNKNOWN,Our taps run dry each afternoon,
+G115-2,English,eng_Latn,HIGH,HIGH,Traffic has blocked ambulance access,blocked ambulance | blocked
+G045-2,English,eng_Latn,LOW,LOW,Routine cleaning of a streetlamp,Routine
+G090-2,Hindi-English,mixed or unsupported,MEDIUM,MEDIUM,अस्पताल की कुर्सियाँ टूट गई हैं। Broken visitor seating.,Broken | Broken
+G035-0,English,eng_Latn,HIGH,HIGH,Major road damage at the junction,Major road damage | Major road damage
+G115-1,English,eng_Latn,HIGH,UNKNOWN,An ambulance cannot reach a patient through the crowd,
+G045-0,English,eng_Latn,LOW,LOW,Routine cleaning of a streetlamp,Routine | Routine
+G120-2,English,eng_Latn,CRITICAL,CRITICAL,Armed attack at the station,Armed attack
+G005-2,English,eng_Latn,LOW,LOW,Small drip at the pump,Small
+G035-1,English,eng_Latn,HIGH,UNKNOWN,Half the carriageway has washed away,
+G100-0,English,eng_Latn,CRITICAL,CRITICAL,Immediate threat to patients after ventilator failure,Immediate threat | Immediate threat
+G005-1,English,eng_Latn,LOW,UNKNOWN,A few drops escape the pump seal,
+G095-1,English,eng_Latn,HIGH,HIGH,Hundreds of pupils report stomach illness,Hundreds | Hundreds
+G085-0,English,eng_Latn,LOW,LOW,Routine replacement of a clinic poster,Routine | Routine
+G005-0,English,eng_Latn,LOW,LOW,Small drip at the pump,Small | Small
+G050-0,English,eng_Latn,MEDIUM,MEDIUM,Power outage every evening,outage | outage
+G110-0,English,eng_Latn,MEDIUM,MEDIUM,Cars obstruct the school crossing every day,every day | every day

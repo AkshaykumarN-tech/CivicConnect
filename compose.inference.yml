@@ -1,0 +1,15 @@
+x-inference: &inference
+  build:
+    args:
+      ML: core
+  environment:
+    INDICBERT_PATH: /app/ml/models/indicbert
+    E5_PATH: /app/ml/models/e5
+    HF_HUB_OFFLINE: "1"
+    OMP_NUM_THREADS: "4"
+    TOKENIZERS_PARALLELISM: "false"
+services:
+  worker:
+    <<: *inference
+  api:
+    <<: *inference

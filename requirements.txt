@@ -1,0 +1,10 @@
+Django>=5.2.9,<5.3
+djangorestframework>=3.16,<3.18
+psycopg[binary]>=3.2,<4
+python-dotenv>=1,<2
+requests>=2.32,<3
+cloudinary>=1.44,<2
+Pillow>=11.3,<13
+pypdf>=6,<8
+pypdfium2>=4.30
+pytesseract>=0.3.13
