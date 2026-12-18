@@ -10,6 +10,7 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle
 from .models import *
+from .workflow import inbox_for
 
 class Citizen(permissions.BasePermission):
     def has_permission(self,r,v):
@@ -27,17 +28,28 @@ class Credentials(serializers.Serializer):
     email=serializers.EmailField(max_length=150)
     password=serializers.CharField(max_length=256,trim_whitespace=False)
 
+class Application(serializers.Serializer):
+    full_name=serializers.CharField(max_length=100)
+    designation=serializers.CharField(max_length=100)
+    office=serializers.CharField(max_length=150)
+    department=serializers.PrimaryKeyRelatedField(queryset=Department.objects.filter(active=True))
+
 def profile(u):
-    return dict(id=u.pk,email=u.email,role=u.role,alias=u.citizenprofile.alias if hasattr(u,"citizenprofile") else u.role.title(),
+    application=getattr(u,"application",None)
+    return dict(application=dict(status=application.status,department=application.department.name) if application else None,
+        id=u.pk,email=u.email,role=u.role,alias=u.citizenprofile.alias if hasattr(u,"citizenprofile") else u.role.title(),
         departments=list(u.officer.departments.values_list("name",flat=True)) if u.role=="officer" else [],
-        unread=Notification.objects.filter(recipient=u,read=False).count())
+        unread=inbox_for(u).filter(read=False).count())
 
 @method_decorator(csrf_protect,name="dispatch")
 class Session(APIView):
     permission_classes=[permissions.AllowAny]
     throttle_classes=[ScopedRateThrottle]
     def get_throttles(self):
-        self.throttle_scope="login" if self.request.method=="POST" else None
+        if self.request.method=="POST":
+            if not isinstance(self.request.data,dict):
+                raise ValidationError("Expected an account request object.")
+            self.throttle_scope=None if self.request.data.get("mode")=="logout" else "login"
         return super().get_throttles()
 
     def get(self,r):
@@ -58,12 +70,21 @@ class Session(APIView):
         s.is_valid(raise_exception=True)
         email=s.validated_data["email"].lower()
         password=s.validated_data["password"]
-        if mode=="register":
+        if mode in ("register","authority"):
             if "role" in r.data or User.objects.filter(email__iexact=email).exists():
                 raise ValidationError("Registration unavailable for this account.")
             validate_password_api(password,User(username=email,email=email))
             u=User.objects.create_user(username=email,email=email,password=password)
             CitizenProfile.objects.create(user=u)
+            if mode=="authority":
+                form=Application(data=r.data)
+                form.is_valid(raise_exception=True)
+                application=AuthorityRequest.objects.create(user=u,**form.validated_data)
+                Notification.objects.bulk_create([
+                    Notification(recipient_id=pk,event=f"application-{application.pk}",
+                                 message=f"New authority application for {application.department.name}")
+                    for pk in User.objects.filter(is_superuser=True,is_active=True).values_list("pk",flat=True)
+                ])
         elif mode=="login":
             username=User.objects.filter(email__iexact=email).values_list("username",flat=True).first()
             u=authenticate(request=r,username=username or email,password=password)

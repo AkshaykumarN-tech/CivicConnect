@@ -4,11 +4,22 @@ x-media: &media
     args:
       ML: ${CIVIC_MEDIA_BUILD:-voice}
   environment:
+    CIVIC_GEMINI_DIR: /app/gemini
     WHISPER_MODEL: /app/ml/models/voice/base.pt
     OCR_LANG: eng+tam+hin+tel
     INDICTRANS_PATH: ${CIVIC_TRANSLATION_DIR:-}
+  volumes:
+    - gemini_settings:/app/gemini:ro
 services:
+  migrate:
+    image: civicconnect-media:${CIVIC_MEDIA_BUILD:-voice}
+    build:
+      args:
+        ML: ${CIVIC_MEDIA_BUILD:-voice}
   api:
     <<: *media
   worker:
     <<: *media
+volumes:
+  gemini_settings:
+    name: civicconnect_gemini_settings

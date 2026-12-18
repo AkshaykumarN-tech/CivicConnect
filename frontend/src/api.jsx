@@ -13,23 +13,30 @@ export function errorText(e) {
     return Object.values(data).flat().join(' ')
   return 'Could not reach CivicConnect. Check the server and try again.'
 }
-export function useData(path, delay = 0) {
+export function useData(path, delay = 0, inline = false) {
+  const [error, report] = useState('')
   const [data, set] = useState(null),
     [tick, reload] = useState(0)
   const { fail } = useApp()
   useEffect(() => {
     set(null)
+    report('')
   }, [path])
   useEffect(() => {
     let live = true
     const get = () =>
       api
-        .get(path)
+        .get(path, { timeout: 20000 })
         .then((r) => {
-          if (live) set(r.data)
+          if (live) {
+            set(r.data)
+            report('')
+          }
         })
         .catch((e) => {
-          if (live) fail(e)
+          if (!live) return
+          report(errorText(e))
+          if (!inline || e.response?.status === 403) fail(e)
         })
     get()
     const id = delay && setInterval(get, delay)
@@ -37,8 +44,16 @@ export function useData(path, delay = 0) {
       live = false
       clearInterval(id)
     }
-  }, [path, tick, delay])
-  return [data, () => reload((i) => i + 1), set]
+  }, [path, tick, delay, inline])
+  return [
+    data,
+    () => {
+      report('')
+      reload((i) => i + 1)
+    },
+    set,
+    error,
+  ]
 }
 export function label(s) {
   return s
@@ -57,6 +72,24 @@ export function date(s) {
 export const levels = ['CRITICAL', 'HIGH', 'MEDIUM', 'LOW', 'UNKNOWN']
 export function Badge({ value }) {
   return <span className={'badge ' + value}>{label(value)}</span>
+}
+export function LoadState({ error, retry, children }) {
+  if (error)
+    return (
+      <section className="panel fetch-error" role="alert">
+        <strong>Unable to load this view</strong>
+        <p>{error}</p>
+        <button className="secondary" onClick={retry}>
+          Try again
+        </button>
+      </section>
+    )
+  return (
+    <section className="panel loading" role="status">
+      <span />
+      {children}
+    </section>
+  )
 }
 export function Empty({ children }) {
   return <div className="panel text-center py-12">{children}</div>

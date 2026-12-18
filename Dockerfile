@@ -19,8 +19,8 @@ RUN --mount=type=cache,target=/root/.cache/pip \
       python -m pip install more-itertools numba numpy tiktoken torch tqdm && \
       python -m pip install --no-deps openai-whisper==20250625 && \
       python -c "import whisper; assert 'base' in whisper.available_models()" ; fi
-RUN if [ "$ML" = 1 ]; then pip install --timeout 180 --retries 8 --no-cache-dir IndicTransToolkit ; fi
+RUN if [ "$ML" = 1 ]; then pip install --timeout 180 --retries 8 --no-cache-dir -c ml/core.txt IndicTransToolkit ; fi
 COPY backend backend
-RUN useradd -m civic && mkdir /app/private && chown civic /app/private
+RUN useradd -m civic && mkdir /app/private /app/gemini && chown civic /app/private /app/gemini && chmod 700 /app/gemini
 USER civic
 ENTRYPOINT ["python","backend/manage.py"]

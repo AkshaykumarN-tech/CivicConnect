@@ -3,6 +3,7 @@ import os
 from importlib.util import find_spec
 from pathlib import Path
 from shutil import which
+from .gemini import settings as gemini_settings
 
 
 def integrations(enabled=True):
@@ -29,12 +30,14 @@ def integrations(enabled=True):
         else:
             state = "Configured · inference unverified"
         add(name, state)
-    if not enabled or os.getenv("ALLOW_EXTERNAL_AI") != "1":
+    external, model, key, private = gemini_settings()
+    if not enabled or not external:
         add("Gemini", "External processing disabled")
-    elif not (os.getenv("GEMINI_API_KEY") and os.getenv("GEMINI_MODEL")):
+    elif not (key and model):
         add("Gemini", "Missing key or model")
     else:
-        add("Gemini", "Configured · connection unverified")
+        scope = "Public and private" if private else "Public only"
+        add("Gemini", scope + " · configured · connection unverified")
     add("Evidence", "Cloudinary configured · connection unverified" if os.getenv("CLOUDINARY_URL") else "Private local storage")
     add("OCR", "Tesseract installed" if which("tesseract") else "Tesseract missing")
     add("Audio and video", "Decoders installed" if which("ffmpeg") and which("ffprobe") else "Install FFmpeg and FFprobe")

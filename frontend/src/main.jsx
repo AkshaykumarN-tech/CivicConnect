@@ -9,7 +9,7 @@ import {
   Navigate,
   useNavigate,
   useLocation,
-} from 'react-router-dom'
+} from 'react-router'
 import {
   Landmark,
   ArrowRight,
@@ -30,7 +30,16 @@ import {
   MessagesSquare,
   LockKeyhole,
 } from 'lucide-react'
-import { Context, api, useApp, useData, errorText, date, Empty } from './api'
+import {
+  Context,
+  api,
+  useApp,
+  useData,
+  errorText,
+  date,
+  Empty,
+  LoadState,
+} from './api'
 import { Board, Detail, Inbox } from './Board'
 import Composer from './Composer'
 const Dashboard = React.lazy(() =>
@@ -51,18 +60,51 @@ function Logo() {
     </Link>
   )
 }
+function AuthorityFields() {
+  const [departments] = useData('departments/')
+  return (
+    <>
+      <label>
+        Full name
+        <input name="full_name" autoComplete="name" required maxLength={100} />
+      </label>
+      <label>
+        Official designation
+        <input name="designation" required maxLength={100} />
+      </label>
+      <label>
+        Office or municipality
+        <input name="office" required maxLength={150} />
+      </label>
+      <label>
+        Department
+        <select name="department" required defaultValue="">
+          <option value="">
+            {departments ? 'Choose a department' : 'Loading departments...'}
+          </option>
+          {departments?.map((d) => (
+            <option key={d.id} value={d.id}>
+              {d.name}
+            </option>
+          ))}
+        </select>
+      </label>
+    </>
+  )
+}
 export function Welcome() {
   const { pathname } = useLocation(),
     nav = useNavigate()
   const { setUser, run, busy } = useApp()
-  const register = pathname === '/register'
+  const authority = pathname === '/register/authority'
+  const register = authority || pathname === '/register'
   async function submit(e) {
     e.preventDefault()
     const values = Object.fromEntries(new FormData(e.target))
     run(async () => {
       const r = await api.post('session/', {
         ...values,
-        mode: register ? 'register' : 'login',
+        mode: authority ? 'authority' : register ? 'register' : 'login',
       })
       setUser(r.data)
       nav('/')
@@ -84,7 +126,7 @@ export function Welcome() {
           <section className="hero">
             <div>
               <div className="eyebrow">
-                <span /> A shared space for civic action
+                <span /> Your local civic workspace
               </div>
               <h1>
                 Every Voice Matters.
@@ -96,14 +138,18 @@ export function Welcome() {
                 speak in your own words, or write a petition and follow its
                 progress.
               </p>
-              <div className="row">
+              <div className="row hero-actions">
                 <Link className="btn" to="/register">
-                  Create an account <ArrowRight />
+                  Citizen registration <ArrowRight />
                 </Link>
-                <Link className="btn secondary" to="/login">
-                  Sign in
+                <Link className="btn secondary" to="/register/authority">
+                  Authority registration
                 </Link>
               </div>
+              <p className="hero-note">
+                <LockKeyhole /> You choose whether your petition is public or
+                private.
+              </p>
             </div>
             <img
               src="/city.svg"
@@ -137,13 +183,35 @@ export function Welcome() {
           </div>
         </>
       ) : (
-        <form className="panel auth" onSubmit={submit}>
-          <h2>{register ? 'Join CivicConnect' : 'Welcome back'}</h2>
+        <form key={pathname} className="panel auth" onSubmit={submit}>
+          {register && (
+            <nav className="row" aria-label="Registration type">
+              <Link className={authority ? 'link' : 'btn'} to="/register">
+                Citizen
+              </Link>
+              <Link
+                className={authority ? 'btn' : 'link'}
+                to="/register/authority"
+              >
+                Authority
+              </Link>
+            </nav>
+          )}
+          <h2>
+            {authority
+              ? 'Authority registration'
+              : register
+                ? 'Join CivicConnect'
+                : 'Welcome back'}
+          </h2>
           <p>
-            {register
-              ? 'Create a citizen account.'
-              : 'Sign in to your civic workspace.'}
+            {authority
+              ? 'Use your official email. Officer access requires administrator verification.'
+              : register
+                ? 'Create a citizen account.'
+                : 'Sign in to your civic workspace.'}
           </p>
+          {authority && <AuthorityFields />}
           <label>
             Email address
             <input name="email" autoComplete="email" type="email" required />
@@ -159,13 +227,17 @@ export function Welcome() {
             />
           </label>
           <button disabled={busy}>
-            {register ? 'Register' : 'Sign in'}
+            {authority
+              ? 'Request officer access'
+              : register
+                ? 'Register'
+                : 'Sign in'}
             <ArrowRight />
           </button>
           <Link className="link" to={register ? '/login' : '/register'}>
             {register
               ? 'Already registered? Sign in'
-              : 'Create a citizen account'}
+              : 'Register as a citizen or authority'}
           </Link>
         </form>
       )}
@@ -177,7 +249,42 @@ export function Workspace() {
     nav = useNavigate(),
     loc = useLocation()
   const [open, toggle] = useState(false)
-  const [messages] = useData('inbox/', 30000)
+  useEffect(() => {
+    if (!open) return
+    const close = (e) => {
+      if (e.key === 'Escape') {
+        toggle(false)
+        document.getElementById('menu-button')?.focus()
+      }
+    }
+    document.addEventListener('keydown', close)
+    return () => document.removeEventListener('keydown', close)
+  }, [open])
+  const [inbox, refreshInbox, setInbox] = useData('inbox/?workspace=1', 15000)
+  const messages = inbox?.user.id === user.id ? inbox?.messages : null
+  useEffect(() => {
+    if (!inbox) return
+    if (inbox.user.id !== user.id) {
+      window.location.reload()
+      return
+    }
+    setUser(inbox.user)
+  }, [inbox, user.id, setUser])
+  async function markRead(data) {
+    await api.post('inbox/', data)
+    setInbox(
+      (current) =>
+        current && {
+          ...current,
+          messages: current.messages.map((n) =>
+            (data.all ? n.id <= data.through : n.id === data.id)
+              ? { ...n, read: true }
+              : n,
+          ),
+        },
+    )
+    refreshInbox()
+  }
   const [deps, reload] = useData('departments/')
   const citizen = user.role === 'citizen'
   const links = citizen
@@ -206,22 +313,46 @@ export function Workspace() {
   }, [loc.pathname])
   const ctx = useApp()
   return (
-    <Context.Provider value={{ ...ctx, deps: deps || [], reload, citizen }}>
+    <Context.Provider
+      value={{
+        ...ctx,
+        deps: deps || [],
+        reload,
+        citizen,
+        messages,
+        markRead,
+        refreshInbox,
+      }}
+    >
       <header className="mobile">
         <button
           className="ghost"
-          aria-label="Menu"
+          id="menu-button"
+          aria-expanded={open}
+          aria-controls="workspace-menu"
+          aria-label={open ? 'Close menu' : 'Menu'}
           onClick={() => toggle(!open)}
         >
-          <Menu />
+          {open ? <X /> : <Menu />}
         </button>
         <Logo />
+        <Link className="mobile-inbox" to="/inbox" aria-label="Notifications">
+          <Bell />
+          {messages?.some((n) => !n.read) && <span />}
+        </Link>
       </header>
-      <aside className={open ? 'open' : ''}>
+      {open && (
+        <button
+          className="menu-shade"
+          aria-label="Dismiss navigation"
+          onClick={() => toggle(false)}
+        />
+      )}
+      <aside id="workspace-menu" className={open ? 'open' : ''}>
         <Logo />
         <small>{user.role} workspace</small>
         {links.map(([path, I, name]) => (
-          <NavLink key={path} to={path}>
+          <NavLink key={path} to={path} onClick={() => toggle(false)}>
             <I />
             {name}
             {path === '/inbox' && messages?.some((m) => !m.read) ? (
@@ -256,8 +387,21 @@ export function Workspace() {
           </button>
         </div>
       </aside>
-      <main key={loc.pathname}>
-        <React.Suspense fallback={<Empty>Loading?</Empty>}>
+      <main key={user.role + loc.pathname}>
+        {citizen && user.application && (
+          <section role="status" className="panel">
+            <strong>
+              {user.application.department} officer access &middot;{' '}
+              {user.application.status}
+            </strong>
+            <p>
+              {user.application.status === 'PENDING'
+                ? 'Your application is awaiting administrator verification. This page updates automatically.'
+                : 'Contact your administrator to review this decision.'}
+            </p>
+          </section>
+        )}
+        <React.Suspense fallback={<LoadState>Opening workspace...</LoadState>}>
           <Routes>
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/inbox" element={<Inbox />} />
@@ -309,6 +453,7 @@ function App() {
   const [user, setUser] = useState(undefined),
     [error, show] = useState(''),
     [busy, setBusy] = useState(false)
+  const [attempt, retry] = useState(0)
   const fail = (e) => {
     show(errorText(e))
     if (
@@ -331,16 +476,15 @@ function App() {
   }
   useEffect(() => {
     api
-      .get('session/')
+      .get('session/', { timeout: 15000 })
       .then((r) => setUser(r.data.id ? r.data : null))
       .catch((e) => {
-        fail(e)
-        setUser(null)
+        show(errorText(e))
       })
-  }, [])
+  }, [attempt])
   return (
     <Context.Provider value={{ user, setUser, run, busy, fail, show }}>
-      {error && (
+      {error && user !== undefined && (
         <div className="alert" role="alert">
           {error}
           <button aria-label="Dismiss" onClick={() => show('')}>
@@ -349,9 +493,17 @@ function App() {
         </div>
       )}
       {user === undefined ? (
-        <Empty>Connecting…</Empty>
+        <LoadState
+          error={error}
+          retry={() => {
+            show('')
+            retry((v) => v + 1)
+          }}
+        >
+          Connecting to CivicConnect...
+        </LoadState>
       ) : user ? (
-        <Workspace />
+        <Workspace key={user.id} />
       ) : (
         <Welcome />
       )}

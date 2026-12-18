@@ -1,0 +1,181 @@
+{
+  "train": {
+    "count": 216,
+    "correct": 213,
+    "confusion": {
+      "LOW": {
+        "LOW": 54
+      },
+      "MEDIUM": {
+        "MEDIUM": 51,
+        "UNKNOWN": 3
+      },
+      "HIGH": {
+        "HIGH": 54
+      },
+      "CRITICAL": {
+        "CRITICAL": 54
+      }
+    },
+    "errors": [
+      {
+        "id": "G028-2",
+        "expected": "MEDIUM",
+        "predicted": "UNKNOWN"
+      },
+      {
+        "id": "G027-2",
+        "expected": "MEDIUM",
+        "predicted": "UNKNOWN"
+      },
+      {
+        "id": "G026-2",
+        "expected": "MEDIUM",
+        "predicted": "UNKNOWN"
+      }
+    ]
+  },
+  "validation": {
+    "count": 72,
+    "correct": 72,
+    "confusion": {
+      "LOW": {
+        "LOW": 18
+      },
+      "MEDIUM": {
+        "MEDIUM": 18
+      },
+      "HIGH": {
+        "HIGH": 18
+      },
+      "CRITICAL": {
+        "CRITICAL": 18
+      }
+    },
+    "errors": []
+  },
+  "test": {
+    "count": 72,
+    "correct": 57,
+    "confusion": {
+      "LOW": {
+        "UNKNOWN": 3,
+        "LOW": 15
+      },
+      "MEDIUM": {
+        "UNKNOWN": 6,
+        "MEDIUM": 12
+      },
+      "HIGH": {
+        "HIGH": 14,
+        "UNKNOWN": 4
+      },
+      "CRITICAL": {
+        "CRITICAL": 16,
+        "UNKNOWN": 2
+      }
+    },
+    "errors": [
+      {
+        "id": "G065-1",
+        "expected": "LOW",
+        "predicted": "UNKNOWN"
+      },
+      {
+        "id": "G045-1",
+        "expected": "LOW",
+        "predicted": "UNKNOWN"
+      },
+      {
+        "id": "G070-1",
+        "expected": "MEDIUM",
+        "predicted": "UNKNOWN"
+      },
+      {
+        "id": "G010-2",
+        "expected": "MEDIUM",
+        "predicted": "UNKNOWN"
+      },
+      {
+        "id": "G050-1",
+        "expected": "MEDIUM",
+        "predicted": "UNKNOWN"
+      },
+      {
+        "id": "G080-1",
+        "expected": "CRITICAL",
+        "predicted": "UNKNOWN"
+      },
+      {
+        "id": "G055-1",
+        "expected": "HIGH",
+        "predicted": "UNKNOWN"
+      },
+      {
+        "id": "G030-2",
+        "expected": "MEDIUM",
+        "predicted": "UNKNOWN"
+      },
+      {
+        "id": "G075-1",
+        "expected": "HIGH",
+        "predicted": "UNKNOWN"
+      },
+      {
+        "id": "G050-2",
+        "expected": "MEDIUM",
+        "predicted": "UNKNOWN"
+      },
+      {
+        "id": "G040-1",
+        "expected": "CRITICAL",
+        "predicted": "UNKNOWN"
+      },
+      {
+        "id": "G010-1",
+        "expected": "MEDIUM",
+        "predicted": "UNKNOWN"
+      },
+      {
+        "id": "G115-1",
+        "expected": "HIGH",
+        "predicted": "UNKNOWN"
+      },
+      {
+        "id": "G035-1",
+        "expected": "HIGH",
+        "predicted": "UNKNOWN"
+      },
+      {
+        "id": "G005-1",
+        "expected": "LOW",
+        "predicted": "UNKNOWN"
+      }
+    ]
+  },
+  "english_controls": {
+    "count": 24,
+    "correct": 24,
+    "confusion": {
+      "LOW": {
+        "LOW": 6
+      },
+      "MEDIUM": {
+        "MEDIUM": 6
+      },
+      "HIGH": {
+        "HIGH": 6
+      },
+      "CRITICAL": {
+        "CRITICAL": 6
+      }
+    },
+    "errors": []
+  },
+  "script_counts": {
+    "eng_Latn": 24,
+    "tam_Taml": 24,
+    "hin_Deva": 24,
+    "tel_Telu": 24
+  }
+}

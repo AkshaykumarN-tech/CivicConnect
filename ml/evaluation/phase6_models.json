@@ -1,0 +1,1676 @@
+{
+  "metrics": {
+    "eng_Latn": {
+      "total": 24,
+      "normalized": 24,
+      "department_correct": 23,
+      "urgency_correct": 24,
+      "routed": 10,
+      "routed_correct": 10,
+      "failures": 0
+    },
+    "tam_Taml": {
+      "total": 24,
+      "normalized": 24,
+      "department_correct": 21,
+      "urgency_correct": 23,
+      "routed": 8,
+      "routed_correct": 8,
+      "failures": 0
+    },
+    "hin_Deva": {
+      "total": 24,
+      "normalized": 24,
+      "department_correct": 21,
+      "urgency_correct": 23,
+      "routed": 9,
+      "routed_correct": 9,
+      "failures": 0
+    },
+    "tel_Telu": {
+      "total": 24,
+      "normalized": 24,
+      "department_correct": 22,
+      "urgency_correct": 20,
+      "routed": 10,
+      "routed_correct": 10,
+      "failures": 0
+    }
+  },
+  "details": [
+    {
+      "group": 1,
+      "source": "eng_Latn",
+      "text": "The public tap needs a routine washer replacement.",
+      "department": "Water Supply",
+      "urgency": "LOW",
+      "translation": "The public tap needs a routine washer replacement.",
+      "predicted_urgency": "LOW",
+      "top": {
+        "name": "Water Supply",
+        "score": 0.5532838106155396
+      },
+      "route": null
+    },
+    {
+      "group": 1,
+      "source": "tam_Taml",
+      "text": "பொதுக் குழாயின் வாஷரை வழக்கம்போல் மாற்ற வேண்டும்.",
+      "department": "Water Supply",
+      "urgency": "LOW",
+      "translation": "The washer of the public tap should be replaced as usual.",
+      "predicted_urgency": "UNKNOWN",
+      "top": {
+        "name": "Water Supply",
+        "score": 0.5713712573051453
+      },
+      "route": null,
+      "english_reference": "The public tap needs a routine washer replacement."
+    },
+    {
+      "group": 1,
+      "source": "hin_Deva",
+      "text": "सार्वजनिक नल का वॉशर नियमित रखरखाव के तहत बदलना है।",
+      "department": "Water Supply",
+      "urgency": "LOW",
+      "translation": "The washer of the public tap is to be replaced under regular maintenance.",
+      "predicted_urgency": "LOW",
+      "top": {
+        "name": "Water Supply",
+        "score": 0.6493675112724304
+      },
+      "route": null,
+      "english_reference": "The public tap needs a routine washer replacement."
+    },
+    {
+      "group": 1,
+      "source": "tel_Telu",
+      "text": "సాధారణ నిర్వహణలో భాగంగా పబ్లిక్ కుళాయి వాషర్ మార్చాలి.",
+      "department": "Water Supply",
+      "urgency": "LOW",
+      "translation": "The public tap washer should be replaced as part of routine maintenance.",
+      "predicted_urgency": "LOW",
+      "top": {
+        "name": "Water Supply",
+        "score": 0.5686920285224915
+      },
+      "route": null,
+      "english_reference": "The public tap needs a routine washer replacement."
+    },
+    {
+      "group": 2,
+      "source": "eng_Latn",
+      "text": "The supply pipe near the garden is leaking.",
+      "department": "Water Supply",
+      "urgency": "MEDIUM",
+      "translation": "The supply pipe near the garden is leaking.",
+      "predicted_urgency": "MEDIUM",
+      "top": {
+        "name": "Water Supply",
+        "score": 0.5849083662033081
+      },
+      "route": null
+    },
+    {
+      "group": 2,
+      "source": "tam_Taml",
+      "text": "தோட்டம் அருகிலுள்ள குடிநீர்க் குழாயில் தண்ணீர் கசிகிறது.",
+      "department": "Water Supply",
+      "urgency": "MEDIUM",
+      "translation": "Water is leaking into the drinking tap near the garden.",
+      "predicted_urgency": "MEDIUM",
+      "top": {
+        "name": "Water Supply",
+        "score": 0.8698093891143799
+      },
+      "route": "Water Supply",
+      "english_reference": "The supply pipe near the garden is leaking."
+    },
+    {
+      "group": 2,
+      "source": "hin_Deva",
+      "text": "बगीचे के पास पानी की पाइप से रिसाव हो रहा है।",
+      "department": "Water Supply",
+      "urgency": "MEDIUM",
+      "translation": "There is a leakage from the water pipe near the garden.",
+      "predicted_urgency": "MEDIUM",
+      "top": {
+        "name": "Water Supply",
+        "score": 0.6921705603599548
+      },
+      "route": null,
+      "english_reference": "The supply pipe near the garden is leaking."
+    },
+    {
+      "group": 2,
+      "source": "tel_Telu",
+      "text": "తోట దగ్గర నీటి పైపు నుంచి నీరు కారుతోంది.",
+      "department": "Water Supply",
+      "urgency": "MEDIUM",
+      "translation": "Water is flowing from a water pipe near the garden.",
+      "predicted_urgency": "UNKNOWN",
+      "top": {
+        "name": "Water Supply",
+        "score": 0.8746600151062012
+      },
+      "route": "Water Supply",
+      "english_reference": "The supply pipe near the garden is leaking."
+    },
+    {
+      "group": 3,
+      "source": "eng_Latn",
+      "text": "There has been no drinking water for five days.",
+      "department": "Water Supply",
+      "urgency": "HIGH",
+      "translation": "There has been no drinking water for five days.",
+      "predicted_urgency": "HIGH",
+      "top": {
+        "name": "Water Supply",
+        "score": 0.7693349719047546
+      },
+      "route": "Water Supply"
+    },
+    {
+      "group": 3,
+      "source": "tam_Taml",
+      "text": "ஐந்து நாட்களாகக் குடிநீர் வரவில்லை.",
+      "department": "Water Supply",
+      "urgency": "HIGH",
+      "translation": "There was no water for five days.",
+      "predicted_urgency": "HIGH",
+      "top": {
+        "name": "Water Supply",
+        "score": 0.8091919422149658
+      },
+      "route": "Water Supply",
+      "english_reference": "There has been no drinking water for five days."
+    },
+    {
+      "group": 3,
+      "source": "hin_Deva",
+      "text": "पाँच दिनों से पीने का पानी नहीं आ रहा है।",
+      "department": "Water Supply",
+      "urgency": "HIGH",
+      "translation": "There is no drinking water for five days.",
+      "predicted_urgency": "HIGH",
+      "top": {
+        "name": "Water Supply",
+        "score": 0.7846451997756958
+      },
+      "route": "Water Supply",
+      "english_reference": "There has been no drinking water for five days."
+    },
+    {
+      "group": 3,
+      "source": "tel_Telu",
+      "text": "ఐదు రోజులుగా తాగునీరు రావడం లేదు.",
+      "department": "Water Supply",
+      "urgency": "HIGH",
+      "translation": "There was no water for five days.",
+      "predicted_urgency": "HIGH",
+      "top": {
+        "name": "Water Supply",
+        "score": 0.8091919422149658
+      },
+      "route": "Water Supply",
+      "english_reference": "There has been no drinking water for five days."
+    },
+    {
+      "group": 4,
+      "source": "eng_Latn",
+      "text": "The water tank is about to collapse onto houses.",
+      "department": "Water Supply",
+      "urgency": "CRITICAL",
+      "translation": "The water tank is about to collapse onto houses.",
+      "predicted_urgency": "CRITICAL",
+      "top": {
+        "name": "Water Supply",
+        "score": 0.8291824460029602
+      },
+      "route": "Water Supply"
+    },
+    {
+      "group": 4,
+      "source": "tam_Taml",
+      "text": "தண்ணீர் தொட்டி வீடுகள் மீது இடிந்து விழும் நிலையில் உள்ளது.",
+      "department": "Water Supply",
+      "urgency": "CRITICAL",
+      "translation": "The water tank is in a state of collapse on houses.",
+      "predicted_urgency": "CRITICAL",
+      "top": {
+        "name": "Water Supply",
+        "score": 0.8466945290565491
+      },
+      "route": "Water Supply",
+      "english_reference": "The water tank is about to collapse onto houses."
+    },
+    {
+      "group": 4,
+      "source": "hin_Deva",
+      "text": "पानी की टंकी घरों पर गिरने वाली है।",
+      "department": "Water Supply",
+      "urgency": "CRITICAL",
+      "translation": "The water tank is going to fall on the houses.",
+      "predicted_urgency": "CRITICAL",
+      "top": {
+        "name": "Water Supply",
+        "score": 0.8321947455406189
+      },
+      "route": "Water Supply",
+      "english_reference": "The water tank is about to collapse onto houses."
+    },
+    {
+      "group": 4,
+      "source": "tel_Telu",
+      "text": "నీటి ట్యాంకు ఇళ్ల మీద కూలిపోబోతోంది.",
+      "department": "Water Supply",
+      "urgency": "CRITICAL",
+      "translation": "The water tank is going to collapse on the houses.",
+      "predicted_urgency": "CRITICAL",
+      "top": {
+        "name": "Water Supply",
+        "score": 0.8559767603874207
+      },
+      "route": "Water Supply",
+      "english_reference": "The water tank is about to collapse onto houses."
+    },
+    {
+      "group": 5,
+      "source": "eng_Latn",
+      "text": "The parking lines need repainting.",
+      "department": "Roads and Infrastructure",
+      "urgency": "LOW",
+      "translation": "The parking lines need repainting.",
+      "predicted_urgency": "LOW",
+      "top": {
+        "name": "Roads and Infrastructure",
+        "score": 0.6807115077972412
+      },
+      "route": null
+    },
+    {
+      "group": 5,
+      "source": "tam_Taml",
+      "text": "வாகன நிறுத்தக் கோடுகளுக்கு மீண்டும் வண்ணம் பூச வேண்டும்.",
+      "department": "Roads and Infrastructure",
+      "urgency": "LOW",
+      "translation": "Parking lines should be repainted.",
+      "predicted_urgency": "LOW",
+      "top": {
+        "name": "Roads and Infrastructure",
+        "score": 0.6309154629707336
+      },
+      "route": null,
+      "english_reference": "The parking lines need repainting."
+    },
+    {
+      "group": 5,
+      "source": "hin_Deva",
+      "text": "पार्किंग की रेखाओं को फिर से रंगना है।",
+      "department": "Roads and Infrastructure",
+      "urgency": "LOW",
+      "translation": "The parking lines have to be repainted.",
+      "predicted_urgency": "LOW",
+      "top": {
+        "name": "Roads and Infrastructure",
+        "score": 0.697977602481842
+      },
+      "route": null,
+      "english_reference": "The parking lines need repainting."
+    },
+    {
+      "group": 5,
+      "source": "tel_Telu",
+      "text": "పార్కింగ్ గీతలకు మళ్లీ రంగు వేయాలి.",
+      "department": "Roads and Infrastructure",
+      "urgency": "LOW",
+      "translation": "Parking lines should be repainted.",
+      "predicted_urgency": "LOW",
+      "top": {
+        "name": "Roads and Infrastructure",
+        "score": 0.6309154629707336
+      },
+      "route": null,
+      "english_reference": "The parking lines need repainting."
+    },
+    {
+      "group": 6,
+      "source": "eng_Latn",
+      "text": "There is a pothole near the library entrance.",
+      "department": "Roads and Infrastructure",
+      "urgency": "MEDIUM",
+      "translation": "There is a pothole near the library entrance.",
+      "predicted_urgency": "MEDIUM",
+      "top": {
+        "name": "Roads and Infrastructure",
+        "score": 0.38605737686157227
+      },
+      "route": null
+    },
+    {
+      "group": 6,
+      "source": "tam_Taml",
+      "text": "நூலக நுழைவாயில் அருகே சாலையில் குழி உள்ளது.",
+      "department": "Roads and Infrastructure",
+      "urgency": "MEDIUM",
+      "translation": "There is a pit on the road near the library entrance.",
+      "predicted_urgency": "MEDIUM",
+      "top": {
+        "name": "Police and Public Safety",
+        "score": 0.24705862998962402
+      },
+      "route": null,
+      "english_reference": "There is a pothole near the library entrance."
+    },
+    {
+      "group": 6,
+      "source": "hin_Deva",
+      "text": "पुस्तकालय के प्रवेश द्वार के पास सड़क में गड्ढा है।",
+      "department": "Roads and Infrastructure",
+      "urgency": "MEDIUM",
+      "translation": "There is a pit in the road near the entrance of the library.",
+      "predicted_urgency": "MEDIUM",
+      "top": {
+        "name": "Police and Public Safety",
+        "score": 0.23246745765209198
+      },
+      "route": null,
+      "english_reference": "There is a pothole near the library entrance."
+    },
+    {
+      "group": 6,
+      "source": "tel_Telu",
+      "text": "గ్రంథాలయం ప్రవేశద్వారం దగ్గర రోడ్డుపై గుంత ఉంది.",
+      "department": "Roads and Infrastructure",
+      "urgency": "MEDIUM",
+      "translation": "There is a pothole on the road near the entrance of the library.",
+      "predicted_urgency": "MEDIUM",
+      "top": {
+        "name": "Roads and Infrastructure",
+        "score": 0.3256060779094696
+      },
+      "route": null,
+      "english_reference": "There is a pothole near the library entrance."
+    },
+    {
+      "group": 7,
+      "source": "eng_Latn",
+      "text": "A deep pothole blocks the main lane.",
+      "department": "Roads and Infrastructure",
+      "urgency": "HIGH",
+      "translation": "A deep pothole blocks the main lane.",
+      "predicted_urgency": "HIGH",
+      "top": {
+        "name": "Roads and Infrastructure",
+        "score": 0.9102703928947449
+      },
+      "route": "Roads and Infrastructure"
+    },
+    {
+      "group": 7,
+      "source": "tam_Taml",
+      "text": "ஆழமான பள்ளம் பிரதான சாலையை மறிக்கிறது.",
+      "department": "Roads and Infrastructure",
+      "urgency": "HIGH",
+      "translation": "A deep gorge blocks the main road.",
+      "predicted_urgency": "HIGH",
+      "top": {
+        "name": "Roads and Infrastructure",
+        "score": 0.7177535891532898
+      },
+      "route": null,
+      "english_reference": "A deep pothole blocks the main lane."
+    },
+    {
+      "group": 7,
+      "source": "hin_Deva",
+      "text": "एक गहरा गड्ढा मुख्य रास्ता रोक रहा है।",
+      "department": "Roads and Infrastructure",
+      "urgency": "HIGH",
+      "translation": "A deep pit is blocking the main road.",
+      "predicted_urgency": "HIGH",
+      "top": {
+        "name": "Roads and Infrastructure",
+        "score": 0.7734348177909851
+      },
+      "route": "Roads and Infrastructure",
+      "english_reference": "A deep pothole blocks the main lane."
+    },
+    {
+      "group": 7,
+      "source": "tel_Telu",
+      "text": "లోతైన గుంత ప్రధాన మార్గాన్ని అడ్డుకుంటోంది.",
+      "department": "Roads and Infrastructure",
+      "urgency": "HIGH",
+      "translation": "A deep pit is blocking the main route.",
+      "predicted_urgency": "HIGH",
+      "top": {
+        "name": "Roads and Infrastructure",
+        "score": 0.7854821681976318
+      },
+      "route": "Roads and Infrastructure",
+      "english_reference": "A deep pothole blocks the main lane."
+    },
+    {
+      "group": 8,
+      "source": "eng_Latn",
+      "text": "The pedestrian bridge is collapsing while people are crossing.",
+      "department": "Roads and Infrastructure",
+      "urgency": "CRITICAL",
+      "translation": "The pedestrian bridge is collapsing while people are crossing.",
+      "predicted_urgency": "CRITICAL",
+      "top": {
+        "name": "Roads and Infrastructure",
+        "score": 0.8331629037857056
+      },
+      "route": "Roads and Infrastructure"
+    },
+    {
+      "group": 8,
+      "source": "tam_Taml",
+      "text": "மக்கள் கடக்கும்போது நடைபாலம் இடிந்து விழுகிறது.",
+      "department": "Roads and Infrastructure",
+      "urgency": "CRITICAL",
+      "translation": "The footbridge collapses as people cross.",
+      "predicted_urgency": "CRITICAL",
+      "top": {
+        "name": "Roads and Infrastructure",
+        "score": 0.8016026020050049
+      },
+      "route": "Roads and Infrastructure",
+      "english_reference": "The pedestrian bridge is collapsing while people are crossing."
+    },
+    {
+      "group": 8,
+      "source": "hin_Deva",
+      "text": "लोगों के पार करते समय पैदल पुल ढह रहा है।",
+      "department": "Roads and Infrastructure",
+      "urgency": "CRITICAL",
+      "translation": "The footbridge is collapsing as people cross.",
+      "predicted_urgency": "CRITICAL",
+      "top": {
+        "name": "Roads and Infrastructure",
+        "score": 0.7643744349479675
+      },
+      "route": "Roads and Infrastructure",
+      "english_reference": "The pedestrian bridge is collapsing while people are crossing."
+    },
+    {
+      "group": 8,
+      "source": "tel_Telu",
+      "text": "ప్రజలు దాటుతుండగా పాదచారుల వంతెన కూలుతోంది.",
+      "department": "Roads and Infrastructure",
+      "urgency": "CRITICAL",
+      "translation": "A pedestrian bridge collapses as people cross.",
+      "predicted_urgency": "CRITICAL",
+      "top": {
+        "name": "Roads and Infrastructure",
+        "score": 0.7323408722877502
+      },
+      "route": null,
+      "english_reference": "The pedestrian bridge is collapsing while people are crossing."
+    },
+    {
+      "group": 9,
+      "source": "eng_Latn",
+      "text": "The lamp post needs a cosmetic touch-up.",
+      "department": "Electricity",
+      "urgency": "LOW",
+      "translation": "The lamp post needs a cosmetic touch-up.",
+      "predicted_urgency": "LOW",
+      "top": {
+        "name": "Electricity",
+        "score": 0.743777334690094
+      },
+      "route": null
+    },
+    {
+      "group": 9,
+      "source": "tam_Taml",
+      "text": "மின்விளக்குக் கம்பத்திற்கு சிறிய வண்ணப்பூச்சு வேலை தேவை.",
+      "department": "Electricity",
+      "urgency": "LOW",
+      "translation": "The lampstand requires little paint work.",
+      "predicted_urgency": "LOW",
+      "top": {
+        "name": "Electricity",
+        "score": 0.5820953845977783
+      },
+      "route": null,
+      "english_reference": "The lamp post needs a cosmetic touch-up."
+    },
+    {
+      "group": 9,
+      "source": "hin_Deva",
+      "text": "बिजली के खंभे पर थोड़ा रंग लगाना है।",
+      "department": "Electricity",
+      "urgency": "LOW",
+      "translation": "A little paint has to be applied on the power pole.",
+      "predicted_urgency": "LOW",
+      "top": {
+        "name": "Electricity",
+        "score": 0.9345566034317017
+      },
+      "route": "Electricity",
+      "english_reference": "The lamp post needs a cosmetic touch-up."
+    },
+    {
+      "group": 9,
+      "source": "tel_Telu",
+      "text": "వీధి దీపం స్తంభానికి కొద్దిగా రంగు వేయాలి.",
+      "department": "Electricity",
+      "urgency": "LOW",
+      "translation": "The pillar of the street light should be painted a little.",
+      "predicted_urgency": "UNKNOWN",
+      "top": {
+        "name": "Roads and Infrastructure",
+        "score": 0.538339376449585
+      },
+      "route": null,
+      "english_reference": "The lamp post needs a cosmetic touch-up."
+    },
+    {
+      "group": 10,
+      "source": "eng_Latn",
+      "text": "Power cuts happen every day near the market.",
+      "department": "Electricity",
+      "urgency": "MEDIUM",
+      "translation": "Power cuts happen every day near the market.",
+      "predicted_urgency": "MEDIUM",
+      "top": {
+        "name": "Electricity",
+        "score": 0.8463796973228455
+      },
+      "route": "Electricity"
+    },
+    {
+      "group": 10,
+      "source": "tam_Taml",
+      "text": "சந்தை அருகே தினமும் மின்தடை ஏற்படுகிறது.",
+      "department": "Electricity",
+      "urgency": "MEDIUM",
+      "translation": "There is a daily power outage near the market.",
+      "predicted_urgency": "MEDIUM",
+      "top": {
+        "name": "Electricity",
+        "score": 0.7459710240364075
+      },
+      "route": null,
+      "english_reference": "Power cuts happen every day near the market."
+    },
+    {
+      "group": 10,
+      "source": "hin_Deva",
+      "text": "बाज़ार के पास रोज़ बिजली कटती है।",
+      "department": "Electricity",
+      "urgency": "MEDIUM",
+      "translation": "Electricity is cut near the market every day.",
+      "predicted_urgency": "MEDIUM",
+      "top": {
+        "name": "Electricity",
+        "score": 0.8104648590087891
+      },
+      "route": "Electricity",
+      "english_reference": "Power cuts happen every day near the market."
+    },
+    {
+      "group": 10,
+      "source": "tel_Telu",
+      "text": "మార్కెట్ దగ్గర ప్రతిరోజూ విద్యుత్ కోతలు ఉంటున్నాయి.",
+      "department": "Electricity",
+      "urgency": "MEDIUM",
+      "translation": "There are power outages near the market every day.",
+      "predicted_urgency": "MEDIUM",
+      "top": {
+        "name": "Electricity",
+        "score": 0.7546015381813049
+      },
+      "route": "Electricity",
+      "english_reference": "Power cuts happen every day near the market."
+    },
+    {
+      "group": 11,
+      "source": "eng_Latn",
+      "text": "Sparks are coming from the transformer.",
+      "department": "Electricity",
+      "urgency": "HIGH",
+      "translation": "Sparks are coming from the transformer.",
+      "predicted_urgency": "HIGH",
+      "top": {
+        "name": "Electricity",
+        "score": 0.9574785232543945
+      },
+      "route": "Electricity"
+    },
+    {
+      "group": 11,
+      "source": "tam_Taml",
+      "text": "மின்மாற்றியில் இருந்து தீப்பொறிகள் வருகின்றன.",
+      "department": "Electricity",
+      "urgency": "HIGH",
+      "translation": "Sparks come from the transformer.",
+      "predicted_urgency": "HIGH",
+      "top": {
+        "name": "Electricity",
+        "score": 0.9420658946037292
+      },
+      "route": "Electricity",
+      "english_reference": "Sparks are coming from the transformer."
+    },
+    {
+      "group": 11,
+      "source": "hin_Deva",
+      "text": "ट्रांसफॉर्मर से चिंगारियाँ निकल रही हैं।",
+      "department": "Electricity",
+      "urgency": "HIGH",
+      "translation": "Sparks are coming out of the transformer.",
+      "predicted_urgency": "HIGH",
+      "top": {
+        "name": "Electricity",
+        "score": 0.9592552781105042
+      },
+      "route": "Electricity",
+      "english_reference": "Sparks are coming from the transformer."
+    },
+    {
+      "group": 11,
+      "source": "tel_Telu",
+      "text": "ట్రాన్స్‌ఫార్మర్ నుంచి నిప్పురవ్వలు వస్తున్నాయి.",
+      "department": "Electricity",
+      "urgency": "HIGH",
+      "translation": "The fumes are coming from the transformer.",
+      "predicted_urgency": "UNKNOWN",
+      "top": {
+        "name": "Electricity",
+        "score": 0.7961222529411316
+      },
+      "route": "Electricity",
+      "english_reference": "Sparks are coming from the transformer."
+    },
+    {
+      "group": 12,
+      "source": "eng_Latn",
+      "text": "A live wire is lying in standing water.",
+      "department": "Electricity",
+      "urgency": "CRITICAL",
+      "translation": "A live wire is lying in standing water.",
+      "predicted_urgency": "CRITICAL",
+      "top": {
+        "name": "Electricity",
+        "score": 0.8101159930229187
+      },
+      "route": "Electricity"
+    },
+    {
+      "group": 12,
+      "source": "tam_Taml",
+      "text": "மின்சாரம் பாயும் கம்பி தேங்கிய நீரில் கிடக்கிறது.",
+      "department": "Electricity",
+      "urgency": "CRITICAL",
+      "translation": "The power line is lying in stagnant water.",
+      "predicted_urgency": "CRITICAL",
+      "top": {
+        "name": "Electricity",
+        "score": 0.7988684773445129
+      },
+      "route": "Electricity",
+      "english_reference": "A live wire is lying in standing water."
+    },
+    {
+      "group": 12,
+      "source": "hin_Deva",
+      "text": "करंट वाला तार जमा पानी में पड़ा है।",
+      "department": "Electricity",
+      "urgency": "CRITICAL",
+      "translation": "The current wire is lying in the stagnant water.",
+      "predicted_urgency": "CRITICAL",
+      "top": {
+        "name": "Electricity",
+        "score": 0.8515141010284424
+      },
+      "route": "Electricity",
+      "english_reference": "A live wire is lying in standing water."
+    },
+    {
+      "group": 12,
+      "source": "tel_Telu",
+      "text": "విద్యుత్ ప్రవహిస్తున్న తీగ నిలిచిన నీటిలో పడి ఉంది.",
+      "department": "Electricity",
+      "urgency": "CRITICAL",
+      "translation": "The power line is lying in stagnant water.",
+      "predicted_urgency": "CRITICAL",
+      "top": {
+        "name": "Electricity",
+        "score": 0.7988684773445129
+      },
+      "route": "Electricity",
+      "english_reference": "A live wire is lying in standing water."
+    },
+    {
+      "group": 13,
+      "source": "eng_Latn",
+      "text": "There is a small amount of litter near the gate.",
+      "department": "Sanitation and Waste Management",
+      "urgency": "LOW",
+      "translation": "There is a small amount of litter near the gate.",
+      "predicted_urgency": "LOW",
+      "top": {
+        "name": "Sanitation and Waste Management",
+        "score": 0.3995572328567505
+      },
+      "route": null
+    },
+    {
+      "group": 13,
+      "source": "tam_Taml",
+      "text": "வாசல் அருகே சிறிதளவு குப்பை உள்ளது.",
+      "department": "Sanitation and Waste Management",
+      "urgency": "LOW",
+      "translation": "There is a small amount of garbage near the gate.",
+      "predicted_urgency": "LOW",
+      "top": {
+        "name": "Sanitation and Waste Management",
+        "score": 0.5905786752700806
+      },
+      "route": null,
+      "english_reference": "There is a small amount of litter near the gate."
+    },
+    {
+      "group": 13,
+      "source": "hin_Deva",
+      "text": "गेट के पास थोड़ा कूड़ा पड़ा है।",
+      "department": "Sanitation and Waste Management",
+      "urgency": "LOW",
+      "translation": "There is some garbage near the gate.",
+      "predicted_urgency": "UNKNOWN",
+      "top": {
+        "name": "Sanitation and Waste Management",
+        "score": 0.39144110679626465
+      },
+      "route": null,
+      "english_reference": "There is a small amount of litter near the gate."
+    },
+    {
+      "group": 13,
+      "source": "tel_Telu",
+      "text": "గేటు దగ్గర కొద్దిగా చెత్త ఉంది.",
+      "department": "Sanitation and Waste Management",
+      "urgency": "LOW",
+      "translation": "There is a little garbage near the gate.",
+      "predicted_urgency": "LOW",
+      "top": {
+        "name": "Sanitation and Waste Management",
+        "score": 0.36541250348091125
+      },
+      "route": null,
+      "english_reference": "There is a small amount of litter near the gate."
+    },
+    {
+      "group": 14,
+      "source": "eng_Latn",
+      "text": "Garbage collection has been missed repeatedly.",
+      "department": "Sanitation and Waste Management",
+      "urgency": "MEDIUM",
+      "translation": "Garbage collection has been missed repeatedly.",
+      "predicted_urgency": "MEDIUM",
+      "top": {
+        "name": "Sanitation and Waste Management",
+        "score": 0.7720984220504761
+      },
+      "route": "Sanitation and Waste Management"
+    },
+    {
+      "group": 14,
+      "source": "tam_Taml",
+      "text": "பலமுறை குப்பை சேகரிக்கப்படவில்லை.",
+      "department": "Sanitation and Waste Management",
+      "urgency": "MEDIUM",
+      "translation": "Garbage was not collected many times.",
+      "predicted_urgency": "MEDIUM",
+      "top": {
+        "name": "Sanitation and Waste Management",
+        "score": 0.9464711546897888
+      },
+      "route": "Sanitation and Waste Management",
+      "english_reference": "Garbage collection has been missed repeatedly."
+    },
+    {
+      "group": 14,
+      "source": "hin_Deva",
+      "text": "कई बार कूड़ा नहीं उठाया गया है।",
+      "department": "Sanitation and Waste Management",
+      "urgency": "MEDIUM",
+      "translation": "Many times the garbage has not been picked up.",
+      "predicted_urgency": "MEDIUM",
+      "top": {
+        "name": "Sanitation and Waste Management",
+        "score": 0.854826807975769
+      },
+      "route": "Sanitation and Waste Management",
+      "english_reference": "Garbage collection has been missed repeatedly."
+    },
+    {
+      "group": 14,
+      "source": "tel_Telu",
+      "text": "చాలాసార్లు చెత్త సేకరించలేదు.",
+      "department": "Sanitation and Waste Management",
+      "urgency": "MEDIUM",
+      "translation": "Many times the garbage is not collected.",
+      "predicted_urgency": "MEDIUM",
+      "top": {
+        "name": "Sanitation and Waste Management",
+        "score": 0.8699641823768616
+      },
+      "route": "Sanitation and Waste Management",
+      "english_reference": "Garbage collection has been missed repeatedly."
+    },
+    {
+      "group": 15,
+      "source": "eng_Latn",
+      "text": "Sewage is overflowing into the playground.",
+      "department": "Sanitation and Waste Management",
+      "urgency": "HIGH",
+      "translation": "Sewage is overflowing into the playground.",
+      "predicted_urgency": "HIGH",
+      "top": {
+        "name": "Sanitation and Waste Management",
+        "score": 0.8918808102607727
+      },
+      "route": "Sanitation and Waste Management"
+    },
+    {
+      "group": 15,
+      "source": "tam_Taml",
+      "text": "கழிவுநீர் விளையாட்டு மைதானத்திற்குள் பெருக்கெடுத்து ஓடுகிறது.",
+      "department": "Sanitation and Waste Management",
+      "urgency": "HIGH",
+      "translation": "Sewage water overflows into the playground.",
+      "predicted_urgency": "HIGH",
+      "top": {
+        "name": "Sanitation and Waste Management",
+        "score": 0.8205569386482239
+      },
+      "route": "Sanitation and Waste Management",
+      "english_reference": "Sewage is overflowing into the playground."
+    },
+    {
+      "group": 15,
+      "source": "hin_Deva",
+      "text": "सीवर का पानी खेल के मैदान में बह रहा है।",
+      "department": "Sanitation and Waste Management",
+      "urgency": "HIGH",
+      "translation": "Sewer water is flowing into the playground.",
+      "predicted_urgency": "HIGH",
+      "top": {
+        "name": "Water Supply",
+        "score": 0.5071435570716858
+      },
+      "route": null,
+      "english_reference": "Sewage is overflowing into the playground."
+    },
+    {
+      "group": 15,
+      "source": "tel_Telu",
+      "text": "మురుగునీరు పొంగి ఆటస్థలంలోకి వస్తోంది.",
+      "department": "Sanitation and Waste Management",
+      "urgency": "HIGH",
+      "translation": "Sewage water is overflowing into the playground.",
+      "predicted_urgency": "HIGH",
+      "top": {
+        "name": "Sanitation and Waste Management",
+        "score": 0.8065342903137207
+      },
+      "route": "Sanitation and Waste Management",
+      "english_reference": "Sewage is overflowing into the playground."
+    },
+    {
+      "group": 16,
+      "source": "eng_Latn",
+      "text": "Toxic gas is escaping from the sewer.",
+      "department": "Sanitation and Waste Management",
+      "urgency": "CRITICAL",
+      "translation": "Toxic gas is escaping from the sewer.",
+      "predicted_urgency": "CRITICAL",
+      "top": {
+        "name": "Sanitation and Waste Management",
+        "score": 0.7371429800987244
+      },
+      "route": null
+    },
+    {
+      "group": 16,
+      "source": "tam_Taml",
+      "text": "சாக்கடையில் இருந்து நச்சு வாயு வெளியேறுகிறது.",
+      "department": "Sanitation and Waste Management",
+      "urgency": "CRITICAL",
+      "translation": "A poisonous gas is released from the sewer.",
+      "predicted_urgency": "CRITICAL",
+      "top": {
+        "name": "Electricity",
+        "score": 0.309305340051651
+      },
+      "route": null,
+      "english_reference": "Toxic gas is escaping from the sewer."
+    },
+    {
+      "group": 16,
+      "source": "hin_Deva",
+      "text": "सीवर से ज़हरीली गैस निकल रही है।",
+      "department": "Sanitation and Waste Management",
+      "urgency": "CRITICAL",
+      "translation": "Poisonous gas is coming out of the sewer.",
+      "predicted_urgency": "CRITICAL",
+      "top": {
+        "name": "Sanitation and Waste Management",
+        "score": 0.34212398529052734
+      },
+      "route": null,
+      "english_reference": "Toxic gas is escaping from the sewer."
+    },
+    {
+      "group": 16,
+      "source": "tel_Telu",
+      "text": "మురుగు కాలువ నుంచి విష వాయువు వెలువడుతోంది.",
+      "department": "Sanitation and Waste Management",
+      "urgency": "CRITICAL",
+      "translation": "Poisonous gas is being released from the sewerage.",
+      "predicted_urgency": "CRITICAL",
+      "top": {
+        "name": "Sanitation and Waste Management",
+        "score": 0.5313348174095154
+      },
+      "route": null,
+      "english_reference": "Toxic gas is escaping from the sewer."
+    },
+    {
+      "group": 17,
+      "source": "eng_Latn",
+      "text": "The clinic sign needs routine maintenance.",
+      "department": "Public Health",
+      "urgency": "LOW",
+      "translation": "The clinic sign needs routine maintenance.",
+      "predicted_urgency": "LOW",
+      "top": {
+        "name": "Public Health",
+        "score": 0.5817509889602661
+      },
+      "route": null
+    },
+    {
+      "group": 17,
+      "source": "tam_Taml",
+      "text": "மருத்துவமனைப் பலகைக்கு வழக்கமான பராமரிப்பு தேவை.",
+      "department": "Public Health",
+      "urgency": "LOW",
+      "translation": "The hospital board requires regular maintenance.",
+      "predicted_urgency": "LOW",
+      "top": {
+        "name": "Public Health",
+        "score": 0.4819929897785187
+      },
+      "route": null,
+      "english_reference": "The clinic sign needs routine maintenance."
+    },
+    {
+      "group": 17,
+      "source": "hin_Deva",
+      "text": "क्लिनिक के बोर्ड का नियमित रखरखाव चाहिए।",
+      "department": "Public Health",
+      "urgency": "LOW",
+      "translation": "The clinic's board needs regular maintenance.",
+      "predicted_urgency": "LOW",
+      "top": {
+        "name": "Public Health",
+        "score": 0.6527789831161499
+      },
+      "route": null,
+      "english_reference": "The clinic sign needs routine maintenance."
+    },
+    {
+      "group": 17,
+      "source": "tel_Telu",
+      "text": "క్లినిక్ బోర్డుకు సాధారణ నిర్వహణ అవసరం.",
+      "department": "Public Health",
+      "urgency": "LOW",
+      "translation": "The clinic board requires regular maintenance.",
+      "predicted_urgency": "LOW",
+      "top": {
+        "name": "Public Health",
+        "score": 0.4768216609954834
+      },
+      "route": null,
+      "english_reference": "The clinic sign needs routine maintenance."
+    },
+    {
+      "group": 18,
+      "source": "eng_Latn",
+      "text": "The waiting room seats in the clinic are broken.",
+      "department": "Public Health",
+      "urgency": "MEDIUM",
+      "translation": "The waiting room seats in the clinic are broken.",
+      "predicted_urgency": "MEDIUM",
+      "top": {
+        "name": "Public Health",
+        "score": 0.6429183483123779
+      },
+      "route": null
+    },
+    {
+      "group": 18,
+      "source": "tam_Taml",
+      "text": "மருத்துவமனை காத்திருப்பு அறையில் இருக்கைகள் உடைந்துள்ளன.",
+      "department": "Public Health",
+      "urgency": "MEDIUM",
+      "translation": "The seats in the hospital waiting room are broken.",
+      "predicted_urgency": "MEDIUM",
+      "top": {
+        "name": "Public Health",
+        "score": 0.5786288380622864
+      },
+      "route": null,
+      "english_reference": "The waiting room seats in the clinic are broken."
+    },
+    {
+      "group": 18,
+      "source": "hin_Deva",
+      "text": "क्लिनिक के प्रतीक्षालय की कुर्सियाँ टूटी हैं।",
+      "department": "Public Health",
+      "urgency": "MEDIUM",
+      "translation": "The chairs in the clinic's waiting room are broken.",
+      "predicted_urgency": "MEDIUM",
+      "top": {
+        "name": "Public Health",
+        "score": 0.5630295872688293
+      },
+      "route": null,
+      "english_reference": "The waiting room seats in the clinic are broken."
+    },
+    {
+      "group": 18,
+      "source": "tel_Telu",
+      "text": "క్లినిక్ నిరీక్షణ గదిలో కుర్చీలు విరిగాయి.",
+      "department": "Public Health",
+      "urgency": "MEDIUM",
+      "translation": "Chairs in the clinic waiting room were broken.",
+      "predicted_urgency": "MEDIUM",
+      "top": {
+        "name": "Public Health",
+        "score": 0.7408429980278015
+      },
+      "route": null,
+      "english_reference": "The waiting room seats in the clinic are broken."
+    },
+    {
+      "group": 19,
+      "source": "eng_Latn",
+      "text": "There is a fever outbreak in the hostel.",
+      "department": "Public Health",
+      "urgency": "HIGH",
+      "translation": "There is a fever outbreak in the hostel.",
+      "predicted_urgency": "HIGH",
+      "top": {
+        "name": "Public Health",
+        "score": 0.5991314053535461
+      },
+      "route": null
+    },
+    {
+      "group": 19,
+      "source": "tam_Taml",
+      "text": "விடுதியில் காய்ச்சல் பரவி வருகிறது.",
+      "department": "Public Health",
+      "urgency": "HIGH",
+      "translation": "The fever is spreading in the hotel.",
+      "predicted_urgency": "HIGH",
+      "top": {
+        "name": "Public Health",
+        "score": 0.6584857702255249
+      },
+      "route": null,
+      "english_reference": "There is a fever outbreak in the hostel."
+    },
+    {
+      "group": 19,
+      "source": "hin_Deva",
+      "text": "छात्रावास में बुखार फैल रहा है।",
+      "department": "Public Health",
+      "urgency": "HIGH",
+      "translation": "The fever is spreading in the hostel.",
+      "predicted_urgency": "HIGH",
+      "top": {
+        "name": "Public Health",
+        "score": 0.6088433861732483
+      },
+      "route": null,
+      "english_reference": "There is a fever outbreak in the hostel."
+    },
+    {
+      "group": 19,
+      "source": "tel_Telu",
+      "text": "వసతి గృహంలో జ్వరం వ్యాపిస్తోంది.",
+      "department": "Public Health",
+      "urgency": "HIGH",
+      "translation": "The fever is spreading in the dormitory.",
+      "predicted_urgency": "HIGH",
+      "top": {
+        "name": "Public Health",
+        "score": 0.7741533517837524
+      },
+      "route": "Public Health",
+      "english_reference": "There is a fever outbreak in the hostel."
+    },
+    {
+      "group": 20,
+      "source": "eng_Latn",
+      "text": "Patients cannot breathe after the oxygen supply failed.",
+      "department": "Public Health",
+      "urgency": "CRITICAL",
+      "translation": "Patients cannot breathe after the oxygen supply failed.",
+      "predicted_urgency": "CRITICAL",
+      "top": {
+        "name": "Public Health",
+        "score": 0.7639107704162598
+      },
+      "route": "Public Health"
+    },
+    {
+      "group": 20,
+      "source": "tam_Taml",
+      "text": "ஆக்சிஜன் விநியோகம் நின்றதால் நோயாளிகளால் மூச்சுவிட முடியவில்லை.",
+      "department": "Public Health",
+      "urgency": "CRITICAL",
+      "translation": "Patients were unable to breathe as the oxygen supply was cut off.",
+      "predicted_urgency": "CRITICAL",
+      "top": {
+        "name": "Public Health",
+        "score": 0.7036940455436707
+      },
+      "route": null,
+      "english_reference": "Patients cannot breathe after the oxygen supply failed."
+    },
+    {
+      "group": 20,
+      "source": "hin_Deva",
+      "text": "ऑक्सीजन की आपूर्ति बंद होने से मरीज़ साँस नहीं ले पा रहे हैं।",
+      "department": "Public Health",
+      "urgency": "CRITICAL",
+      "translation": "Patients are unable to breathe due to the oxygen supply being cut off.",
+      "predicted_urgency": "CRITICAL",
+      "top": {
+        "name": "Public Health",
+        "score": 0.7486245632171631
+      },
+      "route": null,
+      "english_reference": "Patients cannot breathe after the oxygen supply failed."
+    },
+    {
+      "group": 20,
+      "source": "tel_Telu",
+      "text": "ఆక్సిజన్ సరఫరా ఆగడంతో రోగులు ఊపిరి పీల్చుకోలేకపోతున్నారు.",
+      "department": "Public Health",
+      "urgency": "CRITICAL",
+      "translation": "Patients are unable to breathe due to the oxygen supply being cut off.",
+      "predicted_urgency": "CRITICAL",
+      "top": {
+        "name": "Public Health",
+        "score": 0.7486245632171631
+      },
+      "route": null,
+      "english_reference": "Patients cannot breathe after the oxygen supply failed."
+    },
+    {
+      "group": 21,
+      "source": "eng_Latn",
+      "text": "The police booth sign is faded.",
+      "department": "Police and Public Safety",
+      "urgency": "LOW",
+      "translation": "The police booth sign is faded.",
+      "predicted_urgency": "LOW",
+      "top": {
+        "name": "Police and Public Safety",
+        "score": 0.46414777636528015
+      },
+      "route": null
+    },
+    {
+      "group": 21,
+      "source": "tam_Taml",
+      "text": "காவல் சாவடியின் பெயர்ப்பலகை மங்கிவிட்டது.",
+      "department": "Police and Public Safety",
+      "urgency": "LOW",
+      "translation": "The nameplate of the police station has faded.",
+      "predicted_urgency": "LOW",
+      "top": {
+        "name": "Police and Public Safety",
+        "score": 0.49101579189300537
+      },
+      "route": null,
+      "english_reference": "The police booth sign is faded."
+    },
+    {
+      "group": 21,
+      "source": "hin_Deva",
+      "text": "पुलिस चौकी का बोर्ड फीका पड़ गया है।",
+      "department": "Police and Public Safety",
+      "urgency": "LOW",
+      "translation": "The board of the police post has faded.",
+      "predicted_urgency": "LOW",
+      "top": {
+        "name": "Electricity",
+        "score": 0.35217592120170593
+      },
+      "route": null,
+      "english_reference": "The police booth sign is faded."
+    },
+    {
+      "group": 21,
+      "source": "tel_Telu",
+      "text": "పోలీసు బూత్ బోర్డు రంగు వెలిసిపోయింది.",
+      "department": "Police and Public Safety",
+      "urgency": "LOW",
+      "translation": "The police booth board was lit up in colour.",
+      "predicted_urgency": "UNKNOWN",
+      "top": {
+        "name": "Police and Public Safety",
+        "score": 0.4938623011112213
+      },
+      "route": null,
+      "english_reference": "The police booth sign is faded."
+    },
+    {
+      "group": 22,
+      "source": "eng_Latn",
+      "text": "Vehicles repeatedly block the crossing.",
+      "department": "Police and Public Safety",
+      "urgency": "MEDIUM",
+      "translation": "Vehicles repeatedly block the crossing.",
+      "predicted_urgency": "MEDIUM",
+      "top": {
+        "name": "Roads and Infrastructure",
+        "score": 0.5245853066444397
+      },
+      "route": null
+    },
+    {
+      "group": 22,
+      "source": "tam_Taml",
+      "text": "வாகனங்கள் அடிக்கடி பாதசாரிகள் கடக்கும் இடத்தை மறிக்கின்றன.",
+      "department": "Police and Public Safety",
+      "urgency": "MEDIUM",
+      "translation": "Vehicles often block the pedestrian crossing.",
+      "predicted_urgency": "MEDIUM",
+      "top": {
+        "name": "Roads and Infrastructure",
+        "score": 0.6407099366188049
+      },
+      "route": null,
+      "english_reference": "Vehicles repeatedly block the crossing."
+    },
+    {
+      "group": 22,
+      "source": "hin_Deva",
+      "text": "गाड़ियाँ बार-बार पैदल रास्ता रोकती हैं।",
+      "department": "Police and Public Safety",
+      "urgency": "MEDIUM",
+      "translation": "The cars repeatedly block the walkway.",
+      "predicted_urgency": "MEDIUM",
+      "top": {
+        "name": "Police and Public Safety",
+        "score": 0.7044140696525574
+      },
+      "route": null,
+      "english_reference": "Vehicles repeatedly block the crossing."
+    },
+    {
+      "group": 22,
+      "source": "tel_Telu",
+      "text": "వాహనాలు పదేపదే క్రాసింగ్‌ను అడ్డుకుంటున్నాయి.",
+      "department": "Police and Public Safety",
+      "urgency": "MEDIUM",
+      "translation": "Vehicles are repeatedly blocking the crossing.",
+      "predicted_urgency": "MEDIUM",
+      "top": {
+        "name": "Roads and Infrastructure",
+        "score": 0.5485013127326965
+      },
+      "route": null,
+      "english_reference": "Vehicles repeatedly block the crossing."
+    },
+    {
+      "group": 23,
+      "source": "eng_Latn",
+      "text": "A crowd is blocking an ambulance.",
+      "department": "Police and Public Safety",
+      "urgency": "HIGH",
+      "translation": "A crowd is blocking an ambulance.",
+      "predicted_urgency": "HIGH",
+      "top": {
+        "name": "Police and Public Safety",
+        "score": 0.6870763897895813
+      },
+      "route": null
+    },
+    {
+      "group": 23,
+      "source": "tam_Taml",
+      "text": "கூட்டம் ஆம்புலன்ஸ் செல்லும் வழியை மறிக்கிறது.",
+      "department": "Police and Public Safety",
+      "urgency": "HIGH",
+      "translation": "The crowd blocks the way to the ambulance.",
+      "predicted_urgency": "HIGH",
+      "top": {
+        "name": "Police and Public Safety",
+        "score": 0.6798183917999268
+      },
+      "route": null,
+      "english_reference": "A crowd is blocking an ambulance."
+    },
+    {
+      "group": 23,
+      "source": "hin_Deva",
+      "text": "भीड़ एम्बुलेंस का रास्ता रोक रही है।",
+      "department": "Police and Public Safety",
+      "urgency": "HIGH",
+      "translation": "Crowds are blocking the way for ambulances.",
+      "predicted_urgency": "HIGH",
+      "top": {
+        "name": "Police and Public Safety",
+        "score": 0.7474550008773804
+      },
+      "route": null,
+      "english_reference": "A crowd is blocking an ambulance."
+    },
+    {
+      "group": 23,
+      "source": "tel_Telu",
+      "text": "జనం అంబులెన్స్ దారిని అడ్డుకుంటున్నారు.",
+      "department": "Police and Public Safety",
+      "urgency": "HIGH",
+      "translation": "People are blocking the way for ambulances.",
+      "predicted_urgency": "HIGH",
+      "top": {
+        "name": "Police and Public Safety",
+        "score": 0.6694284081459045
+      },
+      "route": null,
+      "english_reference": "A crowd is blocking an ambulance."
+    },
+    {
+      "group": 24,
+      "source": "eng_Latn",
+      "text": "An armed person is attacking passengers at the station.",
+      "department": "Police and Public Safety",
+      "urgency": "CRITICAL",
+      "translation": "An armed person is attacking passengers at the station.",
+      "predicted_urgency": "CRITICAL",
+      "top": {
+        "name": "Police and Public Safety",
+        "score": 0.5374647378921509
+      },
+      "route": null
+    },
+    {
+      "group": 24,
+      "source": "tam_Taml",
+      "text": "ஆயுதம் ஏந்திய ஒருவர் நிலையத்தில் பயணிகளைத் தாக்குகிறார்.",
+      "department": "Police and Public Safety",
+      "urgency": "CRITICAL",
+      "translation": "An armed man attacks passengers at the station.",
+      "predicted_urgency": "CRITICAL",
+      "top": {
+        "name": "Police and Public Safety",
+        "score": 0.5953987836837769
+      },
+      "route": null,
+      "english_reference": "An armed person is attacking passengers at the station."
+    },
+    {
+      "group": 24,
+      "source": "hin_Deva",
+      "text": "स्टेशन पर एक हथियारबंद व्यक्ति यात्रियों पर हमला कर रहा है।",
+      "department": "Police and Public Safety",
+      "urgency": "CRITICAL",
+      "translation": "An armed man is attacking passengers at the station.",
+      "predicted_urgency": "CRITICAL",
+      "top": {
+        "name": "Police and Public Safety",
+        "score": 0.5531873106956482
+      },
+      "route": null,
+      "english_reference": "An armed person is attacking passengers at the station."
+    },
+    {
+      "group": 24,
+      "source": "tel_Telu",
+      "text": "స్టేషన్‌లో ఆయుధంతో ఉన్న వ్యక్తి ప్రయాణికులపై దాడి చేస్తున్నాడు.",
+      "department": "Police and Public Safety",
+      "urgency": "CRITICAL",
+      "translation": "A man with a weapon is attacking passengers at the station.",
+      "predicted_urgency": "CRITICAL",
+      "top": {
+        "name": "Police and Public Safety",
+        "score": 0.4668915569782257
+      },
+      "route": null,
+      "english_reference": "An armed person is attacking passengers at the station."
+    }
+  ],
+  "mixed": [
+    {
+      "group": 1,
+      "source": "tam_Taml",
+      "separated": true,
+      "passed": true
+    },
+    {
+      "group": 1,
+      "source": "tam_Taml",
+      "separated": false,
+      "passed": true
+    },
+    {
+      "group": 1,
+      "source": "hin_Deva",
+      "separated": true,
+      "passed": true
+    },
+    {
+      "group": 1,
+      "source": "hin_Deva",
+      "separated": false,
+      "passed": true
+    },
+    {
+      "group": 1,
+      "source": "tel_Telu",
+      "separated": true,
+      "passed": true
+    },
+    {
+      "group": 1,
+      "source": "tel_Telu",
+      "separated": false,
+      "passed": true
+    },
+    {
+      "group": 5,
+      "source": "tam_Taml",
+      "separated": true,
+      "passed": true
+    },
+    {
+      "group": 5,
+      "source": "tam_Taml",
+      "separated": false,
+      "passed": true
+    },
+    {
+      "group": 5,
+      "source": "hin_Deva",
+      "separated": true,
+      "passed": true
+    },
+    {
+      "group": 5,
+      "source": "hin_Deva",
+      "separated": false,
+      "passed": true
+    },
+    {
+      "group": 5,
+      "source": "tel_Telu",
+      "separated": true,
+      "passed": true
+    },
+    {
+      "group": 5,
+      "source": "tel_Telu",
+      "separated": false,
+      "passed": true
+    },
+    {
+      "group": 9,
+      "source": "tam_Taml",
+      "separated": true,
+      "passed": true
+    },
+    {
+      "group": 9,
+      "source": "tam_Taml",
+      "separated": false,
+      "passed": true
+    },
+    {
+      "group": 9,
+      "source": "hin_Deva",
+      "separated": true,
+      "passed": true
+    },
+    {
+      "group": 9,
+      "source": "hin_Deva",
+      "separated": false,
+      "passed": true
+    },
+    {
+      "group": 9,
+      "source": "tel_Telu",
+      "separated": true,
+      "passed": true
+    },
+    {
+      "group": 9,
+      "source": "tel_Telu",
+      "separated": false,
+      "passed": true
+    },
+    {
+      "group": 13,
+      "source": "tam_Taml",
+      "separated": true,
+      "passed": true
+    },
+    {
+      "group": 13,
+      "source": "tam_Taml",
+      "separated": false,
+      "passed": true
+    },
+    {
+      "group": 13,
+      "source": "hin_Deva",
+      "separated": true,
+      "passed": true
+    },
+    {
+      "group": 13,
+      "source": "hin_Deva",
+      "separated": false,
+      "passed": true
+    },
+    {
+      "group": 13,
+      "source": "tel_Telu",
+      "separated": true,
+      "passed": true
+    },
+    {
+      "group": 13,
+      "source": "tel_Telu",
+      "separated": false,
+      "passed": true
+    },
+    {
+      "group": 17,
+      "source": "tam_Taml",
+      "separated": true,
+      "passed": true
+    },
+    {
+      "group": 17,
+      "source": "tam_Taml",
+      "separated": false,
+      "passed": true
+    },
+    {
+      "group": 17,
+      "source": "hin_Deva",
+      "separated": true,
+      "passed": true
+    },
+    {
+      "group": 17,
+      "source": "hin_Deva",
+      "separated": false,
+      "passed": true
+    },
+    {
+      "group": 17,
+      "source": "tel_Telu",
+      "separated": true,
+      "passed": true
+    },
+    {
+      "group": 17,
+      "source": "tel_Telu",
+      "separated": false,
+      "passed": true
+    },
+    {
+      "group": 21,
+      "source": "tam_Taml",
+      "separated": true,
+      "passed": true
+    },
+    {
+      "group": 21,
+      "source": "tam_Taml",
+      "separated": false,
+      "passed": true
+    },
+    {
+      "group": 21,
+      "source": "hin_Deva",
+      "separated": true,
+      "passed": true
+    },
+    {
+      "group": 21,
+      "source": "hin_Deva",
+      "separated": false,
+      "passed": true
+    },
+    {
+      "group": 21,
+      "source": "tel_Telu",
+      "separated": true,
+      "passed": true
+    },
+    {
+      "group": 21,
+      "source": "tel_Telu",
+      "separated": false,
+      "passed": true
+    }
+  ]
+}

@@ -33,6 +33,14 @@ class Stamp(m.Model):
     class Meta:
         abstract = True
 
+class AuthorityRequest(Stamp):
+    user = m.OneToOneField(User,on_delete=m.CASCADE,related_name="application")
+    department = m.ForeignKey(Department,on_delete=m.PROTECT)
+    full_name = m.CharField(max_length=100)
+    designation = m.CharField(max_length=100)
+    office = m.CharField(max_length=150)
+    status = m.CharField(max_length=12,default="PENDING",db_index=True)
+
 class Petition(Stamp):
     id = m.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)
     ref = m.CharField(max_length=20,unique=True,default=reference)
@@ -40,6 +48,8 @@ class Petition(Stamp):
     title = m.CharField(max_length=160)
     description = m.TextField()
     location = m.CharField(max_length=100,blank=True)
+    pin = m.JSONField(null=True,blank=True)
+    share_pin = m.BooleanField(default=False)
     share_location = m.BooleanField(default=False)
     share_images = m.BooleanField(default=False)
     visibility = m.CharField(max_length=8,db_index=True)
@@ -52,6 +62,7 @@ class Petition(Stamp):
     hidden = m.BooleanField(default=False)
     version = m.PositiveIntegerField(default=0)
     feedback = m.TextField(blank=True)
+    rating = m.PositiveSmallIntegerField(null=True,blank=True)
     class Meta:
         constraints = [m.CheckConstraint(condition=Q(visibility__in=["PUBLIC","PRIVATE"]),name="explicit_visibility")]
 
@@ -93,6 +104,15 @@ class DuplicateMatch(Record):
     class Meta:
         unique_together = ("petition","other")
 
+class DepartmentTask(Record):
+    REVIEW_STATES = ("RETURNED","PENDING_REVIEW")
+    department = m.ForeignKey(Department,on_delete=m.PROTECT)
+    officer = m.ForeignKey(User,null=True,on_delete=m.PROTECT)
+    score = m.FloatField(null=True)
+    status = m.CharField(max_length=32,default="UNDER_REVIEW")
+    class Meta:
+        unique_together = ("petition","department")
+
 class PetitionAssignment(Record):
     department = m.ForeignKey(Department,null=True,on_delete=m.PROTECT)
     officer = m.ForeignKey(User,null=True,on_delete=m.PROTECT)
@@ -104,7 +124,8 @@ class PetitionStatusHistory(Record):
     actor = m.ForeignKey(User,on_delete=m.PROTECT,null=True)
     remarks = m.TextField(blank=True)
 
-class Notification(Record):
+class Notification(Stamp):
+    petition = m.ForeignKey(Petition,null=True,on_delete=m.CASCADE)
     recipient = m.ForeignKey(User,on_delete=m.CASCADE)
     message = m.CharField(max_length=200)
     event = m.CharField(max_length=80)

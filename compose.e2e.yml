@@ -1,0 +1,70 @@
+x-backend: &backend
+  build: .
+  volumes:
+    - evidence:/app/private
+  environment: &settings
+    POSTGRES_HOST: db
+    POSTGRES_PASSWORD: isolated-test
+    SECRET_KEY: ${CIVIC_TEST_SECRET:?Run node test-e2e.mjs}
+
+services:
+  audit:
+    profiles: ["checks"]
+    build:
+      context: ./frontend
+      target: build
+    command: ["npm", "audit", "--omit=dev"]
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: civic
+      POSTGRES_PASSWORD: isolated-test
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "civic", "-h", "127.0.0.1"]
+      interval: 2s
+      retries: 30
+  api:
+    <<: *backend
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      <<: *settings
+      DJANGO_SUPERUSER_PASSWORD: ${CIVIC_TEST_SECRET}
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        python backend/manage.py migrate --noinput
+        python backend/manage.py createsuperuser --noinput --username reviewer --email reviewer@example.test
+        exec python backend/manage.py runserver 0.0.0.0:8000 --noreload
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/session/')"]
+      interval: 3s
+      retries: 30
+  worker:
+    <<: *backend
+    command: ["worker"]
+    depends_on:
+      api: {condition: service_healthy}
+  web:
+    build: ./frontend
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/"]
+      interval: 2s
+      retries: 30
+  browser:
+    build: ./frontend/tests
+    network_mode: service:web
+    shm_size: 1gb
+    depends_on:
+      web: {condition: service_healthy}
+      worker: {condition: service_started}
+    environment:
+      CIVIC_E2E_URL: http://127.0.0.1
+      TEST_ADMIN_EMAIL: reviewer@example.test
+      TEST_ADMIN_PASSWORD: ${CIVIC_TEST_SECRET}
+volumes:
+  evidence:

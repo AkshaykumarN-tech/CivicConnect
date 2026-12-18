@@ -3,11 +3,12 @@ from pathlib import Path
 import os,sys,json,hashlib
 import pandas as pd
 import torch
-from transformers import AutoTokenizer, AutoModelForSequenceClassification, set_seed
+from transformers import AutoModelForSequenceClassification, set_seed
 
 root=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(root/"backend"))
 from civic.domain import DEPARTMENTS
+from civic.tokenization import load_tokenizer
 
 def train():
     from validate import validate
@@ -17,7 +18,7 @@ def train():
     set_seed(741)
     device="cuda" if torch.cuda.is_available() else "cpu"
     path=os.environ["INDICBERT_BASE"]
-    tokenizer=AutoTokenizer.from_pretrained(path,local_files_only=True)
+    tokenizer=load_tokenizer(path)
     model=AutoModelForSequenceClassification.from_pretrained(path,local_files_only=True,num_labels=len(DEPARTMENTS),
         id2label=dict(enumerate(DEPARTMENTS)),label2id={d:i for i,d in enumerate(DEPARTMENTS)}).to(device)
     # Keep the large multilingual vocabulary and early layers frozen for CPU training.

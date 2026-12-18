@@ -11,7 +11,7 @@ DEBUG = False
 ALLOWED_HOSTS = ["localhost","127.0.0.1"]
 ROOT_URLCONF = "config.urls"
 INSTALLED_APPS = ["django.contrib."+x for x in ("admin","auth","contenttypes","sessions","messages","staticfiles")] + ["rest_framework","civic"]
-MIDDLEWARE = ["django.middleware.security.SecurityMiddleware","django.contrib.sessions.middleware.SessionMiddleware",
+MIDDLEWARE = ["django.middleware.security.SecurityMiddleware","civic.middleware.private_responses","django.contrib.sessions.middleware.SessionMiddleware",
  "django.middleware.common.CommonMiddleware","django.middleware.csrf.CsrfViewMiddleware",
  "django.contrib.auth.middleware.AuthenticationMiddleware","django.contrib.messages.middleware.MessageMiddleware",
  "django.middleware.clickjacking.XFrameOptionsMiddleware"]
@@ -34,6 +34,7 @@ REST_FRAMEWORK = {
  "DEFAULT_AUTHENTICATION_CLASSES":["rest_framework.authentication.SessionAuthentication"],
  "DEFAULT_PERMISSION_CLASSES":["rest_framework.permissions.IsAuthenticated"],
  "DEFAULT_RENDERER_CLASSES":["rest_framework.renderers.JSONRenderer"],
+ "NUM_PROXIES":0,
  "DEFAULT_THROTTLE_CLASSES":["rest_framework.throttling.UserRateThrottle","rest_framework.throttling.AnonRateThrottle"],
  "DEFAULT_THROTTLE_RATES":{"user":"240/min","anon":"40/min","login":"10/min","write":"30/min"},
  "EXCEPTION_HANDLER":"civic.errors.handle",

@@ -1,6 +1,7 @@
 import os,re
 from django.db import transaction
-from django.db.models import Count,Q
+from django.db.models import Count,Exists,OuterRef,Prefetch,Q
+from django.db.models.functions import Coalesce
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
@@ -11,7 +12,7 @@ from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle, UserRateThrottle
 from .accounts import Citizen,Staff
 from .models import *
-from .domain import LEVELS,CONTACT,NEXT
+from .domain import LEVELS,CONTACT,NEXT,map_pin
 from .workflow import visible,public,record
 from . import media
 
@@ -26,8 +27,13 @@ class Draft(serializers.ModelSerializer):
     suggestion=serializers.PrimaryKeyRelatedField(queryset=Department.objects.filter(active=True),allow_null=True,required=False)
     class Meta:
         model=Petition
-        fields=["id","title","description","location","share_location","share_images","visibility","suggestion"]
+        fields=["id","title","description","location","pin","share_pin","share_location","share_images","visibility","suggestion"]
     def validate(self,d):
+        try:
+            d["pin"]=map_pin(d.get("pin"))
+        except ValueError as exc:
+            raise ValidationError(str(exc))
+        d["share_pin"]=bool(d["pin"] and d["visibility"]=="PUBLIC" and d.get("share_pin"))
         loc=d.get("location","")
         if loc and (not any(c.isalpha() for c in loc) or CONTACT.search(loc)):
             raise ValidationError("Use an approximate area name.")
@@ -41,26 +47,43 @@ def item(m,own=False):
 def render(p,u,feed=False,detail=False):
     data=dict(id=p.id,ref=p.ref,title=p.title,description=p.description,status=p.status,urgency=p.urgency,
         department=p.department.name if p.department else None,visibility=p.visibility,submitted=p.submitted,
+        pin=(map_pin(p.pin,public=True) if p.share_pin and p.visibility=="PUBLIC" else None) if feed else p.pin,
         location=p.location if not feed or p.share_location else "",created=p.created)
+    tasks=list(p.departmenttask_set.all())
+    data["departments"]=[t.department.name for t in tasks if t.status not in DepartmentTask.REVIEW_STATES] if tasks else ([data["department"]] if p.department_id else [])
     if feed:
         comments=p.communitycomment_set.filter(hidden=False)
-        data.update(alias=p.owner.citizenprofile.alias,supports=p.communityinteraction_set.count(),
-            supported=p.communityinteraction_set.filter(user=u).exists(),comment_count=comments.count(),
-            media=[item(m) for m in p.petitionmedia_set.filter(kind__in=["image","video"])] if p.share_images else [])
+        media_rows=p.petitionmedia_set.filter(kind__in=["image","video"]) if detail else p.shared_media
+        data.update(alias=p.owner.citizenprofile.alias,
+            supports=p.communityinteraction_set.count() if detail else p.support_count,
+            supported=p.communityinteraction_set.filter(user=u).exists() if detail else p.has_supported,
+            comment_count=comments.count() if detail else p.visible_comments,
+            media=[item(m) for m in media_rows] if p.share_images else [])
         if detail:
             data["comments"]=[dict(id=c.id,alias=c.author.citizenprofile.alias,body=c.body,mine=c.author_id==u.pk,created=c.created) for c in comments.select_related("author__citizenprofile").order_by("created")]
         return data
     job=getattr(p,"aiprocessingjob",None)
     data.update(version=p.version,assignee=p.assignee_id,processing=job.state if job else None,suggestion=p.suggestion_id,
-        duplicate=p.duplicatematch_set.filter(other__in=visible(u)).exists() if u.role!="citizen" else False)
+        duplicate=(p.duplicatematch_set.filter(other__in=visible(u)).exists() if detail
+                   else p.has_duplicate) if u.role!="citizen" else False)
+    if tasks:
+        data["assigned_to_me"]=any(t.officer_id==u.pk and t.status not in DepartmentTask.REVIEW_STATES for t in tasks)
+        if detail:
+            owned=set(u.officer.departments.values_list("pk",flat=True)) if u.role=="officer" else set()
+            data["tasks"]=[dict(id=t.pk,department=t.department.name,status=t.status,
+                **(dict(score=t.score,mine=t.department_id in owned,assigned=t.officer_id==u.pk)
+                    if u.role!="citizen" else {})) for t in tasks]
     if detail:
-        data.update(media=[item(m,True) for m in p.petitionmedia_set.all()],share_images=p.share_images,share_location=p.share_location,
-            feedback=p.feedback,history=list(p.petitionstatushistory_set.order_by("pk").values("previous","status","remarks","created")))
+        data.update(media=[item(m,True) for m in p.petitionmedia_set.all()],share_images=p.share_images,share_location=p.share_location,share_pin=p.share_pin,
+            feedback=p.feedback,rating=p.rating,history=list(p.petitionstatushistory_set.order_by("pk").values("previous","status","remarks","created")))
         if u.role!="citizen":
-            data.update(steps=job.steps if job else {},next=NEXT.get(p.status,[]) if p.status not in ("SUBMITTED","PROCESSING") else [],
+            steps=dict(job.steps) if job else {}
+            if "routing" in steps:
+                steps["routing"]=dict(ok=True,value=", ".join(data["departments"]) or "Administrator review")
+            data.update(steps=steps,next=NEXT.get(p.status,[]) if p.status not in ("SUBMITTED","PROCESSING") else [],
                 matches=[dict(id=d.pk,ref=d.other.ref,other=d.other_id,score=d.score,confirmed=d.confirmed,status=d.other.status)
                     for d in p.duplicatematch_set.filter(other__in=visible(u)).select_related("other")],
-                officers=list(User.objects.filter(officer__departments=p.department,is_active=True,officer__isnull=False).values("id","username")) if p.department else [])
+                officers=[] if tasks else list(User.objects.filter(officer__departments=p.department,is_active=True,officer__isnull=False).values("id","username")) if p.department else [])
     return data
 
 def filtered(q,r):
@@ -70,7 +93,11 @@ def filtered(q,r):
         q=q.filter(Q(title__icontains=term)|Q(description__icontains=term)|Q(ref__icontains=term))
     for name in ["department","urgency","status"]:
         if params.get(name):
-            q=q.filter(**{name+"__name" if name=="department" else name:params[name]})
+            if name=="department":
+                shared=DepartmentTask.objects.filter(department__name=params[name]).exclude(status__in=DepartmentTask.REVIEW_STATES)
+                q=q.filter(Q(department__name=params[name])|Q(pk__in=shared.values("petition_id")))
+            else:
+                q=q.filter(**{name:params[name]})
     if params.get("location"):
         q=q.filter(share_location=True,location__icontains=params["location"])
     if params.get("sort")=="popular":
@@ -86,7 +113,12 @@ class PetitionViewSet(viewsets.ViewSet):
 
 class Cases(PetitionViewSet):
     def list(self,r):
-        return Response([render(p,r.user) for p in filtered(visible(r.user),r).select_related("department","aiprocessingjob")])
+        allowed=visible(r.user)
+        rows=filtered(allowed,r).prefetch_related("departmenttask_set__department").select_related("department","aiprocessingjob")
+        if r.user.role!="citizen":
+            rows=rows.annotate(has_duplicate=Exists(DuplicateMatch.objects.filter(
+                petition_id=OuterRef("pk"),other__in=allowed)))
+        return Response([render(p,r.user) for p in rows])
 
     def retrieve(self,r,pk=None):
         return Response(render(get_object_or_404(visible(r.user),pk=pk),r.user,detail=True))
@@ -170,6 +202,8 @@ class Cases(PetitionViewSet):
         if p.status=="AWAITING_INFORMATION":
             record(p,r.user,"IN_PROGRESS",message,"Citizen response")
         elif p.status in ("RESOLVED","CLOSED") and not p.feedback:
+            if r.data.get("rating") is not None:
+                p.rating=serializers.IntegerField(min_value=1,max_value=5).run_validation(r.data["rating"])
             p.feedback=message
             p.version+=1
             p.save()
@@ -184,6 +218,8 @@ class Cases(PetitionViewSet):
         if p.status in ("SUBMITTED","PROCESSING"):
             raise Conflict()
         op=r.data.get("op")
+        if op=="transfer" and not r.user.is_superuser:
+            raise PermissionDenied("Only administrators can change the department.")
         remarks=body(r,required=op in ("priority","transfer","remark","reject_route"))
         status=p.status
         if op=="retry":
@@ -204,6 +240,13 @@ class Cases(PetitionViewSet):
             return Response({"saved":True})
         if status in ("REJECTED","CLOSED"):
             raise Conflict()
+        shared=p.departmenttask_set.exists()
+        if op=="task":
+            if not shared or status=="RESOLVED":
+                raise Conflict()
+            return task_action(p,r,remarks)
+        if shared and (op in ("transfer","reject_route","assign") or (op=="status" and status!="RESOLVED")):
+            raise ValidationError("Update each department separately.")
         if op in ("transfer","reject_route","assign"):
             if status=="RESOLVED":
                 raise Conflict()
@@ -214,7 +257,15 @@ class Cases(PetitionViewSet):
                 if status=="UNDER_REVIEW":
                     status="ASSIGNED"
             else:
-                p.department=None if op=="reject_route" else get_object_or_404(Department,pk=r.data.get("department"),active=True)
+                if op=="reject_route":
+                    if not p.department_id:
+                        raise Conflict()
+                    p.department=None
+                else:
+                    target=get_object_or_404(Department,pk=r.data.get("department"),active=True)
+                    if target.pk==p.department_id:
+                        raise ValidationError("Choose a different department.")
+                    p.department=target
                 p.assignee=None
                 status="UNDER_REVIEW"
             PetitionAssignment.objects.create(petition=p,department=p.department,officer=p.assignee,by=r.user)
@@ -231,6 +282,78 @@ class Cases(PetitionViewSet):
         record(p,r.user,status,remarks,action=op.replace("_"," ").title())
         return Response({"saved":True})
 
+def task_action(p,r,remarks):
+    # The parent row is locked and version checked by review().
+    task=get_object_or_404(p.departmenttask_set,pk=r.data.get("task"))
+    action=r.data.get("action")
+    name=task.department.name
+    if action=="dismiss":
+        if not r.user.is_superuser:
+            raise PermissionDenied()
+        if task.status not in DepartmentTask.REVIEW_STATES or not remarks or not p.departmenttask_set.exclude(pk=task.pk).exists():
+            raise ValidationError("Only a review item can be dismissed. Include a reason and retain at least one task.")
+        task.status="DISMISSED"
+    elif action=="redirect":
+        if not r.user.is_superuser:
+            raise PermissionDenied()
+        if task.status not in DepartmentTask.REVIEW_STATES or not remarks:
+            raise ValidationError("A returned task and a reason are required.")
+        dep=get_object_or_404(Department,pk=r.data.get("department"),active=True)
+        if p.departmenttask_set.exclude(pk=task.pk).filter(department=dep).exists():
+            raise ValidationError("That department already has a task.")
+        task.department=dep
+        task.status="UNDER_REVIEW"
+        task.score=None
+        name=f"{name} to {dep.name}"
+    else:
+        if r.user.role!="officer" or not r.user.officer.departments.filter(pk=task.department_id,active=True).exists():
+            raise PermissionDenied()
+        if action=="accept" and task.status=="UNDER_REVIEW":
+            task.officer=r.user
+            task.status="ASSIGNED"
+        elif action=="return" and task.status in ("UNDER_REVIEW","ASSIGNED","IN_PROGRESS"):
+            if task.officer_id and task.officer_id!=r.user.pk:
+                raise PermissionDenied()
+            if not remarks:
+                raise ValidationError("Explain why this task needs review.")
+            task.status="RETURNED"
+            task.officer=None
+        elif task.officer_id==r.user.pk and action=="start" and task.status=="ASSIGNED":
+            task.status="IN_PROGRESS"
+        elif task.officer_id==r.user.pk and action=="resolve" and task.status=="IN_PROGRESS":
+            if not remarks:
+                raise ValidationError("Describe the completed work.")
+            task.status="RESOLVED"
+        else:
+            raise Conflict()
+    task_id=task.pk
+    if action=="dismiss":
+        task.delete()
+    else:
+        task.save()
+    tasks=list(p.departmenttask_set.order_by("pk"))
+    active=[t for t in tasks if t.status not in DepartmentTask.REVIEW_STATES]
+    p.department_id=active[0].department_id if active else None
+    p.assignee_id=next((t.officer_id for t in active if t.officer_id and t.status!="RESOLVED"),None)
+    status=p.status
+    if all(t.status=="RESOLVED" for t in tasks):
+        status="RESOLVED"
+        p.assignee_id=task.officer_id or tasks[0].officer_id
+    elif action=="accept" and status=="UNDER_REVIEW":
+        status="ASSIGNED"
+    elif action=="start" and status=="ASSIGNED":
+        status="IN_PROGRESS"
+    if action in ("accept","return","redirect"):
+        PetitionAssignment.objects.create(petition=p,department=task.department,officer=task.officer,by=r.user)
+    note=f"{name} - {task.status.replace('_',' ').title()}"
+    record(p,r.user,status,note+(" - "+remarks if remarks else ""),action="Department task")
+    AuditLog.objects.create(petition=p,actor=r.user,action=f"Task {task_id} department {task.department_id} {action}")
+    if action=="return":
+        for admin in User.objects.filter(is_active=True,is_superuser=True):
+            Notification.objects.create(petition=p,recipient=admin,event=f"returned-{task.pk}-{p.version}",
+                                        message="Department task requires review")
+    return Response({"saved":True})
+
 def locked(r,pk):
     p=get_object_or_404(visible(r.user).select_for_update(),pk=pk)
     if p.version!=r.data.get("version"):
@@ -243,7 +366,17 @@ def body(r,required=True):
 class Feed(PetitionViewSet):
     permission_classes=[Citizen]
     def list(self,r):
-        return Response([render(p,r.user,True) for p in filtered(public(),r).select_related("department","owner__citizenprofile")])
+        # Keep comments separate so multiple comments cannot inflate support totals.
+        comments=CommunityComment.objects.filter(petition_id=OuterRef("pk"),hidden=False)
+        counts=comments.order_by().values("petition_id").annotate(total=Count("pk")).values("total")
+        media_rows=PetitionMedia.objects.filter(petition__share_images=True,kind__in=["image","video"]).only(
+            "id","petition_id","kind","mime","state")
+        rows=filtered(public(),r).select_related("department","owner__citizenprofile").annotate(
+            support_count=Count("communityinteraction"),
+            has_supported=Exists(CommunityInteraction.objects.filter(petition_id=OuterRef("pk"),user=r.user)),
+            visible_comments=Coalesce(counts,0),
+        ).prefetch_related("departmenttask_set__department",Prefetch("petitionmedia_set",queryset=media_rows,to_attr="shared_media"))
+        return Response([render(p,r.user,True) for p in rows])
     def retrieve(self,r,pk=None):
         return Response(render(get_object_or_404(public(),pk=pk),r.user,True,True))
     @action(detail=True,methods=["post"])

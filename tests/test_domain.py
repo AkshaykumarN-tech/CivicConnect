@@ -4,6 +4,38 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"backend"))
 from civic.domain import *
 
 class Domain(unittest.TestCase):
+    def test_map_coordinates(self):
+        point={"lat":13.082714,"lng":80.270719}
+        self.assertEqual(map_pin(point),{"lat":13.08271,"lng":80.27072})
+        self.assertEqual(map_pin(point,public=True),{"lat":13.08,"lng":80.27})
+        self.assertIsNone(map_pin(None))
+        for invalid in [{},[],{"lat":0},dict(point,lat=True),dict(point,lng=181),
+                        dict(point,lat=90),dict(point,lng=math.nan),dict(point,extra=1)]:
+            with self.assertRaises(ValueError):
+                map_pin(invalid)
+
+    def test_saved_route(self):
+        steps=dict(language=dict(ok=True,value=dict(source="eng_Latn")),
+                   classification=dict(ok=True,value=[dict(name="Water Supply",score=.91)]))
+        self.assertEqual(saved_route(steps,.75),"Water Supply")
+        self.assertIsNone(saved_route(steps,.95))
+        steps["language"]["value"]["source"]="mixed"
+        self.assertIsNone(saved_route(steps,.75))
+        self.assertIsNone(saved_route({},.75))
+        self.assertIsNone(saved_route(None,.75))
+
+    def test_automatic_routing(self):
+        steps=dict(language=dict(ok=True,value=dict(source="eng_Latn")),
+                   classification=dict(ok=True,value=[dict(name="Water Supply",score=.91)]))
+        active={"Water Supply":1,"Electricity":2}
+        self.assertEqual(routing_decision(steps,.75,active,"MEDIUM",None),1)
+        self.assertEqual(routing_decision(steps,.75,active,"CRITICAL",1),1)
+        self.assertIsNone(routing_decision(steps,.75,active,"CRITICAL",2))
+        self.assertIsNone(routing_decision(steps,.75,{},"LOW",None))
+        self.assertIsNone(routing_decision(steps,.95,active,"LOW",1))
+        steps["classification"]["value"]=[dict(name="Water Supply",score=.52),dict(name="Electricity",score=.48)]
+        self.assertIsNone(routing_decision(steps,.5,active,"LOW",1))
+
     def test_urgency(self):
         for text,result in [("urgent immediately!!","UNKNOWN"),("minor litter","LOW"),("No exposed live wires","UNKNOWN"),
                             ("repeated water outage","MEDIUM"),("outage for 5 days","HIGH"),("exposed live wires","CRITICAL"),

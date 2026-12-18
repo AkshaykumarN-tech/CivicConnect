@@ -11,7 +11,7 @@ from .workflow import run_one
 class Workflow(APITestCase):
     def setUp(self):
         cache.clear()
-        self.env=patch.dict(os.environ,{"CLOUDINARY_URL":"","E5_PATH":"test","ALLOW_EXTERNAL_AI":"0","ALLOW_PRIVATE_AI":"1"})
+        self.env=patch.dict(os.environ,{"CIVIC_GEMINI_DIR":"","CLOUDINARY_URL":"","E5_PATH":"test","ALLOW_EXTERNAL_AI":"0","ALLOW_PRIVATE_AI":"1"})
         self.env.start()
         self.addCleanup(self.env.stop)
         self.a,self.b,self.staff,self.outside,self.admin=[User.objects.create_user(username=i,email=i+"@example.test") for i in "abcde"]
@@ -48,6 +48,33 @@ class Workflow(APITestCase):
     def review(self,expected=200,**values):
         return self.post(self.url+"review/",{"version":Petition.objects.get().version,**values},expected)
 
+    def test_notification_scope_and_snapshot(self):
+        first=Notification.objects.create(recipient=self.a,event="access",message="Account updated")
+        second=Notification.objects.create(recipient=self.a,event="later",message="New update")
+        other=Notification.objects.create(recipient=self.b,event="access",message="Other account")
+        self.assertEqual(self.post("/api/inbox/",dict(id=other.pk))["updated"],0)
+        self.post("/api/inbox/",dict(all=True),400)
+        self.assertEqual(self.post("/api/inbox/",dict(all=True,through=first.pk))["updated"],1)
+        rows=self.client.get("/api/inbox/?workspace=1").data
+        self.assertEqual(rows["user"]["unread"],1)
+        self.assertEqual([n["id"] for n in rows["messages"] if not n["read"]],[second.pk])
+        other.refresh_from_db()
+        self.assertFalse(other.read)
+
+    def test_assignment_notification_scope(self):
+        self.submit()
+        self.process()
+        self.use(self.staff)
+        self.review(op="assign",officer=str(self.staff.pk))
+        self.assertEqual(self.client.get("/api/inbox/").data[0]["message"],"Assigned to you")
+        self.use(self.a)
+        self.assertNotContains(self.client.get("/api/inbox/"),"Assigned to you")
+        self.use(self.admin)
+        self.review(op="transfer",department=Department.objects.get(name="Public Health").pk,body="Review")
+        self.use(self.staff)
+        self.assertEqual(self.client.get("/api/inbox/").data,[])
+        self.assertEqual(self.client.get("/api/session/").data["unread"],0)
+
     def test_private(self):
         self.submit()
         self.process()
@@ -78,6 +105,48 @@ class Workflow(APITestCase):
         self.assertEqual(self.client.get(self.url).data["history"][-1]["remarks"],"Repaired")
         self.assertTrue(Notification.objects.filter(recipient=self.a,message__contains="RESOLVED").exists())
 
+    def test_performance_scope_and_rating(self):
+        self.submit(visibility="PUBLIC")
+        self.process()
+        self.use(self.staff)
+        self.review(op="assign",officer=str(self.staff.pk))
+        self.review(op="status",status="IN_PROGRESS")
+        self.review(op="status",status="RESOLVED",body="Repaired")
+        self.use(self.a)
+        payload=dict(body="Thanks",version=Petition.objects.get().version)
+        self.post(self.url+"respond/",dict(payload,rating=6),400)
+        self.post(self.url+"respond/",dict(payload,rating=5))
+        self.assertNotIn("performance",self.client.get("/api/analytics/").data)
+        self.assertNotIn("rating",self.client.get(self.url.replace("petitions","feed")).data)
+        self.use(self.outside)
+        self.assertEqual(self.client.get("/api/analytics/").data["performance"]["departments"],[])
+        self.use(self.staff)
+        self.assertEqual(self.client.get("/api/analytics/?days=0").status_code,400)
+        report=self.client.get("/api/analytics/?days=14").data["performance"]
+        self.assertEqual(report["overall"]["satisfaction"],5)
+        self.assertEqual(report["overall"]["timed"],1)
+        self.assertEqual(report["days"],14)
+        self.assertNotIn("Thanks",str(report))
+
+    def test_pin_privacy(self):
+        point=dict(lat=13.08271,lng=80.27072)
+        self.submit(visibility="PUBLIC",pin=point,share_location=True)
+        self.assertEqual(self.client.get(self.url).data["pin"],point)
+        self.use(self.b)
+        self.assertIsNone(self.client.get("/api/feed/").data[0]["pin"])
+        self.assertEqual(self.client.get(self.url).status_code,404)
+
+    def test_public_pin_rounding(self):
+        point=dict(lat=13.08271,lng=80.27072)
+        self.submit(visibility="PUBLIC",pin=point,share_pin=True)
+        self.process()
+        self.use(self.staff)
+        self.assertEqual(self.client.get(self.url).data["pin"],point)
+        self.use(self.b)
+        for res in [self.client.get("/api/feed/"),self.client.get(self.url.replace("petitions","feed"))]:
+            self.assertNotContains(res,"13.08271")
+            self.assertContains(res,"13.08")
+
     def test_public(self):
         self.submit(visibility="PUBLIC")
         self.process()
@@ -98,6 +167,24 @@ class Workflow(APITestCase):
         self.assertEqual(Petition.objects.get().urgency,"CRITICAL")
         self.assertEqual(self.client.get(self.url).status_code,404)
 
+    def test_staff_summary_retry(self):
+        from .gemini import ServiceError
+        self.submit(visibility="PUBLIC")
+        result={"summary":"Officer fixture","issue":"Wires","location":"","action":"","evidence":""}
+        with patch("civic.adapters.classify",return_value=[dict(name="Electricity",score=.95)]) as classify, \
+             patch("civic.adapters.embed",return_value=[1.,0.]), \
+             patch("civic.adapters.summarize",side_effect=[ServiceError("Quota reached"),result]):
+            self.assertTrue(run_one())
+            self.use(self.staff)
+            self.assertTrue(self.client.get(self.url).data["steps"]["summary"]["retryable"])
+            self.review(op="retry")
+            self.assertTrue(run_one())
+            classify.assert_called_once()
+        self.assertEqual(self.client.get(self.url).data["steps"]["summary"]["value"],result)
+        self.use(self.a)
+        self.assertNotIn("steps",self.client.get(self.url).data)
+        self.assertNotContains(self.client.get(self.url.replace("petitions","feed")),"Officer fixture")
+
     def test_manual_and_retry(self):
         self.submit()
         self.post(self.url+"submit/",{"version":0})
@@ -109,8 +196,119 @@ class Workflow(APITestCase):
         self.review(op="retry")
         self.process()
         self.assertEqual(UrgencyAssessment.objects.count(),1)
-        self.assertEqual(PetitionStatusHistory.objects.filter(status="UNDER_REVIEW").count(),1)
-        self.review(op="transfer",department=self.dep.pk,body="Verified")
+        self.assertEqual(Petition.objects.get().department,self.dep)
+        self.assertEqual(PetitionStatusHistory.objects.filter(status="UNDER_REVIEW").count(),2)
+        self.review(400,op="transfer",department=self.dep.pk,body="Same department")
+
+    def test_routing_exceptions_and_authority(self):
+        self.submit(suggestion=Department.objects.get(name="Water Supply").pk)
+        self.process()
+        p=Petition.objects.get()
+        self.assertEqual(p.urgency,"CRITICAL")
+        self.assertIsNone(p.department)
+        self.use(self.admin)
+        self.review(op="transfer",department=self.dep.pk,body="Electrical risk confirmed")
+        self.use(self.staff)
+        self.review(403,op="transfer",department=Department.objects.get(name="Public Health").pk,body="Correction")
+        self.review(op="reject_route",body="Please verify the affected area")
+        self.assertIsNone(Petition.objects.get().department)
+        self.use(self.admin)
+        self.review(op="retry")
+        self.process()
+        self.assertIsNone(Petition.objects.get().department)
+
+    def test_parallel_departments(self):
+        sanitation=Department.objects.get(name="Sanitation and Waste Management")
+        roads=Department.objects.get(name="Roads and Infrastructure")
+        self.staff.officer.departments.set([sanitation])
+        self.outside.officer.departments.set([roads])
+        self.submit(title="Street issue",description="Drainage leakage and due to that road got damaged")
+        def classify(text,issue=False):
+            if not issue:
+                return [dict(name="Electricity",score=.99)]
+            return [dict(name=sanitation.name if "Drainage" in text else roads.name,score=.93)]
+        with patch("civic.adapters.classify",side_effect=classify),patch("civic.adapters.embed",return_value=[1.,0.]), \
+             patch("civic.adapters.summarize",return_value={}):
+            self.assertTrue(run_one())
+        first=DepartmentTask.objects.get(department=sanitation)
+        second=DepartmentTask.objects.get(department=roads)
+        self.assertEqual(DepartmentTask.objects.count(),2)
+        self.use(self.b)
+        self.assertEqual(self.client.get(self.url).status_code,404)
+        self.use(self.staff)
+        self.review(403,op="task",task=second.pk,action="accept")
+        self.review(400,op="status",status="REJECTED",body="Cannot bypass")
+        for officer,task in [(self.staff,first),(self.outside,second)]:
+            self.use(officer)
+            self.assertEqual(len(self.client.get("/api/petitions/").data),1)
+            self.assertTrue(Notification.objects.filter(recipient=officer).exists())
+            self.review(op="task",task=task.pk,action="accept")
+            self.review(op="task",task=task.pk,action="start")
+            self.assertEqual(Petition.objects.get().status,"IN_PROGRESS")
+            self.review(op="task",task=task.pk,action="resolve",body="Repair completed")
+            if officer==self.staff:
+                self.assertEqual(Petition.objects.get().status,"IN_PROGRESS")
+        self.assertEqual(Petition.objects.get().status,"RESOLVED")
+        self.use(self.a)
+        rows=self.client.get(self.url).data["tasks"]
+        self.assertEqual(len(rows),2)
+        self.assertNotIn("score",rows[0])
+
+    def test_partial_route_holds_uncertain_issue(self):
+        roads=Department.objects.get(name="Roads and Infrastructure")
+        sanitation=Department.objects.get(name="Sanitation and Waste Management")
+        self.staff.officer.departments.set([roads])
+        self.outside.officer.departments.set([sanitation])
+        self.submit(title="Street issue",description="Drainage leakage and due to that road got damaged")
+        def classify(text,issue=False):
+            if "Drainage" in text:
+                return [dict(name="Water Supply",score=.631)]
+            return [dict(name=roads.name,score=.82)]
+        with patch("civic.adapters.classify",side_effect=classify),patch("civic.adapters.embed",return_value=[1.,0.]):
+            self.assertTrue(run_one())
+        held=DepartmentTask.objects.get(department=sanitation)
+        self.assertEqual(held.status,"PENDING_REVIEW")
+        self.use(self.outside)
+        self.assertEqual(self.client.get(self.url).status_code,404)
+        self.assertFalse(Notification.objects.filter(recipient=self.outside).exists())
+        self.use(self.staff)
+        self.review(403,op="task",action="dismiss",task=held.pk,body="No")
+        task=DepartmentTask.objects.get(department=roads)
+        for action in ("accept","start","resolve"):
+            self.review(op="task",task=task.pk,action=action,body="Road repair")
+        self.assertEqual(Petition.objects.get().status,"IN_PROGRESS")
+        self.use(self.admin)
+        self.assertEqual(self.client.get("/api/manage/").data["returned_tasks"][0]["id"],held.pk)
+        self.review(op="task",action="redirect",task=held.pk,department=sanitation.pk,body="Verified the drainage report")
+        self.use(self.outside)
+        self.assertEqual(self.client.get(self.url).status_code,200)
+
+    def test_legacy_routing(self):
+        from .workflow import recover_unstaffed_routes
+        self.submit()
+        self.process()
+        Petition.objects.update(department=None)
+        self.assertEqual(recover_unstaffed_routes(),1)
+        self.assertEqual(recover_unstaffed_routes(),0)
+        self.assertEqual(Petition.objects.get().department,self.dep)
+
+    def test_duplicate_retry_keeps_earlier_reference(self):
+        from .workflow import duplicates
+        self.submit()
+        older=Petition.objects.get()
+        self.data["id"]=str(uuid.uuid4())
+        self.url="/api/petitions/"+self.data["id"]+"/"
+        self.submit()
+        newer=Petition.objects.exclude(pk=older.pk).get()
+        with patch("civic.adapters.embed",return_value=[1.,0.]):
+            duplicates(newer,newer.description,.84)
+            duplicates(older,older.description,.84)
+            match=DuplicateMatch.objects.get()
+            self.assertEqual((match.petition_id,match.other_id),(newer.pk,older.pk))
+            match.confirmed=False
+            match.save()
+            duplicates(newer,newer.description,.84)
+            self.assertFalse(DuplicateMatch.objects.get().confirmed)
 
     def test_duplicate(self):
         self.submit()
@@ -153,6 +351,99 @@ class Workflow(APITestCase):
         self.post(self.url+"submit/",dict(version=1,confirmed=True))
         self.use(self.b)
         self.assertEqual(self.client.get(f"/api/media/{PetitionMedia.objects.get().pk}/").status_code,404)
+
+    def test_authority_and_existing_petition(self):
+        from .workflow import recover_unstaffed_routes
+        water=Department.objects.get(name="Water Supply")
+        self.submit()
+        with patch("civic.adapters.classify",return_value=[dict(name=water.name,score=.99)]), \
+             patch("civic.adapters.embed",return_value=[1.,0.]),patch("civic.adapters.summarize",return_value={}):
+            self.assertTrue(run_one())
+        self.assertEqual(Petition.objects.get().department,water)
+        client=APIClient()
+        self.assertIn(water.pk,[d["id"] for d in client.get("/api/departments/").data])
+        creds=dict(mode="authority",email="office@example.test",password="Strong-phrase-928!",
+                   department=water.pk,full_name="Test Officer",office="Local council",designation="Engineer")
+        response=client.post("/api/session/",creds,format="json")
+        self.assertEqual(response.status_code,200,response.data)
+        self.assertEqual(response.data["role"],"citizen")
+        self.assertEqual(response.data["application"]["status"],"PENDING")
+        self.assertEqual(client.get(self.url).status_code,404)
+        payload=dict(op="approve",id=AuthorityRequest.objects.get().pk)
+        self.assertEqual(client.post("/api/manage/",payload,format="json").status_code,403)
+        self.assertEqual(recover_unstaffed_routes(),0)
+        self.use(self.admin)
+        data=self.client.get("/api/manage/").data
+        self.assertEqual(data["applications"][0]["user__email"],creds["email"])
+        self.assertEqual(data["unrouted"],[])
+        self.assertEqual(data["staffing"],[{"name":water.name,"waiting":1}])
+        self.assertContains(self.client.get("/api/inbox/"),"New authority application")
+        self.post("/api/manage/",payload)
+        self.assertContains(client.get("/api/inbox/"),"Water Supply officer access approved")
+        self.assertTrue(self.client.get("/api/inbox/").data[0]["read"])
+        self.post("/api/manage/",payload,404)
+        self.assertEqual(client.get("/api/session/").data["role"],"officer")
+        self.assertEqual(client.get(self.url).status_code,200)
+        self.assertEqual(self.client.get("/api/manage/").data["staffing"],[])
+        self.assertEqual(recover_unstaffed_routes(),0)
+        self.assertEqual(Petition.objects.get().department,water)
+        self.use(self.staff)
+        self.assertEqual(self.client.get(self.url).status_code,404)
+        self.use(self.admin)
+        self.review(op="reject_route",body="Requires manual review")
+        self.assertEqual(recover_unstaffed_routes(),0)
+        self.assertEqual(client.get(self.url).status_code,404)
+
+    def test_authority_decline_and_inactive_department(self):
+        client=APIClient()
+        creds=dict(mode="authority",email="candidate@example.test",password="Strong-phrase-928!",
+                   department=self.dep.pk,full_name="Test Applicant",office="Council",designation="Engineer")
+        self.dep.active=False
+        self.dep.save()
+        self.assertEqual(client.post("/api/session/",creds,format="json").status_code,400)
+        self.assertFalse(User.objects.filter(email=creds["email"]).exists())
+        self.dep.active=True
+        self.dep.save()
+        self.assertEqual(client.post("/api/session/",creds,format="json").status_code,200)
+        application=AuthorityRequest.objects.get()
+        self.use(self.admin)
+        self.post("/api/manage/",dict(op="decline",id=application.pk))
+        self.assertEqual(client.get("/api/session/").data["application"]["status"],"DECLINED")
+        self.assertFalse(OfficerProfile.objects.filter(user=application.user).exists())
+        self.assertContains(client.get("/api/inbox/"),"officer access declined")
+
+    def test_feed_query_budget(self):
+        from django.utils import timezone
+        from django.db import connection
+        from django.test.utils import CaptureQueriesContext
+        for index in range(8):
+            p=Petition.objects.create(owner=self.a,title=str(index),description="Street light",
+                status="SUBMITTED",submitted=timezone.now(),visibility="PUBLIC",share_images=index==0)
+            for user in (self.a,self.b):
+                CommunityInteraction.objects.create(user=user,petition=p)
+                CommunityComment.objects.create(author=user,petition=p,body="Test",hidden=user==self.b)
+            PetitionMedia.objects.create(petition=p,kind="image",mime="image/png",key="fixture",digest="fixture")
+        with CaptureQueriesContext(connection) as queries:
+            response=self.client.get("/api/feed/?sort=popular")
+        self.assertEqual(response.status_code,200)
+        self.assertLessEqual(len(queries),6)
+        self.assertEqual(len(response.data),8)
+        for row in response.data:
+            self.assertEqual((row["supports"],row["comment_count"],row["supported"]),(2,1,True))
+            self.assertEqual(len(row["media"]),int(row["title"]=="0"))
+
+    def test_session_limits_and_cache(self):
+        client=APIClient()
+        url="/api/session/"
+        for path in (url,"/api/petitions/"):
+            self.assertIn("no-store",client.get(path)["Cache-Control"])
+        self.assertEqual(client.post(url,[],format="json").status_code,400)
+        client.force_login(self.a)
+        for index in range(10):
+            self.assertEqual(client.post(url,{"mode":"invalid"},format="json").status_code,400)
+        self.assertEqual(client.post(url,{"mode":"invalid"},format="json").status_code,429)
+        self.assertEqual(client.post(url,{"mode":"logout"},format="json").status_code,200)
+        self.assertEqual(client.get("/api/petitions/").status_code,403)
 
     def test_session(self):
         client=APIClient(enforce_csrf_checks=True)
@@ -215,6 +506,33 @@ class Workflow(APITestCase):
              patch("civic.adapters.embed",side_effect=TimeoutError):
             run_one()
             provider.assert_not_called()
+        summary=AIProcessingJob.objects.get().steps["summary"]
+        self.assertIn("Private petition",summary["error"])
+        self.assertFalse(summary["retryable"])
+
+    def test_corrected_transcript_only_enters_triage(self):
+        self.draft(description="")
+        p=Petition.objects.get()
+        raw="There is a broken wager pipe."
+        corrected="There is a broken water pipe."
+        PetitionMedia.objects.create(petition=p,kind="audio",mime="audio/wav",
+                                     key="fixture.wav",digest="a"*64,extracted=raw)
+        draft=self.post("/api/petitions/",{**self.data,"title":"Street tap",
+                        "description":corrected,"version":p.version})
+        self.assertEqual(draft["media"][0]["extracted"],raw)
+        self.post(self.url+"submit/",dict(version=draft["version"],confirmed=False),400)
+        self.post(self.url+"submit/",dict(version=draft["version"],confirmed=True))
+        with patch("civic.adapters.classify",return_value=[dict(name="Water Supply",score=.95)]) as classifier, \
+             patch("civic.adapters.embed",return_value=[1.,0.]) as encoder, \
+             patch("civic.adapters.summarize",return_value={"summary":corrected}) as summary:
+            self.assertTrue(run_one())
+            for adapter in (classifier,encoder,summary):
+                adapter.assert_called_once_with("Street tap\n"+corrected)
+        p.refresh_from_db()
+        self.assertEqual(p.description,corrected)
+        self.assertEqual(p.petitionmedia_set.get().extracted,raw)
+        self.use(self.b)
+        self.assertEqual(self.client.get(self.url).status_code,404)
 
     def test_storage_failure(self):
         from PIL import Image

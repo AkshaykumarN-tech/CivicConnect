@@ -1,0 +1,25 @@
+﻿department	urgency	english	tam_Taml	hin_Deva	tel_Telu
+Water Supply	LOW	The public tap needs a routine washer replacement.	பொதுக் குழாயின் வாஷரை வழக்கம்போல் மாற்ற வேண்டும்.	सार्वजनिक नल का वॉशर नियमित रखरखाव के तहत बदलना है।	సాధారణ నిర్వహణలో భాగంగా పబ్లిక్ కుళాయి వాషర్ మార్చాలి.
+Water Supply	MEDIUM	The supply pipe near the garden is leaking.	தோட்டம் அருகிலுள்ள குடிநீர்க் குழாயில் தண்ணீர் கசிகிறது.	बगीचे के पास पानी की पाइप से रिसाव हो रहा है।	తోట దగ్గర నీటి పైపు నుంచి నీరు కారుతోంది.
+Water Supply	HIGH	There has been no drinking water for five days.	ஐந்து நாட்களாகக் குடிநீர் வரவில்லை.	पाँच दिनों से पीने का पानी नहीं आ रहा है।	ఐదు రోజులుగా తాగునీరు రావడం లేదు.
+Water Supply	CRITICAL	The water tank is about to collapse onto houses.	தண்ணீர் தொட்டி வீடுகள் மீது இடிந்து விழும் நிலையில் உள்ளது.	पानी की टंकी घरों पर गिरने वाली है।	నీటి ట్యాంకు ఇళ్ల మీద కూలిపోబోతోంది.
+Roads and Infrastructure	LOW	The parking lines need repainting.	வாகன நிறுத்தக் கோடுகளுக்கு மீண்டும் வண்ணம் பூச வேண்டும்.	पार्किंग की रेखाओं को फिर से रंगना है।	పార్కింగ్ గీతలకు మళ్లీ రంగు వేయాలి.
+Roads and Infrastructure	MEDIUM	There is a pothole near the library entrance.	நூலக நுழைவாயில் அருகே சாலையில் குழி உள்ளது.	पुस्तकालय के प्रवेश द्वार के पास सड़क में गड्ढा है।	గ్రంథాలయం ప్రవేశద్వారం దగ్గర రోడ్డుపై గుంత ఉంది.
+Roads and Infrastructure	HIGH	A deep pothole blocks the main lane.	ஆழமான பள்ளம் பிரதான சாலையை மறிக்கிறது.	एक गहरा गड्ढा मुख्य रास्ता रोक रहा है।	లోతైన గుంత ప్రధాన మార్గాన్ని అడ్డుకుంటోంది.
+Roads and Infrastructure	CRITICAL	The pedestrian bridge is collapsing while people are crossing.	மக்கள் கடக்கும்போது நடைபாலம் இடிந்து விழுகிறது.	लोगों के पार करते समय पैदल पुल ढह रहा है।	ప్రజలు దాటుతుండగా పాదచారుల వంతెన కూలుతోంది.
+Electricity	LOW	The lamp post needs a cosmetic touch-up.	மின்விளக்குக் கம்பத்திற்கு சிறிய வண்ணப்பூச்சு வேலை தேவை.	बिजली के खंभे पर थोड़ा रंग लगाना है।	వీధి దీపం స్తంభానికి కొద్దిగా రంగు వేయాలి.
+Electricity	MEDIUM	Power cuts happen every day near the market.	சந்தை அருகே தினமும் மின்தடை ஏற்படுகிறது.	बाज़ार के पास रोज़ बिजली कटती है।	మార్కెట్ దగ్గర ప్రతిరోజూ విద్యుత్ కోతలు ఉంటున్నాయి.
+Electricity	HIGH	Sparks are coming from the transformer.	மின்மாற்றியில் இருந்து தீப்பொறிகள் வருகின்றன.	ट्रांसफॉर्मर से चिंगारियाँ निकल रही हैं।	ట్రాన్స్‌ఫార్మర్ నుంచి నిప్పురవ్వలు వస్తున్నాయి.
+Electricity	CRITICAL	A live wire is lying in standing water.	மின்சாரம் பாயும் கம்பி தேங்கிய நீரில் கிடக்கிறது.	करंट वाला तार जमा पानी में पड़ा है।	విద్యుత్ ప్రవహిస్తున్న తీగ నిలిచిన నీటిలో పడి ఉంది.
+Sanitation and Waste Management	LOW	There is a small amount of litter near the gate.	வாசல் அருகே சிறிதளவு குப்பை உள்ளது.	गेट के पास थोड़ा कूड़ा पड़ा है।	గేటు దగ్గర కొద్దిగా చెత్త ఉంది.
+Sanitation and Waste Management	MEDIUM	Garbage collection has been missed repeatedly.	பலமுறை குப்பை சேகரிக்கப்படவில்லை.	कई बार कूड़ा नहीं उठाया गया है।	చాలాసార్లు చెత్త సేకరించలేదు.
+Sanitation and Waste Management	HIGH	Sewage is overflowing into the playground.	கழிவுநீர் விளையாட்டு மைதானத்திற்குள் பெருக்கெடுத்து ஓடுகிறது.	सीवर का पानी खेल के मैदान में बह रहा है।	మురుగునీరు పొంగి ఆటస్థలంలోకి వస్తోంది.
+Sanitation and Waste Management	CRITICAL	Toxic gas is escaping from the sewer.	சாக்கடையில் இருந்து நச்சு வாயு வெளியேறுகிறது.	सीवर से ज़हरीली गैस निकल रही है।	మురుగు కాలువ నుంచి విష వాయువు వెలువడుతోంది.
+Public Health	LOW	The clinic sign needs routine maintenance.	மருத்துவமனைப் பலகைக்கு வழக்கமான பராமரிப்பு தேவை.	क्लिनिक के बोर्ड का नियमित रखरखाव चाहिए।	క్లినిక్ బోర్డుకు సాధారణ నిర్వహణ అవసరం.
+Public Health	MEDIUM	The waiting room seats in the clinic are broken.	மருத்துவமனை காத்திருப்பு அறையில் இருக்கைகள் உடைந்துள்ளன.	क्लिनिक के प्रतीक्षालय की कुर्सियाँ टूटी हैं।	క్లినిక్ నిరీక్షణ గదిలో కుర్చీలు విరిగాయి.
+Public Health	HIGH	There is a fever outbreak in the hostel.	விடுதியில் காய்ச்சல் பரவி வருகிறது.	छात्रावास में बुखार फैल रहा है।	వసతి గృహంలో జ్వరం వ్యాపిస్తోంది.
+Public Health	CRITICAL	Patients cannot breathe after the oxygen supply failed.	ஆக்சிஜன் விநியோகம் நின்றதால் நோயாளிகளால் மூச்சுவிட முடியவில்லை.	ऑक्सीजन की आपूर्ति बंद होने से मरीज़ साँस नहीं ले पा रहे हैं।	ఆక్సిజన్ సరఫరా ఆగడంతో రోగులు ఊపిరి పీల్చుకోలేకపోతున్నారు.
+Police and Public Safety	LOW	The police booth sign is faded.	காவல் சாவடியின் பெயர்ப்பலகை மங்கிவிட்டது.	पुलिस चौकी का बोर्ड फीका पड़ गया है।	పోలీసు బూత్ బోర్డు రంగు వెలిసిపోయింది.
+Police and Public Safety	MEDIUM	Vehicles repeatedly block the crossing.	வாகனங்கள் அடிக்கடி பாதசாரிகள் கடக்கும் இடத்தை மறிக்கின்றன.	गाड़ियाँ बार-बार पैदल रास्ता रोकती हैं।	వాహనాలు పదేపదే క్రాసింగ్‌ను అడ్డుకుంటున్నాయి.
+Police and Public Safety	HIGH	A crowd is blocking an ambulance.	கூட்டம் ஆம்புலன்ஸ் செல்லும் வழியை மறிக்கிறது.	भीड़ एम्बुलेंस का रास्ता रोक रही है।	జనం అంబులెన్స్ దారిని అడ్డుకుంటున్నారు.
+Police and Public Safety	CRITICAL	An armed person is attacking passengers at the station.	ஆயுதம் ஏந்திய ஒருவர் நிலையத்தில் பயணிகளைத் தாக்குகிறார்.	स्टेशन पर एक हथियारबंद व्यक्ति यात्रियों पर हमला कर रहा है।	స్టేషన్‌లో ఆయుధంతో ఉన్న వ్యక్తి ప్రయాణికులపై దాడి చేస్తున్నాడు.

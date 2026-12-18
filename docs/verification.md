@@ -3,16 +3,37 @@
 | Check | Local result |
 |---|---|
 | React production build | Passed |
-| React server-rendered smoke suite | Eight routes passed. No live requests |
+| React server-rendered smoke suite | Ten routes passed. No live requests |
 | Python source compilation | Passed |
-| Dependency-free unit suite | Thirteen tests passed with subcases covering language, urgency, transitions, routing, similarity, contact patterns and adapter failures |
+| Local unit suite | Run `python -m unittest discover -s tests` for offline checks including mocked Gemini calls |
 | Docker Compose configuration | Five services parsed successfully. Docker warned about inaccessible local client configuration |
-| Local frontend server | Returned the built HTML |
-| Live browser | Headless Chrome graphics process failed before rendering. Playwright unavailable |
-| Django checks, migrations and API tests | Blocked by unavailable Django and package download restrictions |
-| PostgreSQL stack | User reported the stack working. Docker access denied in this session |
-| Model training, inference, OCR, speech and cloud services | Unverified |
+| Local frontend server | Read-only checks passed for web, anonymous sessions, CSRF cookie, departments and five protected endpoints. |
+| Chromium | Four scenarios passed in the Phase 8 disposable Docker run, including simulated camera and voice. |
+| Django on PostgreSQL | 29 passed including duplicate ordering. Two model-dependent tests skipped. |
+| Analytics | The live frontend bundles include ratings, department performance, resolution time, overdue counts, trends and CSV export. Anonymous analytics requests returned HTTP 403. Signed-in browser interaction remains unverified. |
+| Maps and notifications | Verified that the running frontend bundle includes the pin picker, OpenStreetMap tile URL and bulk read control. Interactive browser checks remain pending. |
+| PostgreSQL stack | Voice deployment reported a healthy database and successful HTTP checks |
+| Media services | Whisper transcribed synthetic speech with one word error. English OCR passed. Four OCR language packs installed. IndicTrans2 produced four sample translations. Gemini passed a synthetic request. Cloudinary remains unverified |
 | Dataset | 360 synthetic petitions and 720 labeled pairs validated and reproduced |
+
+## Phase 6 urgency and language checks
+
+The first Docker evaluation completed 96 normalizations, 87 correct department predictions and 36/36 mixed-input safeguards. At 0.75 the diagnostic selected 37/96 reports, all correct on this sample. The remaining 59 were not automatically selected. The separate drainage example matched Roads at 82.0% but predicted Water Supply at 63.1% for drainage. The partial-routing update sends the unqualified issue to administrator review without granting the proposed department access.
+
+| Language | Department | Selected | Original urgency | Revised urgency on saved text |
+|---|---:|---:|---:|---:|
+| English | 23/24 | 10/24 | 24/24 | 24/24 |
+| Tamil | 21/24 | 8/24 | 11/24 | 23/24 |
+| Hindi | 21/24 | 9/24 | 13/24 | 23/24 |
+| Telugu | 22/24 | 10/24 | 12/24 | 20/24 |
+
+Run `python ml/phase6.py --replay` against the most recent saved model output. The revised rules were informed by these translations. The [replay](../ml/evaluation/phase6_replay.json) measures regression on known cases only. A new model run replaces the saved translations and baseline for the next replay. Evaluate new scenarios independently before claiming improved general accuracy.
+
+Run `python ml/phase6.py` to regenerate the [offline comparison](../ml/evaluation/phase6_offline.json). On the 72 previously inspected test reports, revised rules recognized 57 correct urgency labels (79.2%) and returned UNKNOWN for 15. Critical recall was 16/18 (88.9%). The two missed critical cases still need human review. The original figures below are preserved. This is regression evidence on known wording, not an independent generalization estimate.
+
+The [evaluation supplement](../data/multilingual_cases.tsv) contains 24 synthetic scenarios covering all six departments at four severity levels, each written in English, Tamil, Hindi and Telugu. These are 96 related texts, with 24 scenarios as the unit of comparison. The texts are author-generated and require fluent review. They do not alter the training or test splits. The English controls exercise the rules and must not be combined with the historical test accuracy.
+
+Run `node start-media.mjs --translation --evaluate-languages --deploy` with reviewed local model files. The diagnostic runs without network access and writes `ml/evaluation/phase6_models.json` before deployment. Check normalization, department and urgency counts out of 24 per language. Inspect failures alongside the predictions. The routing diagnostic uses a fixed 0.75 confidence cutoff and 0.15 margin for comparison. Compare routed_correct with routed to assess precision and routed with total for coverage. It does not reproduce staffing or multi-issue decisions. The 36 additional mixed-input checks cover an English sentence followed by a local-language sentence and an ambiguous same-sentence switch. Both require human review. An offline pass alone does not measure translation quality.
 
 ## Held-out urgency baseline
 
