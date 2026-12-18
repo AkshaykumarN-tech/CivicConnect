@@ -634,7 +634,9 @@ export function TriageOverview({ p }) {
       )}
       {p.steps.duplicates?.ok && (
         <p>
-          {p.matches.length
+          {!p.location && !p.pin
+            ? 'Duplicate check skipped because no area or map pin was supplied.'
+            : p.matches.length
             ? 'Earlier matches available for review: ' + p.matches.length
             : 'No earlier matches visible to you.'}
         </p>
@@ -942,8 +944,9 @@ function Review({ p, reload }) {
               ) : k === 'issues' ? (
                 v.value.map((item) => (
                   <p key={item.subject}>
-                    {item.subject} &middot; {item.predictions[0]?.name}{' '}
-                    {(100 * item.predictions[0]?.score).toFixed(1)}%
+                    {item.subject} &middot; {item.predictions.length
+                      ? item.predictions[0].name + ' ' + (100 * item.predictions[0].score).toFixed(1) + '%'
+                      : 'Needs review — no separate fault described'}
                   </p>
                 ))
               ) : k === 'classification' ? (
@@ -980,7 +983,8 @@ function Review({ p, reload }) {
           <div className="step">
             <h3>Duplicate review</h3>
             <p>
-              Strong candidates have a similarity score of 0.937 or higher.
+              Candidates must have matching areas or nearby map pins. Strong
+              candidates have a similarity score of 0.937 or higher.
               Check the issue and location before confirming. Lower scores can
               still represent the same incident.
             </p>

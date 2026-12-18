@@ -99,6 +99,7 @@ class UrgencyAssessment(Result):
     assessment = m.JSONField()
 
 class DuplicateMatch(Record):
+    location_match = m.BooleanField(default=False)
     other = m.ForeignKey(Petition,on_delete=m.CASCADE,related_name="matches")
     score = m.FloatField()
     confirmed = m.BooleanField(null=True)

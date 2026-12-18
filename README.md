@@ -45,7 +45,7 @@ The petition owner and authorised staff see the saved pin. Sharing a public pin 
 
 ### In-app notifications
 
-While signed in, the workspace checks for updates every 15 seconds. Administrators receive new authority applications. Applicants receive the decision and the workspace updates their role automatically. Assigned officers see **Assigned to you**. Petition links follow current access permissions, so transferred private cases disappear from the former department's inbox. Use **Unread** to filter or **Mark all as read** to clear the current batch. This feature uses the database and requires migration 0004. It sends no email or SMS.
+While signed in, the workspace checks for updates every 15 seconds. Only administrators see pending authority requests and application notifications. The workspace updates roles automatically after approval. Assigned officers see **Assigned to you**. Petition links follow current access permissions, so transferred private cases disappear from the former department's inbox. Use **Unread** to filter or **Mark all as read** to clear the current batch. This feature uses the database and requires migration 0004. It sends no email or SMS.
 
 ### Live voice and camera
 
@@ -66,6 +66,8 @@ Qualifying departments share one petition and its evidence, including for privat
 ### Department routing
 
 The worker sends clear predictions directly to active department queues. It uses the configured confidence threshold and requires a lead of at least 15 percentage points over the next prediction. Staffing is independent. The administrator sees departments awaiting staff, and newly approved officers can immediately see existing cases under **Incoming petitions**. Choose **Accept petition** to take responsibility.
+
+Duplicate suggestions require comparable locations. Two map pins must be within 100 metres. Conflicting area names always rule out a match. When either pin is missing, both reports must have the same area after normalization. Locations are taken from the area and map fields only. Migration 0009 applies these rules to older suggestions while retaining review history.
 
 Critical reports alert administrators even when already routed. Critical suggestions conflicting with the classification, uncertain predictions, unsupported language, unavailable departments and returned cases require review. Officers can use **Wrong department?** to return a case with a reason. Only administrators can select another department. Record the reason in the citizen-visible remarks. The worker rechecks eligible older cases every minute and preserves manual decisions.
 

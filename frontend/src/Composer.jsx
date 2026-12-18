@@ -259,6 +259,7 @@ export default function Composer() {
               placeholder="Neighbourhood (optional)"
               {...field('location')}
             />
+            <small>Add an area or map pin to check for similar reports nearby.</small>
           </label>
           <label>
             Department suggestion

@@ -16,7 +16,7 @@ class Command(BaseCommand):
                 if time.monotonic()>=next_check:
                     recovered=recover_unstaffed_routes()
                     if recovered:
-                        self.stdout.write(f"Routed {recovered} previously unassigned petitions.")
+                        self.stdout.write(f"Recovered department routing for {recovered} petitions.")
                     next_check=time.monotonic()+60
                 busy=extract_one()
                 busy=run_one() or busy

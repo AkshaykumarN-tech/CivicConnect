@@ -52,8 +52,10 @@ class Analytics(APIView):
                 first_resolution=Min("petitionstatushistory__created",filter=Q(petitionstatushistory__status="RESOLVED")),
                 has_feedback=Case(When(feedback="",then=Value(False)),default=Value(True)))
             result["performance"]=performance(records.iterator(),timezone.now(),days)
-            result["duplicates"]=DuplicateMatch.objects.filter(petition__in=qs,other__in=qs).count()
+            result["duplicates"]=DuplicateMatch.objects.filter(
+                location_match=True,petition__in=qs,other__in=qs).exclude(confirmed=False).count()
         if r.user.is_superuser:
+            result["pending_applications"]=AuthorityRequest.objects.filter(status="PENDING").count()
             jobs=AIProcessingJob.objects.filter(state__in=["COMPLETE","NEEDS_REVIEW","FAILED"])
             n=jobs.count()
             success=jobs.filter(state="COMPLETE").count()
@@ -104,13 +106,10 @@ class Manage(APIView):
             else:
                 request.status="DECLINED"
             request.save()
-            Notification.objects.create(recipient=user,event=f"decision-{request.pk}",
-                message=f"{request.department.name} officer access {request.status.lower()}.")
             Notification.objects.filter(petition=None,event=f"application-{request.pk}").update(read=True)
             target=f"{target} user {user.pk} department {request.department_id}"
         elif op=="account":
             user=get_object_or_404(User.objects.select_for_update(),pk=target,is_superuser=False)
-            previous=set(Department.objects.filter(officerprofile__user=user).values_list("pk",flat=True))
             user.is_active=serializers.BooleanField().run_validation(d.get("active"))
             user.save()
             ids=serializers.ListField(child=serializers.IntegerField()).run_validation(d.get("departments"))
@@ -125,9 +124,6 @@ class Manage(APIView):
                 OfficerProfile.objects.filter(user=user).delete()
                 AuthorityRequest.objects.filter(user=user,status="APPROVED").update(status="REVOKED")
                 CitizenProfile.objects.get_or_create(user=user)
-            if previous!=set(ids):
-                Notification.objects.create(recipient=user,event="officer-access",
-                    message="Your department access changed. Check your profile." if ids else "Your officer access was removed.")
         elif op=="moderate":
             report=get_object_or_404(Report,pk=target,reviewed=False)
             if d.get("hide") is True:

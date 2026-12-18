@@ -92,6 +92,12 @@ export function Dashboard() {
         </Link>
       </div>
       {rows && !rowError && <Worklist rows={rows} user={user} />}
+      {user.role === 'admin' && stats.pending_applications > 0 && (
+        <Link className="panel notice" to="/manage#applications">
+          <Shield /> Officer access requests ({stats.pending_applications})
+          <ArrowUpRight />
+        </Link>
+      )}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
         {Object.entries(stats)
           .filter(

@@ -37,8 +37,7 @@ class Application(serializers.Serializer):
     department=serializers.PrimaryKeyRelatedField(queryset=Department.objects.filter(active=True))
 
 def profile(u):
-    application=getattr(u,"application",None)
-    return dict(application=dict(status=application.status,department=application.department.name) if application else None,
+    return dict(
         id=u.pk,email=u.email,role=u.role,google_linked=bool(u.google_sub),alias=u.citizenprofile.alias if hasattr(u,"citizenprofile") else u.role.title(),
         departments=list(u.officer.departments.values_list("name",flat=True)) if u.role=="officer" else [],
         unread=inbox_for(u).filter(read=False).count())

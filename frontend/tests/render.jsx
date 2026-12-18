@@ -28,7 +28,7 @@ const notice = renderToStaticMarkup(
         messages: [
           {
             id: 1,
-            message: 'Officer access approved.',
+            message: 'Petition received.',
             created: '2026-01-01',
             read: false,
           },
@@ -46,7 +46,7 @@ const notice = renderToStaticMarkup(
   </MemoryRouter>,
 )
 assert.ok(
-  notice.includes('Unread (1)') && notice.includes('Officer access approved.'),
+  notice.includes('Unread (1)') && notice.includes('Petition received.'),
 )
 import { needsPriorityReview, groupMatches, StaffSummary } from '../src/Board'
 import { Applications, Performance } from '../src/Dashboard'
@@ -199,7 +199,7 @@ assert.ok(
   triage.includes('live wire') && triage.includes('Exposed &lt;wires&gt;'),
 )
 assert.ok(
-  triage.includes('No earlier matches visible') &&
+  triage.includes('Duplicate check skipped because no area or map pin was supplied') &&
     !triage.includes('Gemini summary'),
 )
 const summary = renderToStaticMarkup(

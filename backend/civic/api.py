@@ -64,7 +64,7 @@ def render(p,u,feed=False,detail=False):
         return data
     job=getattr(p,"aiprocessingjob",None)
     data.update(version=p.version,assignee=p.assignee_id,processing=job.state if job else None,suggestion=p.suggestion_id,
-        duplicate=(p.duplicatematch_set.filter(other__in=visible(u)).exists() if detail
+        duplicate=(p.duplicatematch_set.filter(location_match=True,other__in=visible(u)).exclude(confirmed=False).exists() if detail
                    else p.has_duplicate) if u.role!="citizen" else False)
     if tasks:
         data["assigned_to_me"]=any(t.officer_id==u.pk and t.status not in DepartmentTask.REVIEW_STATES for t in tasks)
@@ -82,7 +82,7 @@ def render(p,u,feed=False,detail=False):
                 steps["routing"]=dict(ok=True,value=", ".join(data["departments"]) or "Administrator review")
             data.update(steps=steps,next=NEXT.get(p.status,[]) if p.status not in ("SUBMITTED","PROCESSING") else [],
                 matches=[dict(id=d.pk,ref=d.other.ref,other=d.other_id,score=d.score,confirmed=d.confirmed,status=d.other.status)
-                    for d in p.duplicatematch_set.filter(other__in=visible(u)).select_related("other")],
+                    for d in p.duplicatematch_set.filter(location_match=True,other__in=visible(u)).select_related("other")],
                 officers=[] if tasks else list(User.objects.filter(officer__departments=p.department,is_active=True,officer__isnull=False).values("id","username")) if p.department else [])
     return data
 
@@ -117,7 +117,7 @@ class Cases(PetitionViewSet):
         rows=filtered(allowed,r).prefetch_related("departmenttask_set__department").select_related("department","aiprocessingjob")
         if r.user.role!="citizen":
             rows=rows.annotate(has_duplicate=Exists(DuplicateMatch.objects.filter(
-                petition_id=OuterRef("pk"),other__in=allowed)))
+                petition_id=OuterRef("pk"),location_match=True,other__in=allowed).exclude(confirmed=False)))
         return Response([render(p,r.user) for p in rows])
 
     def retrieve(self,r,pk=None):
@@ -231,7 +231,7 @@ class Cases(PetitionViewSet):
             AuditLog.objects.create(actor=r.user,petition=p,action="Retry requested")
             return Response({"queued":True})
         if op=="duplicate":
-            d=get_object_or_404(p.duplicatematch_set.filter(other__in=visible(r.user)),pk=r.data.get("match"))
+            d=get_object_or_404(p.duplicatematch_set.filter(location_match=True,other__in=visible(r.user)),pk=r.data.get("match"))
             if type(r.data.get("confirmed"))!=bool:
                 raise ValidationError()
             d.confirmed=r.data["confirmed"]

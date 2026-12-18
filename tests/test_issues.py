@@ -31,3 +31,18 @@ class IssueRouting(unittest.TestCase):
     def test_wrong_winner(self):
         scores=issue_scores(self.sample,lambda _: [dict(name="Electricity",score=.99)])
         self.assertEqual(qualified(scores,.75),{})
+
+    def test_road_damage_with_cause(self):
+        for text in ("Road damage due to drainage", "Road damaged because of drainage leakage",
+                     "Due to drainage overflow, the road has been damaged",
+                     "Sewage overflow caused damage to the road"):
+            parts=issue_parts(text)
+            self.assertEqual(parts.get("Roads and Infrastructure"),"road got damaged",text)
+            self.assertIn("Sanitation and Waste Management",parts)
+        scores=issue_scores("Road damage due to drainage",
+                            lambda _: [dict(name="Roads and Infrastructure",score=.82)])
+        self.assertEqual(qualified(scores,.75),{"Roads and Infrastructure":.82})
+        self.assertEqual(qualified(scores,.85),{})
+        for text in ("No road damage due to drainage", "Road damage due to drainage already repaired",
+                     "Drainage overflow near Main Road", "Drainage might cause road damage"):
+            self.assertFalse(issue_parts(text),text)

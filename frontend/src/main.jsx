@@ -390,19 +390,6 @@ export function Workspace() {
         </div>
       </aside>
       <main key={user.role + loc.pathname}>
-        {citizen && user.application && (
-          <section role="status" className="panel">
-            <strong>
-              {user.application.department} officer access &middot;{' '}
-              {user.application.status}
-            </strong>
-            <p>
-              {user.application.status === 'PENDING'
-                ? 'Your application is awaiting administrator verification. This page updates automatically.'
-                : 'Contact your administrator to review this decision.'}
-            </p>
-          </section>
-        )}
         <React.Suspense fallback={<LoadState>Opening workspace...</LoadState>}>
           <Routes>
             <Route path="/dashboard" element={<Dashboard />} />

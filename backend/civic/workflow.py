@@ -7,7 +7,8 @@ from .models import *
 from .domain import NEXT, routing_decision, cosine, assess, language
 from . import adapters, gemini
 from .domain import CONTACT
-from .issues import issue_parts, issue_scores, qualified
+from .issues import issue_parts, issue_scores, qualified, ROAD, DRAIN
+from .location_v1 import same_location
 
 def visible(user):
     qs = Petition.objects.exclude(status="DRAFT")
@@ -26,9 +27,13 @@ def inbox_for(user):
     allowed=visible(user)
     if user.role=="citizen":
         allowed=allowed|public()
-    return Notification.objects.filter(
+    rows=Notification.objects.filter(
         Q(petition=None)|Q(petition__in=allowed),recipient=user
-    ).order_by("-created","-pk")
+    )
+    if not user.is_superuser:
+        rows=rows.exclude(Q(event__startswith="application-") | Q(event__startswith="decision-") |
+                          Q(event="officer-access"))
+    return rows.order_by("-created","-pk")
 
 def notify(p,event,message,staff=False,assigned=False):
     ids = {p.owner_id}
@@ -80,6 +85,8 @@ def settings_row():
         match_threshold=float(os.getenv("MATCH_THRESHOLD",".84"))))[0]
 
 def duplicates(p,text,threshold):
+    if not p.location.strip() and p.pin is None:
+        return "No location supplied. Duplicate suggestions skipped."
     vector=adapters.embed(text)
     model=os.environ["E5_PATH"]
     cosine(vector,vector)
@@ -88,7 +95,10 @@ def duplicates(p,text,threshold):
     # even if its embedding only became available on a later retry.
     scores=[]
     embeddings=PetitionEmbedding.objects.filter(model=model,petition__submitted__isnull=False).exclude(petition=p)
-    for other,submitted,values in embeddings.values_list("petition_id","petition__submitted","vector").iterator():
+    rows=embeddings.values_list("petition_id","petition__submitted","vector","petition__location","petition__pin")
+    for other,submitted,values,area,pin in rows.iterator():
+        if not same_location(p.location,p.pin,area,pin):
+            continue
         score=cosine(vector,values)
         if score<threshold:
             continue
@@ -103,7 +113,7 @@ def duplicates(p,text,threshold):
 @transaction.atomic
 def save_candidate(newer,earlier,score):
     # Preserve adjudicated matches when a late candidate changes the ranking.
-    matches=DuplicateMatch.objects.filter(petition_id=newer)
+    matches=DuplicateMatch.objects.filter(petition_id=newer,location_match=True)
     if matches.filter(other_id=earlier).exists():
         return
     if matches.count()>=10:
@@ -111,7 +121,31 @@ def save_candidate(newer,earlier,score):
         if not weakest or weakest.score>=score:
             return
         weakest.delete()
-    DuplicateMatch.objects.create(petition_id=newer,other_id=earlier,score=score)
+    DuplicateMatch.objects.create(petition_id=newer,other_id=earlier,score=score,location_match=True)
+
+
+def route_issues(p,steps,cfg,departments):
+    scores=qualified(steps["issues"].get("value",[]),cfg.route_threshold)
+    selected={departments[k]:score for k,score in scores.items() if k in departments}
+    if p.urgency=="CRITICAL" and p.suggestion_id and p.suggestion_id not in selected:
+        selected={}
+    if selected:
+        p.department_id=next(iter(selected))
+        # An uncertain issue is visible to administrators without
+        # giving the proposed department access to the report.
+        known=dict(Department.objects.values_list("name","pk"))
+        for item in steps["issues"]["value"]:
+            dep=known.get(item["subject"])
+            if dep and dep not in selected:
+                DepartmentTask.objects.create(petition=p,department_id=dep,status="PENDING_REVIEW")
+                AuditLog.objects.create(petition=p,action=f"Issue held for review department {dep}")
+        if p.departmenttask_set.filter(status="PENDING_REVIEW").exists():
+            for admin in User.objects.filter(is_superuser=True,is_active=True):
+                Notification.objects.get_or_create(petition=p,recipient=admin,event="partial-route",
+                    defaults={"message":"An additional issue needs routing review."})
+        for dep,score in selected.items():
+            DepartmentTask.objects.create(petition=p,department_id=dep,score=score)
+            AuditLog.objects.create(petition=p,action=f"Automatic issue routing department {dep} score {score:.4f}")
 
 
 def process(job):
@@ -161,6 +195,8 @@ def process(job):
     stage("classification",classify,True)
     if norm and norm["source"]!="mixed" and issue_parts(text):
         stage("issues",lambda:issue_scores(text,lambda part:adapters.classify(part,issue=True)),True)
+        if steps["issues"]["ok"]:
+            steps["issues"]["road_checked"]=True
     def severity():
         result=assess(text)
         UrgencyAssessment.objects.update_or_create(petition=p,defaults=dict(assessment=result))
@@ -187,28 +223,7 @@ def process(job):
                 and not p.department_id and not p.assignee_id and not p.petitionassignment_set.exists()):
             departments=dict(Department.objects.filter(active=True).values_list("name","pk"))
             if "issues" in steps:
-                scores=qualified(steps["issues"].get("value",[]),cfg.route_threshold)
-                selected={departments[k]:score for k,score in scores.items() if k in departments}
-                if p.urgency=="CRITICAL" and p.suggestion_id and p.suggestion_id not in selected:
-                    selected={}
-                if selected:
-                    p.department_id=next(iter(selected))
-                if selected:
-                    # An uncertain issue is visible to administrators without
-                    # giving the proposed department access to the report.
-                    known=dict(Department.objects.values_list("name","pk"))
-                    for item in steps["issues"]["value"]:
-                        dep=known.get(item["subject"])
-                        if dep and dep not in selected:
-                            DepartmentTask.objects.create(petition=p,department_id=dep,status="PENDING_REVIEW")
-                            AuditLog.objects.create(petition=p,action=f"Issue held for review department {dep}")
-                    if p.departmenttask_set.filter(status="PENDING_REVIEW").exists():
-                        for admin in User.objects.filter(is_superuser=True,is_active=True):
-                            Notification.objects.get_or_create(petition=p,recipient=admin,event="partial-route",
-                                defaults={"message":"An additional issue needs routing review."})
-                    for dep,score in selected.items():
-                        DepartmentTask.objects.create(petition=p,department_id=dep,score=score)
-                        AuditLog.objects.create(petition=p,action=f"Automatic issue routing department {dep} score {score:.4f}")
+                route_issues(p,steps,cfg,departments)
             else:
                 p.department_id=routing_decision(steps,cfg.route_threshold,departments,p.urgency,p.suggestion_id)
             routed=bool(p.department_id)
@@ -226,13 +241,75 @@ def recover_unstaffed_routes():
     if not cfg.enabled:
         return 0
     departments=dict(Department.objects.filter(active=True).values_list("name","pk"))
-    eligible=Petition.objects.filter(status="UNDER_REVIEW",department=None,assignee=None,
-        petitionassignment__isnull=True,hidden=False)
+    eligible=Petition.objects.filter(status="UNDER_REVIEW",assignee=None,
+        petitionassignment__isnull=True,hidden=False).filter(
+            Q(department=None,departmenttask__isnull=True) |
+            Q(department__name__in=[DRAIN,"Water Supply"],departmenttask__isnull=True) |
+            Q(departmenttask__department__name=ROAD,departmenttask__status="PENDING_REVIEW"))
     jobs=AIProcessingJob.objects.filter(petition__in=eligible,state__in=["COMPLETE","NEEDS_REVIEW"])
     count=0
     for job in jobs.select_related("petition").iterator():
-        if "issues" in job.steps:
-            continue  # Never substitute a whole-report prediction for individual scores.
+        language_step=job.steps.get("language",{})
+        norm=language_step.get("value") or {}
+        text=norm.get("text","")
+        parts=issue_parts(text) if language_step.get("ok") and norm.get("source") in (
+            "eng_Latn","tam_Taml","hin_Deva","tel_Telu") else {}
+        previous=job.steps.get("issues",{})
+        if job.petition.department_id and (previous.get("road_checked") or not (ROAD in parts and DRAIN in parts)):
+            continue
+        if ROAD in parts and DRAIN in parts and not previous.get("road_checked"):
+            try:
+                scores=issue_scores(text,lambda part:adapters.classify(part,issue=True))
+            except Exception:
+                # Keep the job available for retry when local models are offline.
+                continue
+        elif previous.get("ok") and parts and not job.petition.department_id:
+            scores=previous.get("value",[])
+        elif "issues" in job.steps or parts:
+            continue
+        else:
+            scores=None
+        if scores is not None:
+            with transaction.atomic():
+                locked=AIProcessingJob.objects.select_for_update().filter(pk=job.pk,updated=job.updated).first()
+                if not locked:
+                    continue
+                p=Petition.objects.select_for_update().get(pk=job.petition_id)
+                if not eligible.filter(pk=p.pk).exists() or p.department_id!=job.petition.department_id:
+                    continue
+                current=settings_row()
+                if not current.enabled:
+                    continue
+                active=dict(Department.objects.filter(active=True).values_list("name","pk"))
+                changed=scores!=previous.get("value") or not previous.get("road_checked")
+                if changed:
+                    locked.steps["issues"]=dict(ok=True,value=scores,road_checked=True)
+                if p.department_id:
+                    # Extend an untouched automatic route only if Roads independently qualifies.
+                    road_id=active.get(ROAD)
+                    score=qualified(scores,current.route_threshold).get(ROAD)
+                    if (not score or not road_id or p.urgency=="CRITICAL"
+                            or p.petitionstatushistory_set.filter(actor__isnull=False).exclude(status="SUBMITTED").exists()
+                            or not AuditLog.objects.filter(petition=p,actor=None,
+                                action__startswith="Automatic routing ").exists()):
+                        locked.save(update_fields=["steps","updated"])
+                        continue
+                    DepartmentTask.objects.get_or_create(petition=p,department_id=p.department_id)
+                    DepartmentTask.objects.update_or_create(petition=p,department_id=road_id,
+                        defaults={"status":"UNDER_REVIEW","score":score})
+                    AuditLog.objects.create(petition=p,action=f"Recovered Roads issue score {score:.4f}")
+                else:
+                    route_issues(p,locked.steps,current,active)
+                if p.department_id:
+                    locked.steps["routing"]=dict(ok=True,value=p.department.name)
+                    locked.state="NEEDS_REVIEW" if (p.departmenttask_set.filter(
+                        status__in=DepartmentTask.REVIEW_STATES).exists() or
+                        not all(step.get("ok") for step in locked.steps.values())) else "COMPLETE"
+                    record(p,None,p.status,action="Automatic routing",internal=True)
+                    count+=1
+                if changed or p.department_id:
+                    locked.save(update_fields=["steps","state","updated"])
+            continue
         target=routing_decision(job.steps,cfg.route_threshold,departments,job.petition.urgency,job.petition.suggestion_id)
         if not target:
             continue

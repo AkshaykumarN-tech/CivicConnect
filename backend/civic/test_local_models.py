@@ -49,7 +49,7 @@ class LocalModelWorkflow(APITestCase):
             subprocess.run(["espeak-ng", "-v", "en-us", "-s", "140", "-w", str(path), corrected],
                            timeout=20, check=True)
             for index in range(2):
-                data = dict(id=str(uuid4()), title="Broken water pipe near school",
+                data = dict(id=str(uuid4()), title="Broken water pipe near school", location="Cedar Ward",
                             visibility="PRIVATE", description=corrected if index else "")
                 url = "/api/petitions/" + data["id"] + "/"
                 response = self.client.post("/api/petitions/", data, format="json")

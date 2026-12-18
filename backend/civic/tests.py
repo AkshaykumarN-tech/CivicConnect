@@ -283,6 +283,65 @@ class Workflow(APITestCase):
         self.use(self.outside)
         self.assertEqual(self.client.get(self.url).status_code,200)
 
+    def test_existing_road_damage_recovery(self):
+        from .workflow import recover_unstaffed_routes
+        roads=Department.objects.get(name="Roads and Infrastructure")
+        self.staff.officer.departments.set([roads])
+        self.submit(title="Road damage due to drainage",description="Please repair the affected area.")
+        p=Petition.objects.get()
+        p.status="UNDER_REVIEW"
+        p.save()
+        job=p.aiprocessingjob
+        job.state="NEEDS_REVIEW"
+        job.steps={"language":{"ok":True,"value":{"text":p.title,"source":"eng_Latn"}},
+                   "classification":{"ok":True,"value":[dict(name="Water Supply",score=.63)]}}
+        job.save()
+        with patch("civic.adapters.classify",return_value=[dict(name=roads.name,score=.82)]) as classify:
+            self.assertEqual(recover_unstaffed_routes(),1)
+            self.assertEqual(recover_unstaffed_routes(),0)
+            classify.assert_called_once_with("road got damaged",issue=True)
+        self.use(self.staff)
+        self.assertEqual(len(self.client.get("/api/petitions/").data),1)
+        self.assertTrue(Notification.objects.filter(petition=p,recipient=self.staff).exists())
+        task=DepartmentTask.objects.get(petition=p,department=roads)
+        self.review(op="task",task=task.pk,action="accept")
+        self.assertEqual(recover_unstaffed_routes(),0)
+
+    def test_recover_missing_roads_task_without_overriding_staff(self):
+        from .workflow import recover_unstaffed_routes,record
+        roads=Department.objects.get(name="Roads and Infrastructure")
+        sanitation=Department.objects.get(name="Sanitation and Waste Management")
+        self.submit(title="Road damage due to drainage",description="Please inspect.")
+        p=Petition.objects.get()
+        record(p,None,"PROCESSING",internal=True)
+        p.department=sanitation
+        record(p,None,"UNDER_REVIEW",action="Automatic routing",internal=True)
+        job=p.aiprocessingjob
+        job.state="NEEDS_REVIEW"
+        job.steps={"language":{"ok":True,"value":{"text":p.title,"source":"eng_Latn"}}}
+        job.save()
+        with patch("civic.adapters.classify",return_value=[dict(name=roads.name,score=.82)]):
+            decision=PetitionAssignment.objects.create(petition=p,department=sanitation,by=self.admin)
+            self.assertEqual(recover_unstaffed_routes(),0)
+            decision.delete()
+            self.assertEqual(recover_unstaffed_routes(),1)
+            self.assertEqual(recover_unstaffed_routes(),0)
+        self.assertSetEqual(set(p.departmenttask_set.values_list("department_id",flat=True)),{roads.pk,sanitation.pk})
+
+    def test_compact_road_issue_access(self):
+        roads=Department.objects.get(name="Roads and Infrastructure")
+        self.staff.officer.departments.set([roads])
+        self.outside.officer.departments.set([Department.objects.get(name="Sanitation and Waste Management")])
+        self.submit(title="Street issue",description="Road damage due to drainage")
+        def classify(text,issue=False):
+            return [dict(name=roads.name,score=.82)] if issue else [dict(name="Water Supply",score=.98)]
+        with patch("civic.adapters.classify",side_effect=classify),patch("civic.adapters.embed",return_value=[1.,0.]):
+            self.assertTrue(run_one())
+        self.use(self.staff)
+        self.assertEqual(self.client.get(self.url).status_code,200)
+        self.use(self.outside)
+        self.assertEqual(self.client.get(self.url).status_code,404)
+
     def test_legacy_routing(self):
         from .workflow import recover_unstaffed_routes
         self.submit()
@@ -294,6 +353,7 @@ class Workflow(APITestCase):
 
     def test_duplicate_retry_keeps_earlier_reference(self):
         from .workflow import duplicates
+        self.data["location"]="Cedar Ward"
         self.submit()
         older=Petition.objects.get()
         self.data["id"]=str(uuid.uuid4())
@@ -311,15 +371,43 @@ class Workflow(APITestCase):
             self.assertFalse(DuplicateMatch.objects.get().confirmed)
 
     def test_duplicate(self):
-        self.submit()
+        self.submit(location="Cedar Ward")
         self.process()
         self.data["id"]=str(uuid.uuid4())
         self.url="/api/petitions/"+self.data["id"]+"/"
-        self.submit()
+        self.submit(location="cedar   WARD")
         self.process()
         self.assertEqual(DuplicateMatch.objects.count(),1)
         self.assertEqual(Petition.objects.count(),2)
         self.assertNotIn("matches",self.client.get(self.url).data)
+
+    def test_location_blocks_duplicate_even_for_identical_text(self):
+        from .workflow import duplicates
+        from importlib import import_module
+        from django.apps import apps
+        from django.db import connection
+        self.submit(location="Cedar Ward")
+        first=Petition.objects.get()
+        self.data["id"]=str(uuid.uuid4())
+        self.url="/api/petitions/"+self.data["id"]+"/"
+        self.submit(location="Oak Ward")
+        second=Petition.objects.exclude(pk=first.pk).get()
+        with patch("civic.adapters.embed",return_value=[1.,0.]):
+            duplicates(second,second.description,.84)
+            duplicates(first,first.description,.84)
+            duplicates(second,second.description,.84)
+        self.assertFalse(DuplicateMatch.objects.exists())
+        # Simulate an old match before the location migration.
+        old=DuplicateMatch.objects.create(petition=second,other=first,score=1,confirmed=True)
+        migration=import_module("civic.migrations.0009_duplicate_location")
+        migration.classify_existing(apps,connection.schema_editor())
+        old.refresh_from_db()
+        self.assertTrue(old.confirmed)
+        self.assertFalse(old.location_match)
+        self.use(self.admin)
+        self.assertFalse(self.client.get(self.url).data["matches"])
+        self.assertFalse(any(row["duplicate"] for row in self.client.get("/api/petitions/").data))
+        self.assertEqual(self.client.get("/api/analytics/").data["duplicates"],0)
 
     def test_validation(self):
         for bad in [dict(title=" "),dict(visibility=""),dict(location="123"),dict(description="x"*8001),dict(visibility="PUBLIC",description="test@invalid.test")]:
@@ -367,7 +455,9 @@ class Workflow(APITestCase):
         response=client.post("/api/session/",creds,format="json")
         self.assertEqual(response.status_code,200,response.data)
         self.assertEqual(response.data["role"],"citizen")
-        self.assertEqual(response.data["application"]["status"],"PENDING")
+        self.assertNotIn("application",response.data)
+        self.assertNotIn("pending_applications",client.get("/api/analytics/").data)
+        self.assertNotIn("application",client.get("/api/inbox/?workspace=1").data["user"])
         self.assertEqual(client.get(self.url).status_code,404)
         payload=dict(op="approve",id=AuthorityRequest.objects.get().pk)
         self.assertEqual(client.post("/api/manage/",payload,format="json").status_code,403)
@@ -378,8 +468,10 @@ class Workflow(APITestCase):
         self.assertEqual(data["unrouted"],[])
         self.assertEqual(data["staffing"],[{"name":water.name,"waiting":1}])
         self.assertContains(self.client.get("/api/inbox/"),"New authority application")
+        self.assertEqual(self.client.get("/api/analytics/").data["pending_applications"],1)
         self.post("/api/manage/",payload)
-        self.assertContains(client.get("/api/inbox/"),"Water Supply officer access approved")
+        self.assertNotContains(client.get("/api/inbox/"),"officer access")
+        self.assertEqual(self.client.get("/api/analytics/").data["pending_applications"],0)
         self.assertTrue(self.client.get("/api/inbox/").data[0]["read"])
         self.post("/api/manage/",payload,404)
         self.assertEqual(client.get("/api/session/").data["role"],"officer")
@@ -408,9 +500,20 @@ class Workflow(APITestCase):
         application=AuthorityRequest.objects.get()
         self.use(self.admin)
         self.post("/api/manage/",dict(op="decline",id=application.pk))
-        self.assertEqual(client.get("/api/session/").data["application"]["status"],"DECLINED")
+        application.refresh_from_db()
+        self.assertEqual(application.status,"DECLINED")
+        self.assertNotIn("application",client.get("/api/session/").data)
         self.assertFalse(OfficerProfile.objects.filter(user=application.user).exists())
-        self.assertContains(client.get("/api/inbox/"),"officer access declined")
+        self.assertEqual(client.get("/api/inbox/").data,[])
+
+    def test_old_access_notices_admin_only(self):
+        for user in (self.a,self.staff):
+            for event in ("application-1","decision-1","officer-access"):
+                Notification.objects.create(recipient=user,event=event,message="Officer access")
+            self.use(user)
+            self.assertEqual(self.client.get("/api/inbox/").data,[])
+            self.assertEqual(self.client.get("/api/inbox/?workspace=1").data["user"]["unread"],0)
+            self.assertEqual(self.client.get("/api/manage/").status_code,403)
 
     def test_feed_query_budget(self):
         from django.utils import timezone
@@ -517,7 +620,7 @@ class Workflow(APITestCase):
         corrected="There is a broken water pipe."
         PetitionMedia.objects.create(petition=p,kind="audio",mime="audio/wav",
                                      key="fixture.wav",digest="a"*64,extracted=raw)
-        draft=self.post("/api/petitions/",{**self.data,"title":"Street tap",
+        draft=self.post("/api/petitions/",{**self.data,"location":"Cedar Ward","title":"Street tap",
                         "description":corrected,"version":p.version})
         self.assertEqual(draft["media"][0]["extracted"],raw)
         self.post(self.url+"submit/",dict(version=draft["version"],confirmed=False),400)
