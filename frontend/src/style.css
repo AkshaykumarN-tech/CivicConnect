@@ -335,6 +335,10 @@ em {
   overflow-wrap: anywhere;
   min-width: 0;
 }
+.google-auth { margin: 16px 0; }
+.google-button { min-height: 40px; margin: 12px auto; max-width: 360px; }
+.google-divider { display: flex; align-items: center; gap: 10px; color: #536477; font-size: 13px; }
+.google-divider::before, .google-divider::after { content: ""; height: 1px; flex: 1; background: #dce3e8; }
 .panel.auth {
   max-width: 430px;
   margin: 8vh auto;

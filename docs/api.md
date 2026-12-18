@@ -1,5 +1,17 @@
 # Architecture and API
 
+### Google sign-in
+
+`GET /api/session/?google=1` returns the public client ID and a short-lived signed nonce bound to the browser's CSRF cookie. The Google button sends the nonce to Google. Submit its credential to `POST /api/session/` with the CSRF header and one of these modes.
+
+| Mode | Required fields beyond credential | Result |
+|---|---|---|
+| google | None | Sign in by Google subject or create a citizen |
+| google_authority | full_name, designation, office, department | Create a pending application with citizen access |
+| google_link | password and authenticated session | Attach the matching Google identity to the current account |
+
+Django checks the signature, audience, issuer, expiry, nonce and verified email. Access permissions come from the local account. A matching email alone never signs a user into an existing password account. A verification service outage returns 503.
+
 ```mermaid
 flowchart LR
   R[React and Axios] --> P[Same origin proxy]

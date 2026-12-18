@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
+import GoogleSignIn, { LinkGoogle } from './GoogleSignIn'
 import {
   BrowserRouter,
   Routes,
@@ -212,6 +213,7 @@ export function Welcome() {
                 : 'Sign in to your civic workspace.'}
           </p>
           {authority && <AuthorityFields />}
+          <GoogleSignIn mode={authority ? 'google_authority' : 'google'} />
           <label>
             Email address
             <input name="email" autoComplete="email" type="email" required />
@@ -413,6 +415,7 @@ export function Workspace() {
                   <p>{user.email}</p>
                   <p>{user.departments.join(' · ') || user.role}</p>
                   {citizen && <p>Only your alias appears on public posts.</p>}
+                  {user.google_linked ? <p>Google sign-in linked</p> : <LinkGoogle />}
                 </section>
               }
             />

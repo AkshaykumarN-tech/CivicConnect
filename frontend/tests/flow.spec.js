@@ -3,6 +3,9 @@ import { randomUUID } from 'node:crypto'
 
 const base = process.env.CIVIC_E2E_URL || 'http://127.0.0.1:5173'
 const password = 'Prototype!' + randomUUID()
+test.beforeEach(async ({context}) => {
+  await context.route('https://accounts.google.com/**', route => route.abort())
+})
 test('Mobile navigation, petition progress and filter reset', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   const fits = async () => expect(await page.evaluate(() =>
@@ -50,6 +53,7 @@ async function submitAccount(page, button, expectedRole) {
   await expect(page.locator('#workspace-menu a[href="/inbox"]')).toBeVisible()
 }
 async function enter(page, email, existing = false) {
+  await page.route('https://accounts.google.com/**', route => route.abort())
   await page.goto(base)
   await expect(page.getByRole('heading', { name: /Every Voice/ })).toBeVisible()
   await page
@@ -144,6 +148,7 @@ async function resolveExistingPetition(browser, admin, citizen, petition) {
   const department = { label: 'Electricity' }
   const email = randomUUID() + '@example.test'
   const officer = await browser.newPage()
+  await officer.route('https://accounts.google.com/**', route => route.abort())
   try {
     await test.step('Route the private report before the officer registers', async () => {
       await admin.getByLabel('Department', { exact: true }).selectOption(department)

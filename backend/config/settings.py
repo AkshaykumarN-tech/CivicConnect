@@ -23,6 +23,7 @@ if os.getenv("SQLITE") == "1":
     DATABASES["default"] = dict(ENGINE="django.db.backends.sqlite3",NAME=BASE/"dev.sqlite3")
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 AUTH_USER_MODEL = "civic.User"
+GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID", "745876551112-7ep30ct2sdb4p3uj7f682e4vkep0js9o.apps.googleusercontent.com").strip()
 AUTH_PASSWORD_VALIDATORS = [{"NAME":"django.contrib.auth.password_validation."+x+"Validator"} for x in ("UserAttributeSimilarity","MinimumLength","CommonPassword","NumericPassword")]
 SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = os.getenv("HTTPS") == "1"
 SESSION_COOKIE_AGE = 28800

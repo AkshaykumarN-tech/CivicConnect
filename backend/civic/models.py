@@ -9,6 +9,7 @@ def reference():
 class User(AbstractUser):
     id = m.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     email = m.EmailField(unique=True)
+    google_sub = m.CharField(max_length=255, unique=True, null=True, editable=False)
     @property
     def role(self):
         return "admin" if self.is_superuser else "officer" if hasattr(self,"officer") else "citizen"

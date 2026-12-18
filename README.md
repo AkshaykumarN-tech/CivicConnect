@@ -77,6 +77,18 @@ docker compose -f docker-compose.yml -f compose.app.yml down
 
 The default build supports manual routing and rules for severity. Model integrations have additional setup below. An incomplete stage is visible on the review screen. Missing models do not generate substitute predictions.
 
+## Sign in with Google
+
+The sign-in, citizen registration and authority registration pages use the Google Identity Services button. In [Google Auth Platform](https://console.cloud.google.com/auth/clients), select the Web application client and add `http://localhost` and `http://localhost:5173` as authorized JavaScript origins. Add `http://127.0.0.1:5173` if you use that address. Use the same origin throughout sign-in. For an external app in Testing, add your test accounts where required. Use HTTPS for a hosted deployment.
+
+The public client ID defaults to the CivicConnect client in `backend/config/settings.py`. To use another client, set `GOOGLE_CLIENT_ID` in the root .env and recreate the API container. This popup flow needs no client secret, API key or redirect endpoint. Only the Google ID token is submitted to the API. The application stores the Google subject identifier and verified email. It uses Django session cookies for subsequent requests.
+
+- **New citizen** — Open [Sign in](http://localhost:5173/login), choose Continue with Google and check Profile. A new Google account starts with citizen permissions and no local password.
+- **Existing account** — Sign in with your password, open Profile, expand Link Google account, enter your current password and select the matching Google email. Sign out and verify that Google opens the same profile and petitions.
+- **Authority** — Fill in the name, designation, office and department before choosing Google. The administrator must verify the application before officer access is granted. Existing officers should link from Profile.
+
+The login challenge expires after 15 minutes. Reload the page to refresh it. A disabled account or changed Google email requires administrator review. Automated tests simulate Google responses. Check the actual popup and account selection separately after deployment.
+
 ## Native setup
 
 Use Python 3.11 and Node 22. Install FFmpeg and FFprobe on PATH for audio and video, and Tesseract with required language packs on PATH for OCR. Start only the database container for this workflow. Alternatively provision a local PostgreSQL database and login both named civic with the password from .env.
